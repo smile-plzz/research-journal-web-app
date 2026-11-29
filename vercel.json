@@ -44,7 +44,7 @@
         }
       ]
     }{ "headers": [{ "source": "/(.*)", "headers": [
-  { "key": "Content-Security-Policy", "value": "frame-ancestors 'self' https://smile-plzz.github.io" }
+ { "key": "Content-Security-Policy", "value": "frame-ancestors 'self' https://smile-plzz.github.io" }
 ]}]}
   ]
 }
