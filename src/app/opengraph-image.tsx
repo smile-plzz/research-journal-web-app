@@ -34,11 +34,21 @@ export default function OpenGraphImage() {
         >
           <div
             style={{
-              width: "36px",
-              height: "4px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: "40px",
+              height: "40px",
+              borderRadius: "10px",
               backgroundColor: "#9A3F2E",
+              color: "#FFFFFF",
+              fontSize: "18px",
+              fontWeight: 700,
+              fontFamily: "sans-serif",
             }}
-          />
+          >
+            IH
+          </div>
           <span>{siteConfig.name}</span>
         </div>
 
@@ -80,7 +90,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>{siteConfig.author.name}</span>
-          <span>Jahangirnagar University · Dhaka</span>
+          <span>North South University · Jahangirnagar University</span>
         </div>
       </div>
     ),

@@ -77,6 +77,7 @@ export const ProjectSchema = z.object({
   name: z.string().min(1),
   tagline: z.string().max(160).default(""),
   description: z.string().default(""),
+  whyBuilt: z.string().optional(),
   audience: z.string().optional(),
   features: z.array(z.string()).default([]),
   category: ProjectCategoryEnum,
@@ -114,70 +115,92 @@ export const ShowcaseCatalogSchema = z.object({
 });
 export type ShowcaseCatalog = z.infer<typeof ShowcaseCatalogSchema>;
 
+export type ProjectGroupId =
+  | "web"
+  | "desktop-mobile"
+  | "data-tools"
+  | "games-experiments";
+
 export interface CategoryMeta {
   id: ProjectCategory;
   label: string;
   shortLabel: string;
+  groupId: ProjectGroupId;
+  groupLabel: string;
   description: string;
-  gradient: string;
 }
 
 export const PROJECT_CATEGORIES: CategoryMeta[] = [
   {
     id: "web-app",
     label: "Web Apps",
-    shortLabel: "Web App",
-    description: "Interactive applications that run directly in your browser with no installation.",
-    gradient: "from-amber-100 via-stone-100 to-orange-50 dark:from-amber-950/50 dark:via-stone-900 dark:to-stone-900",
+    shortLabel: "Web apps",
+    groupId: "web",
+    groupLabel: "Web apps",
+    description:
+      "Interactive applications that run directly in your browser with no installation.",
   },
   {
     id: "desktop-app",
     label: "Desktop Software",
-    shortLabel: "Desktop App",
-    description: "Native Windows, macOS, and Linux applications you can download and run locally.",
-    gradient: "from-stone-200 via-cream-100 to-amber-50 dark:from-stone-800 dark:via-stone-900 dark:to-amber-950/30",
+    shortLabel: "Desktop and mobile",
+    groupId: "desktop-mobile",
+    groupLabel: "Desktop and mobile",
+    description:
+      "Native Windows, macOS, and Linux applications you can download and run locally.",
   },
   {
     id: "mobile-app",
     label: "Mobile & TV Apps",
-    shortLabel: "Mobile & TV",
-    description: "Android and Android TV apps designed for phones, tablets, and living room screens.",
-    gradient: "from-emerald-100 via-stone-100 to-teal-50 dark:from-emerald-950/40 dark:via-stone-900 dark:to-stone-900",
+    shortLabel: "Desktop and mobile",
+    groupId: "desktop-mobile",
+    groupLabel: "Desktop and mobile",
+    description:
+      "Android and Android TV apps designed for phones, tablets, and living room screens.",
   },
   {
     id: "tool",
     label: "Tools & Extensions",
-    shortLabel: "Tool",
-    description: "Focused utilities, browser extensions, and developer productivity helpers.",
-    gradient: "from-sky-100 via-stone-100 to-slate-50 dark:from-sky-950/40 dark:via-stone-900 dark:to-stone-900",
+    shortLabel: "Data and research tools",
+    groupId: "data-tools",
+    groupLabel: "Data and research tools",
+    description:
+      "Focused utilities, browser extensions, and developer productivity helpers.",
   },
   {
     id: "game",
     label: "Games & Interactive",
-    shortLabel: "Game",
-    description: "Browser games, interactive story worlds, and 3D visual experiments.",
-    gradient: "from-rose-100 via-stone-100 to-amber-50 dark:from-rose-950/40 dark:via-stone-900 dark:to-stone-900",
+    shortLabel: "Games and experiments",
+    groupId: "games-experiments",
+    groupLabel: "Games and experiments",
+    description:
+      "Browser games, interactive story worlds, and 3D visual experiments.",
   },
   {
     id: "automation",
     label: "Automation & Workflows",
-    shortLabel: "Automation",
+    shortLabel: "Data and research tools",
+    groupId: "data-tools",
+    groupLabel: "Data and research tools",
     description: "Background scripts, schedulers, and AI routing workflows.",
-    gradient: "from-violet-100 via-stone-100 to-stone-50 dark:from-violet-950/40 dark:via-stone-900 dark:to-stone-900",
   },
   {
     id: "data",
     label: "Data & AI Systems",
-    shortLabel: "Data & AI",
-    description: "Analytics dashboards, retrieval systems, simulations, and data explorers.",
-    gradient: "from-indigo-100 via-stone-100 to-slate-50 dark:from-indigo-950/40 dark:via-stone-900 dark:to-stone-900",
+    shortLabel: "Data and research tools",
+    groupId: "data-tools",
+    groupLabel: "Data and research tools",
+    description:
+      "Analytics dashboards, retrieval systems, simulations, and data explorers.",
   },
   {
     id: "other",
     label: "Other Projects",
-    shortLabel: "Project",
-    description: "Experiments, sandboxes, and specialized software prototypes.",
-    gradient: "from-stone-200 via-stone-100 to-cream-50 dark:from-stone-800 dark:via-stone-900 dark:to-stone-900",
+    shortLabel: "Games and experiments",
+    groupId: "games-experiments",
+    groupLabel: "Games and experiments",
+    description:
+      "Experiments, sandboxes, and specialized software prototypes.",
   },
 ];
 
@@ -186,29 +209,24 @@ export const PROJECT_STATUS_META: Record<
   { label: string; badgeClass: string }
 > = {
   live: {
-    label: "Live",
-    badgeClass:
-      "bg-emerald-100 text-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60",
+    label: "Works in browser",
+    badgeClass: "bg-success-soft text-success border-hairline",
   },
   downloadable: {
-    label: "Downloadable",
-    badgeClass:
-      "bg-sky-100 text-sky-900 dark:bg-sky-950/50 dark:text-sky-300 border-sky-200 dark:border-sky-800/60",
+    label: "Direct download",
+    badgeClass: "bg-success-soft text-success border-hairline",
   },
   "in-development": {
-    label: "In development",
-    badgeClass:
-      "bg-amber-100 text-amber-900 dark:bg-amber-950/50 dark:text-amber-300 border-amber-200 dark:border-amber-800/60",
+    label: "Needs setup",
+    badgeClass: "bg-warning-soft text-warning border-hairline",
   },
   prototype: {
     label: "Prototype",
-    badgeClass:
-      "bg-stone-200 text-stone-800 dark:bg-stone-800 dark:text-stone-300 border-stone-300 dark:border-stone-700",
+    badgeClass: "bg-surface-muted text-ink-secondary border-hairline",
   },
   archived: {
     label: "Archived",
-    badgeClass:
-      "bg-stone-100 text-stone-600 dark:bg-stone-900 dark:text-stone-400 border-stone-200 dark:border-stone-800",
+    badgeClass: "bg-surface-muted text-ink-secondary border-hairline",
   },
 };
 

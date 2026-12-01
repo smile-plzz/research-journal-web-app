@@ -81,14 +81,14 @@ export function ArtifactList({ artifacts }: ArtifactListProps) {
                       {art.label}
                     </div>
                     {art.description && (
-                      <p className="text-xs text-ink-secondary line-clamp-2 mt-0.5">
+                      <p className="text-[13px] leading-5 text-ink-secondary line-clamp-2 mt-0.5">
                         {art.description}
                       </p>
                     )}
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 pt-2 border-t border-hairline text-xs">
+                <div className="flex items-center justify-between gap-2 pt-2 border-t border-hairline text-[13px] leading-5">
                   <span className="uppercase font-mono text-ink-secondary">
                     {art.type}
                   </span>

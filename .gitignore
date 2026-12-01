@@ -29,5 +29,5 @@ Thumbs.db
 # Vercel
 .vercel
 
-
-.vercel
+# Local sync state (not shipped)
+.sync-meta.json

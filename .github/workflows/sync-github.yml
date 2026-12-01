@@ -36,18 +36,29 @@ jobs:
       - name: Validate Showcase Catalog
         run: npm run validate:showcase -- --strict
 
-      - name: Commit & Push Changes
+      - name: Build & Check Bundle Budget
+        run: |
+          npm run build
+          npm run check:bundle
+
+      - name: Upload Sync Metadata
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sync-meta
+          path: .sync-meta.json
+          if-no-files-found: ignore
+
+      - name: Commit & Push Real Content Changes
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          
-          # Only commit if catalog, showcase, or cached content changed
-          if [[ -n $(git status --porcelain src/data/generated src/content/generated) ]]; then
+
+          if node scripts/check-sync-diff.mjs; then
             git add src/data/generated/catalog.json src/data/generated/showcase.json src/content/generated/works/ src/content/generated/showcase/
             git commit -m "chore(catalog): automated daily research and showcase sync [skip ci]"
             git push
             echo "Changes committed and pushed successfully."
           else
-            echo "Catalogs and content are up to date. No commit necessary."
+            echo "Only timestamps changed or no diff present. Skipping commit and deploy."
           fi
-

@@ -31,7 +31,7 @@ export function CodeBlock({ children }: CodeBlockProps) {
 
   return (
     <div className="my-5 rounded-card border border-hairline bg-surface-muted/60 overflow-hidden not-prose max-w-full">
-      <div className="flex items-center justify-between px-3.5 py-1 border-b border-hairline bg-surface-muted text-xs font-mono text-ink-secondary">
+      <div className="flex items-center justify-between px-3.5 py-1 border-b border-hairline bg-surface-muted text-[13px] leading-5 font-mono text-ink-secondary">
         <span className="uppercase tracking-wider truncate">
           {language || "code"}
         </span>
@@ -70,7 +70,7 @@ export function CodeBlock({ children }: CodeBlockProps) {
       </div>
 
       <pre
-        className={`p-4 text-xs sm:text-sm font-mono leading-relaxed text-ink overflow-x-auto m-0 ${
+        className={`p-4 text-[13px] sm:text-sm font-mono leading-relaxed text-ink overflow-x-auto m-0 ${
           wrap ? "whitespace-pre-wrap break-words" : "whitespace-pre"
         }`}
       >

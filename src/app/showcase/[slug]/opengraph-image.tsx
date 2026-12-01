@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { getAllProjects, getProjectBySlug } from "@/lib/showcase/queries";
 import { getCategoryMeta, PROJECT_STATUS_META } from "@/lib/showcase/schema";
+import { sanitizeOgText } from "@/lib/og-text";
 import { siteConfig } from "@/config/site";
 
 export const size = { width: 1200, height: 630 };
@@ -18,12 +19,13 @@ export default async function ShowcaseOpenGraphImage({
   const { slug } = await params;
   const project = getProjectBySlug(slug);
 
-  const name = project?.name || siteConfig.name;
-  const tagline =
+  const name = sanitizeOgText(project?.name || siteConfig.name);
+  const tagline = sanitizeOgText(
     project?.tagline ||
-    project?.description?.slice(0, 140) ||
-    "Software project showcase";
-  const category = project ? getCategoryMeta(project.category).label : "Showcase";
+      project?.description?.slice(0, 140) ||
+      "Software project showcase"
+  );
+  const category = project ? getCategoryMeta(project.category).label : "Projects";
   const status = project ? PROJECT_STATUS_META[project.status].label : "";
 
   return new ImageResponse(

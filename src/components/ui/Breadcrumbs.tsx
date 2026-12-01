@@ -10,7 +10,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="flex flex-wrap items-center gap-1.5 text-xs text-ink-secondary"
+      className="flex flex-wrap items-center gap-1.5 text-[13px] leading-5 text-ink-secondary"
     >
       <Link
         href="/"

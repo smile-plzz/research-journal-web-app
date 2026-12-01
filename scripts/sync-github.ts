@@ -94,6 +94,21 @@ async function main() {
       );
     }
 
+    // Record real lastSynced timestamp outside files shipped by Next.js
+    const syncMetaPath = path.join(process.cwd(), ".sync-meta.json");
+    fs.writeFileSync(
+      syncMetaPath,
+      JSON.stringify(
+        {
+          lastSynced: new Date().toISOString(),
+          target,
+        },
+        null,
+        2
+      ) + "\n",
+      "utf-8"
+    );
+
     console.log("=================================================");
     console.log("🎉 Sync Complete!");
     console.log("=================================================");

@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { getAllWorks, getWorkBySlug } from "@/lib/catalog/queries";
 import { getDomainById } from "@/config/domains";
+import { sanitizeOgText } from "@/lib/og-text";
 import { siteConfig } from "@/config/site";
 
 export const size = { width: 1200, height: 630 };
@@ -19,9 +20,13 @@ export default async function WorkOpenGraphImage({
   const work = getWorkBySlug(slug);
   const domain = work ? getDomainById(work.domainId) : undefined;
 
-  const title = work?.title || siteConfig.name;
-  const meta = [domain?.shortName, work?.status].filter(Boolean).join(" · ") || "Research";
-  const authorLine = work?.authors.map((a) => a.name).join(", ") || siteConfig.author.name;
+  const title = sanitizeOgText(work?.title || siteConfig.name);
+  const meta = sanitizeOgText(
+    [domain?.shortName, work?.status].filter(Boolean).join(" · ") || "Research"
+  );
+  const authorLine = sanitizeOgText(
+    work?.authors.map((a) => a.name).join(", ") || siteConfig.author.name
+  );
 
   return new ImageResponse(
     (

@@ -1,17 +1,38 @@
 import React from "react";
 
+export type ChipTone = "neutral" | "selected" | "success" | "warning";
+
 interface ChipProps {
   children: React.ReactNode;
+  selected?: boolean;
+  tone?: ChipTone;
   className?: string;
 }
 
 /**
- * Low-contrast pill chip for tags and quiet metadata labels.
+ * 28px-tall pill chip with 12px horizontal padding and 13px text.
+ * Neutral by default; uses --accent-soft when selected.
  */
-export function Chip({ children, className = "" }: ChipProps) {
+export function Chip({
+  children,
+  selected = false,
+  tone,
+  className = "",
+}: ChipProps) {
+  const resolvedTone: ChipTone = tone ?? (selected ? "selected" : "neutral");
+
+  const toneClasses =
+    resolvedTone === "selected"
+      ? "bg-accent-soft text-accent"
+      : resolvedTone === "success"
+      ? "bg-success-soft text-success"
+      : resolvedTone === "warning"
+      ? "bg-warning-soft text-warning"
+      : "bg-surface-muted text-ink-secondary";
+
   return (
     <span
-      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface-muted text-ink-secondary ${className}`.trim()}
+      className={`inline-flex items-center gap-1 min-h-[28px] px-3 rounded-full text-[13px] leading-5 font-medium ${toneClasses} ${className}`.trim()}
     >
       {children}
     </span>
@@ -25,11 +46,11 @@ interface ChipListProps {
 }
 
 /**
- * Renders at most `maxVisible` (default 2) low-contrast pill chips with "+N" overflow.
+ * Renders at most `maxVisible` (default 3) pill chips with "+N" overflow.
  */
 export function ChipList({
   items,
-  maxVisible = 2,
+  maxVisible = 3,
   className = "",
 }: ChipListProps) {
   if (!items || items.length === 0) return null;

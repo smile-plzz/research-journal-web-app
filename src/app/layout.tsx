@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Source_Serif_4 } from "next/font/google";
+import { Inter, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -19,6 +19,13 @@ const sourceSerif = Source_Serif_4({
   display: "swap",
   weight: ["400", "600", "700"],
   variable: "--font-serif",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500"],
+  variable: "--font-mono",
 });
 
 export const viewport: Viewport = {
@@ -81,7 +88,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${sourceSerif.variable}`}
+      className={`${inter.variable} ${sourceSerif.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-[100dvh] flex flex-col bg-bg text-ink antialiased">
         <ThemeProvider
@@ -92,14 +99,14 @@ export default function RootLayout({
         >
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:min-h-[44px] focus:inline-flex focus:items-center focus:px-4 focus:rounded-control focus:bg-accent focus:text-accent-ink focus:text-sm focus:font-medium"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:min-h-[44px] focus:inline-flex focus:items-center focus:px-4 focus:rounded-control focus:bg-accent focus:text-accent-ink focus:text-[15px] focus:font-medium"
           >
             Skip to content
           </a>
           <Navbar />
           <main
             id="main-content"
-            className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10"
+            className="flex-1 max-w-page w-full mx-auto px-4 sm:px-6 py-6 sm:py-10"
           >
             {children}
           </main>

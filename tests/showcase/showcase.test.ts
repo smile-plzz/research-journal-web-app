@@ -4,7 +4,7 @@ import { normalizeGitHubRepoToProject } from "../../src/lib/showcase/normalize";
 import { ensureUniqueSlugs, mergeProjectWithEditorial } from "../../src/lib/showcase/merge";
 import { parseReleaseAssets } from "../../src/lib/showcase/releases";
 import { getRepoWingRouting, shouldIncludeRepoInShowcase } from "../../src/lib/showcase/routing";
-import { ShowcaseCatalogSchema } from "../../src/lib/showcase/schema";
+import { Project, ShowcaseCatalogSchema } from "../../src/lib/showcase/schema";
 import { validateShowcaseCatalog } from "../../src/lib/showcase/validate";
 import showcaseCatalog from "../../src/data/generated/showcase.json";
 import researchCatalog from "../../src/data/generated/catalog.json";
@@ -287,7 +287,7 @@ describe("Showcase Pipeline & Catalog Suite", () => {
           totalProjects: 2,
           curatedCount: 0,
           featuredCount: 1,
-          projects: [base, bad as any],
+          projects: [base, bad as unknown as Project],
         },
         {
           strict: true,

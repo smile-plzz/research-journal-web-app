@@ -1,10 +1,21 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { List, Quote, Type, ExternalLink, CheckCircle2 } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { useTheme } from "next-themes";
+import {
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  ExternalLink,
+  List,
+  Quote,
+  SlidersHorizontal,
+} from "lucide-react";
 import { Work } from "@/lib/catalog/schema";
+import { formatWorkCitation } from "@/lib/catalog/citations";
 import { ExtractedHeading } from "@/lib/markdown/reader-prefs";
 import { BottomSheet } from "@/components/ui/BottomSheet";
+import { buttonClasses } from "@/components/ui/Button";
 import { CitationBox } from "@/components/publication/CitationBox";
 
 interface WorkReaderShellProps {
@@ -26,15 +37,20 @@ export function WorkReaderShell({
   archetypeDesc,
   children,
 }: WorkReaderShellProps) {
+  const { theme, setTheme } = useTheme();
   const [fontFamily, setFontFamily] = useState<FontFamilyOption>("serif");
   const [fontSize, setFontSize] = useState<FontSizeOption>("base");
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeId, setActiveId] = useState("");
   const [tocOpen, setTocOpen] = useState(false);
   const [citeOpen, setCiteOpen] = useState(false);
-  const [displayOpen, setDisplayOpen] = useState(false);
+  const [copiedCite, setCopiedCite] = useState(false);
+  const [displayPopoverOpen, setDisplayPopoverOpen] = useState(false);
+  const [editionOpen, setEditionOpen] = useState(false);
+  const [displaySheetOpen, setDisplaySheetOpen] = useState(false);
+  const displayRef = useRef<HTMLDivElement>(null);
+  const editionRef = useRef<HTMLDivElement>(null);
 
-  // Restore saved typography prefs and scroll position for this work
   useEffect(() => {
     try {
       const savedPrefs = window.localStorage.getItem(PREFS_KEY);
@@ -63,7 +79,24 @@ export function WorkReaderShell({
     }
   }, [work.slug]);
 
-  const persistPrefs = (nextFamily: FontFamilyOption, nextSize: FontSizeOption) => {
+  useEffect(() => {
+    const onOutside = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (displayRef.current && !displayRef.current.contains(target)) {
+        setDisplayPopoverOpen(false);
+      }
+      if (editionRef.current && !editionRef.current.contains(target)) {
+        setEditionOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onOutside);
+    return () => document.removeEventListener("mousedown", onOutside);
+  }, []);
+
+  const persistPrefs = (
+    nextFamily: FontFamilyOption,
+    nextSize: FontSizeOption
+  ) => {
     try {
       window.localStorage.setItem(
         PREFS_KEY,
@@ -90,13 +123,14 @@ export function WorkReaderShell({
     persistPrefs(nextFamily, fontSize);
   };
 
-  // Thin top reading progress line + remember scroll position
   useEffect(() => {
     let saveTimer: number | undefined;
     const onScroll = () => {
       const total = document.documentElement.scrollHeight - window.innerHeight;
       if (total > 0) {
-        setScrollProgress(Math.min(100, Math.max(0, (window.scrollY / total) * 100)));
+        setScrollProgress(
+          Math.min(100, Math.max(0, (window.scrollY / total) * 100))
+        );
       }
       window.clearTimeout(saveTimer);
       saveTimer = window.setTimeout(() => {
@@ -118,7 +152,6 @@ export function WorkReaderShell({
     };
   }, [work.slug]);
 
-  // Active section tracking for TOC (deferred so initial hydration stays responsive)
   useEffect(() => {
     if (headings.length < 2) return;
     let observer: IntersectionObserver | null = null;
@@ -153,6 +186,17 @@ export function WorkReaderShell({
     }, 60);
   };
 
+  const handleOneClickCite = () => {
+    const citationText =
+      formatWorkCitation(work, "bibtex") || formatWorkCitation(work, "apa");
+    if (typeof navigator !== "undefined" && navigator.clipboard && citationText) {
+      navigator.clipboard.writeText(citationText).catch(() => {});
+      setCopiedCite(true);
+      window.setTimeout(() => setCopiedCite(false), 2000);
+    }
+    setCiteOpen(true);
+  };
+
   const sizeClass =
     fontSize === "sm"
       ? "reader-size-sm"
@@ -179,6 +223,86 @@ export function WorkReaderShell({
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const renderControlsBody = () => (
+    <div className="space-y-4">
+      <div className="space-y-1.5">
+        <span className="text-[13px] leading-5 font-medium text-ink-secondary block">
+          Font
+        </span>
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={() => changeFontFamily("serif")}
+            className={`min-h-[40px] rounded-control border text-[15px] font-serif transition-colors ${
+              fontFamily === "serif"
+                ? "border-accent bg-accent-soft text-ink font-medium"
+                : "border-hairline bg-bg text-ink-secondary"
+            }`}
+          >
+            Serif
+          </button>
+          <button
+            type="button"
+            onClick={() => changeFontFamily("sans")}
+            className={`min-h-[40px] rounded-control border text-[15px] font-sans transition-colors ${
+              fontFamily === "sans"
+                ? "border-accent bg-accent-soft text-ink font-medium"
+                : "border-hairline bg-bg text-ink-secondary"
+            }`}
+          >
+            Sans
+          </button>
+        </div>
+      </div>
+
+      <div className="space-y-1.5">
+        <span className="text-[13px] leading-5 font-medium text-ink-secondary block">
+          Text size
+        </span>
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={() => stepFontSize(-1)}
+            disabled={fontSize === "sm"}
+            className="min-h-[40px] rounded-control border border-hairline bg-bg text-[15px] text-ink disabled:opacity-40"
+          >
+            Smaller (A-)
+          </button>
+          <button
+            type="button"
+            onClick={() => stepFontSize(1)}
+            disabled={fontSize === "xl"}
+            className="min-h-[40px] rounded-control border border-hairline bg-bg text-[15px] text-ink disabled:opacity-40"
+          >
+            Larger (A+)
+          </button>
+        </div>
+      </div>
+
+      <div className="space-y-1.5">
+        <span className="text-[13px] leading-5 font-medium text-ink-secondary block">
+          Theme
+        </span>
+        <div className="grid grid-cols-3 gap-2">
+          {(["light", "dark", "system"] as const).map((t) => (
+            <button
+              key={t}
+              type="button"
+              onClick={() => setTheme(t)}
+              className={`min-h-[40px] rounded-control border text-[13px] leading-5 capitalize transition-colors ${
+                theme === t
+                  ? "border-accent bg-accent-soft text-ink font-medium"
+                  : "border-hairline bg-bg text-ink-secondary hover:text-ink"
+              }`}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <>
       {/* Thin hairline reading progress */}
@@ -189,77 +313,119 @@ export function WorkReaderShell({
         style={{ width: `${scrollProgress}%` }}
       />
 
-      {/* Desktop quick reader controls bar (quiet, minimal) */}
+      {/* Primary Action Pair (Read + Cite) & Compact Controls */}
       <div
         data-no-print="true"
-        className="flex flex-wrap items-center justify-between gap-3 py-3 border-y border-hairline text-xs"
+        className="flex flex-wrap items-center justify-between gap-3 py-3 border-y border-hairline"
       >
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <a href="#manuscript" className={buttonClasses({ variant: "primary" })}>
+            Read
+          </a>
           <button
             type="button"
-            onClick={() => setCiteOpen(true)}
-            className="min-h-[44px] px-3 rounded-control border border-hairline bg-surface hover:bg-surface-muted inline-flex items-center gap-1.5 text-sm font-medium text-ink transition-colors"
+            onClick={handleOneClickCite}
+            className={buttonClasses({ variant: "secondary" })}
           >
-            <Quote className="w-3.5 h-3.5 text-accent" strokeWidth={1.5} />
-            <span>Cite / Sources</span>
+            {copiedCite ? (
+              <>
+                <Check className="w-4 h-4 text-accent" strokeWidth={1.5} />
+                <span>Cited</span>
+              </>
+            ) : (
+              <>
+                <Quote className="w-4 h-4" strokeWidth={1.5} />
+                <span>Cite</span>
+              </>
+            )}
           </button>
         </div>
 
-        <div className="hidden sm:flex items-center gap-1.5">
-          <div className="inline-flex items-center rounded-control border border-hairline bg-surface p-0.5">
-            <button
-              type="button"
-              onClick={() => changeFontFamily("serif")}
-              className={`min-h-[36px] px-2.5 rounded-lg text-xs transition-colors ${
-                fontFamily === "serif"
-                  ? "bg-surface-muted font-medium text-ink"
-                  : "text-ink-secondary hover:text-ink"
-              }`}
-            >
-              Serif
-            </button>
-            <button
-              type="button"
-              onClick={() => changeFontFamily("sans")}
-              className={`min-h-[36px] px-2.5 rounded-lg text-xs transition-colors ${
-                fontFamily === "sans"
-                  ? "bg-surface-muted font-medium text-ink"
-                  : "text-ink-secondary hover:text-ink"
-              }`}
-            >
-              Sans
-            </button>
-          </div>
+        <div className="flex items-center gap-2">
+          {/* Edition Menu */}
+          {work.editions.length > 0 && (
+            <div ref={editionRef} className="relative">
+              <button
+                type="button"
+                onClick={() => {
+                  setEditionOpen((prev) => !prev);
+                  setDisplayPopoverOpen(false);
+                }}
+                aria-expanded={editionOpen}
+                className={buttonClasses({ variant: "ghost" })}
+              >
+                <span>
+                  Edition{work.editions.length > 1 ? ` (${work.editions.length})` : ""}
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform duration-150 ${
+                    editionOpen ? "rotate-180" : ""
+                  }`}
+                  strokeWidth={1.5}
+                />
+              </button>
 
-          <div className="inline-flex items-center rounded-control border border-hairline bg-surface p-0.5">
+              {editionOpen && (
+                <div className="absolute right-0 mt-2 w-72 rounded-card border border-hairline bg-surface shadow-sheet p-2 z-30 space-y-1">
+                  {work.editions.map((ed) => (
+                    <a
+                      key={ed.repoName}
+                      href={ed.htmlUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setEditionOpen(false)}
+                      className="min-h-[48px] px-3 py-2 rounded-control hover:bg-surface-muted flex items-center justify-between gap-3 transition-colors"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-[13px] leading-5 font-medium text-ink truncate">
+                          {ed.editionLabel}
+                        </div>
+                        <div className="text-[13px] leading-5 font-mono text-ink-secondary truncate">
+                          {ed.repoName}
+                        </div>
+                      </div>
+                      <ExternalLink
+                        className="w-3.5 h-3.5 text-ink-secondary flex-shrink-0"
+                        strokeWidth={1.5}
+                      />
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Single Reader Controls Popover (Desktop) */}
+          <div ref={displayRef} className="relative hidden sm:block">
             <button
               type="button"
-              onClick={() => stepFontSize(-1)}
-              disabled={fontSize === "sm"}
-              aria-label="Decrease text size"
-              className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-xs text-ink-secondary hover:text-ink disabled:opacity-40"
+              onClick={() => {
+                setDisplayPopoverOpen((prev) => !prev);
+                setEditionOpen(false);
+              }}
+              aria-expanded={displayPopoverOpen}
+              className={buttonClasses({ variant: "secondary" })}
             >
-              A-
+              <SlidersHorizontal className="w-4 h-4" strokeWidth={1.5} />
+              <span>Reader</span>
             </button>
-            <button
-              type="button"
-              onClick={() => stepFontSize(1)}
-              disabled={fontSize === "xl"}
-              aria-label="Increase text size"
-              className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-xs text-ink-secondary hover:text-ink disabled:opacity-40"
-            >
-              A+
-            </button>
+
+            {displayPopoverOpen && (
+              <div className="absolute right-0 mt-2 w-72 rounded-card border border-hairline bg-surface shadow-sheet p-4 z-30">
+                {renderControlsBody()}
+              </div>
+            )}
           </div>
         </div>
       </div>
 
-      {/* Main Reader Grid (Content + Desktop Sticky Side Rail TOC) */}
+      {/* Main Reader Grid */}
       <div
+        id="manuscript"
         className={
           headings.length >= 2
-            ? "grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_220px] gap-10 items-start"
-            : "block"
+            ? "grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_220px] gap-10 items-start scroll-mt-16"
+            : "block scroll-mt-16"
         }
       >
         <div
@@ -272,7 +438,7 @@ export function WorkReaderShell({
         {headings.length >= 2 && (
           <aside
             data-no-print="true"
-            className="hidden lg:block sticky top-6 max-h-[calc(100dvh-3rem)] overflow-y-auto pl-4 border-l border-hairline text-xs"
+            className="hidden lg:block sticky top-6 max-h-[calc(100dvh-3rem)] overflow-y-auto pl-4 border-l border-hairline text-[13px] leading-5"
           >
             <div className="font-medium text-ink mb-3">Contents</div>
             <nav aria-label="Table of contents">
@@ -303,7 +469,7 @@ export function WorkReaderShell({
         )}
       </div>
 
-      {/* Mobile Thumb-Reach Floating Action Bar */}
+      {/* Mobile Floating Action Bar */}
       <div
         data-no-print="true"
         className="lg:hidden fixed bottom-4 left-4 right-4 z-30 flex justify-center pointer-events-none pb-[env(safe-area-inset-bottom)]"
@@ -313,7 +479,7 @@ export function WorkReaderShell({
             <button
               type="button"
               onClick={() => setTocOpen(true)}
-              className="min-h-[44px] px-4 rounded-full inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:bg-surface-muted transition-colors"
+              className="min-h-[44px] px-4 rounded-full inline-flex items-center gap-1.5 text-[15px] font-medium text-ink hover:bg-surface-muted transition-colors"
             >
               <List className="w-4 h-4 text-accent" strokeWidth={1.5} />
               <span>Contents</span>
@@ -321,17 +487,17 @@ export function WorkReaderShell({
           )}
           <button
             type="button"
-            onClick={() => setDisplayOpen(true)}
-            aria-label="Text size and font settings"
-            className="min-h-[44px] px-3.5 rounded-full inline-flex items-center gap-1.5 text-sm font-medium text-ink-secondary hover:text-ink hover:bg-surface-muted transition-colors"
+            onClick={() => setDisplaySheetOpen(true)}
+            aria-label="Reader settings"
+            className="min-h-[44px] px-3.5 rounded-full inline-flex items-center gap-1.5 text-[15px] font-medium text-ink-secondary hover:text-ink hover:bg-surface-muted transition-colors"
           >
-            <Type className="w-4 h-4" strokeWidth={1.5} />
-            <span>Text</span>
+            <SlidersHorizontal className="w-4 h-4" strokeWidth={1.5} />
+            <span>Reader</span>
           </button>
           <button
             type="button"
-            onClick={() => setCiteOpen(true)}
-            className="min-h-[44px] px-3.5 rounded-full inline-flex items-center gap-1.5 text-sm font-medium text-ink-secondary hover:text-ink hover:bg-surface-muted transition-colors"
+            onClick={handleOneClickCite}
+            className="min-h-[44px] px-3.5 rounded-full inline-flex items-center gap-1.5 text-[15px] font-medium text-ink-secondary hover:text-ink hover:bg-surface-muted transition-colors"
           >
             <Quote className="w-4 h-4" strokeWidth={1.5} />
             <span>Cite</span>
@@ -357,7 +523,7 @@ export function WorkReaderShell({
                     scrollToSection(h.id);
                   }}
                   style={{ paddingLeft: `${(h.level - 1) * 0.85}rem` }}
-                  className={`min-h-[44px] flex items-center py-2.5 text-sm transition-colors ${
+                  className={`min-h-[44px] flex items-center py-2.5 text-[15px] transition-colors ${
                     activeId === h.id
                       ? "text-accent font-medium"
                       : "text-ink-secondary hover:text-ink"
@@ -371,88 +537,36 @@ export function WorkReaderShell({
         </nav>
       </BottomSheet>
 
-      {/* Mobile Reading Display Bottom Sheet */}
+      {/* Mobile Reader Controls Sheet */}
       <BottomSheet
-        open={displayOpen}
-        onClose={() => setDisplayOpen(false)}
-        title="Reading settings"
+        open={displaySheetOpen}
+        onClose={() => setDisplaySheetOpen(false)}
+        title="Reader settings"
       >
-        <div className="space-y-5">
-          <div className="space-y-2">
-            <span className="text-xs font-medium text-ink-secondary block">
-              Typeface
-            </span>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => changeFontFamily("serif")}
-                className={`min-h-[44px] rounded-control border text-sm font-serif transition-colors ${
-                  fontFamily === "serif"
-                    ? "border-accent bg-accent-soft text-ink font-medium"
-                    : "border-hairline bg-bg text-ink-secondary"
-                }`}
-              >
-                Serif
-              </button>
-              <button
-                type="button"
-                onClick={() => changeFontFamily("sans")}
-                className={`min-h-[44px] rounded-control border text-sm font-sans transition-colors ${
-                  fontFamily === "sans"
-                    ? "border-accent bg-accent-soft text-ink font-medium"
-                    : "border-hairline bg-bg text-ink-secondary"
-                }`}
-              >
-                Sans
-              </button>
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <span className="text-xs font-medium text-ink-secondary block">
-              Text size
-            </span>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => stepFontSize(-1)}
-                disabled={fontSize === "sm"}
-                className="min-h-[44px] rounded-control border border-hairline bg-bg text-sm text-ink disabled:opacity-40"
-              >
-                Smaller (A-)
-              </button>
-              <button
-                type="button"
-                onClick={() => stepFontSize(1)}
-                disabled={fontSize === "xl"}
-                className="min-h-[44px] rounded-control border border-hairline bg-bg text-sm text-ink disabled:opacity-40"
-              >
-                Larger (A+)
-              </button>
-            </div>
-          </div>
-        </div>
+        {renderControlsBody()}
       </BottomSheet>
 
-      {/* Cite / Sources Bottom Sheet */}
+      {/* Cite / Sources Sheet */}
       <BottomSheet
         open={citeOpen}
         onClose={() => setCiteOpen(false)}
         title="Cite and sources"
-        subtitle={work.title}
+        subtitle={copiedCite ? "BibTeX copied to clipboard" : work.title}
       >
         <div className="space-y-6">
           <CitationBox work={work} />
 
-          {/* Provenance */}
-          <div className="pt-4 border-t border-hairline space-y-2 text-xs">
+          <div className="pt-4 border-t border-hairline space-y-2 text-[13px] leading-5">
             <div className="font-medium text-ink">Metadata provenance</div>
             <ul className="space-y-1.5 text-ink-secondary">
               <li className="flex items-center justify-between gap-2">
                 <span>Authorship</span>
                 <span className="inline-flex items-center gap-1 text-ink">
                   {work.authorsProvenance.verified && (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-accent" strokeWidth={1.5} />
+                    <CheckCircle2
+                      className="w-3.5 h-3.5 text-accent"
+                      strokeWidth={1.5}
+                    />
                   )}
                   {work.authorsProvenance.source} ({work.authorsProvenance.method})
                 </span>
@@ -470,45 +584,10 @@ export function WorkReaderShell({
                 </span>
               </li>
             </ul>
-            <p className="text-xs text-ink-secondary leading-relaxed pt-1">
+            <p className="text-[13px] leading-5 text-ink-secondary pt-1">
               {archetypeDesc}
             </p>
           </div>
-
-          {/* Editions */}
-          {work.editions.length > 0 && (
-            <div className="pt-4 border-t border-hairline space-y-2.5 text-xs">
-              <div className="font-medium text-ink">
-                Source repositories ({work.editions.length})
-              </div>
-              <ul className="space-y-2">
-                {work.editions.map((ed) => (
-                  <li
-                    key={ed.repoName}
-                    className="flex items-center justify-between gap-3 p-3 rounded-control border border-hairline bg-bg"
-                  >
-                    <div className="min-w-0">
-                      <div className="font-medium text-ink truncate">
-                        {ed.editionLabel}
-                      </div>
-                      <div className="font-mono text-ink-secondary truncate">
-                        {ed.repoName}
-                      </div>
-                    </div>
-                    <a
-                      href={ed.htmlUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="min-h-[36px] inline-flex items-center gap-1 text-accent hover:underline flex-shrink-0"
-                    >
-                      <span>GitHub</span>
-                      <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
         </div>
       </BottomSheet>
     </>

@@ -15,10 +15,11 @@ const pages = manifest.pages || {};
 
 const BUDGETS_KB = {
   "/page": 130,
-  "/showcase/page": 145,
+  "/research/page": 135,
+  "/projects/page": 145,
   "/works/[slug]/page": 135,
-  "/showcase/[slug]/page": 135,
-  "/research-areas/page": 120,
+  "/projects/[slug]/page": 135,
+  "/about/page": 120,
 };
 
 let failed = false;

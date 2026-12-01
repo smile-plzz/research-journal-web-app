@@ -148,7 +148,7 @@ export function SortableMarkdownTable({ children }: SortableMarkdownTableProps) 
   return (
     <div className="my-6 rounded-card border border-hairline bg-surface overflow-hidden font-sans not-prose max-w-full">
       {/* Compact Table Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 border-b border-hairline bg-surface-muted/70 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 border-b border-hairline bg-surface-muted/70 text-[13px] leading-5">
         <span className="text-ink-secondary">
           {visibleRows.length === rows.length
             ? `${rows.length} ${rows.length === 1 ? "row" : "rows"}`
@@ -169,7 +169,7 @@ export function SortableMarkdownTable({ children }: SortableMarkdownTableProps) 
                 onChange={(e) => setFilterText(e.target.value)}
                 placeholder="Filter rows..."
                 aria-label="Filter table rows"
-                className="min-h-[36px] pl-7 pr-7 py-1 rounded-control border border-hairline-strong bg-surface text-base sm:text-xs text-ink w-36 sm:w-44 focus:outline-none"
+                className="min-h-[36px] pl-7 pr-7 py-1 rounded-control border border-hairline-strong bg-surface text-base sm:text-[13px] text-ink w-36 sm:w-44 focus:outline-none"
               />
               {filterText && (
                 <button
@@ -218,7 +218,7 @@ export function SortableMarkdownTable({ children }: SortableMarkdownTableProps) 
       {/* Scrollable Table Container with Subtle Right Edge Fade */}
       <div className="relative">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs sm:text-sm">
+          <table className="w-full text-left border-collapse text-[13px] sm:text-sm">
             <thead>
               <tr className="bg-surface-muted/50 border-b border-hairline">
                 {headers.map((header, idx) => {
@@ -256,7 +256,7 @@ export function SortableMarkdownTable({ children }: SortableMarkdownTableProps) 
                 <tr>
                   <td
                     colSpan={headers.length}
-                    className="px-4 py-6 text-center text-xs text-ink-secondary"
+                    className="px-4 py-6 text-center text-[13px] leading-5 text-ink-secondary"
                   >
                     No matching rows.
                   </td>

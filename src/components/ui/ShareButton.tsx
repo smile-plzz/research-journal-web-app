@@ -45,7 +45,7 @@ export function ShareButton({
     <button
       type="button"
       onClick={handleShare}
-      className={buttonClasses({ variant: "quiet", className })}
+      className={buttonClasses({ variant: "secondary", className })}
     >
       {copied ? (
         <>

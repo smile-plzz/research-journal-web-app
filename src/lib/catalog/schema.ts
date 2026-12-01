@@ -112,6 +112,8 @@ export const WorkSchema = z.object({
   title: z.string(),
   subtitle: z.string().optional(),
   abstract: z.string(),
+  abstractBn: z.string().optional(),
+  supervisor: z.string().optional(),
   abstractProvenance: ProvenanceFieldSchema(z.string()),
   authors: z.array(AuthorSchema),
   authorsProvenance: ProvenanceFieldSchema(z.array(AuthorSchema)),

@@ -86,7 +86,7 @@ export function DownloadPanel({
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div className="space-y-0.5">
             <div className="font-medium text-base text-ink">{primary.label}</div>
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-secondary">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[13px] leading-5 text-ink-secondary">
               {primary.size && <span>{primary.size}</span>}
               {releaseInfo?.tag && (
                 <>
@@ -108,7 +108,7 @@ export function DownloadPanel({
               href={primary.sha256Url}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[36px] inline-flex items-center gap-1 text-xs text-ink-secondary hover:text-ink underline underline-offset-2"
+              className="min-h-[36px] inline-flex items-center gap-1 text-[13px] leading-5 text-ink-secondary hover:text-ink underline underline-offset-2"
             >
               <span>SHA-256</span>
               <ExternalLink className="w-3 h-3" strokeWidth={1.5} />
@@ -161,7 +161,7 @@ export function DownloadPanel({
                 >
                   <div className="min-w-0">
                     <div className="text-sm font-medium text-ink">{asset.label}</div>
-                    <div className="text-xs text-ink-secondary">
+                    <div className="text-[13px] leading-5 text-ink-secondary">
                       {[
                         asset.size,
                         asset.version || releaseInfo?.tag,
@@ -177,14 +177,14 @@ export function DownloadPanel({
                         href={asset.sha256Url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="min-h-[44px] inline-flex items-center text-xs text-ink-secondary hover:text-ink underline underline-offset-2"
+                        className="min-h-[44px] inline-flex items-center text-[13px] leading-5 text-ink-secondary hover:text-ink underline underline-offset-2"
                       >
                         SHA-256
                       </a>
                     )}
                     <a
                       href={asset.url}
-                      className={buttonClasses({ variant: "quiet" })}
+                      className={buttonClasses({ variant: "secondary" })}
                     >
                       <Download className="w-3.5 h-3.5" strokeWidth={1.5} />
                       <span>Download</span>
@@ -194,7 +194,7 @@ export function DownloadPanel({
               ))}
 
               {requestIssueUrl && (
-                <div className="pt-1 text-xs text-ink-secondary">
+                <div className="pt-1 text-[13px] leading-5 text-ink-secondary">
                   <a
                     href={requestIssueUrl}
                     target="_blank"

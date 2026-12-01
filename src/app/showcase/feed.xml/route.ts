@@ -10,7 +10,7 @@ export async function GET() {
   const rssItems = projects
     .map((p) => {
       const pubDate = new Date(p.updatedAt).toUTCString();
-      const link = `${siteUrl}/showcase/${p.slug}`;
+      const link = `${siteUrl}/projects/${p.slug}`;
       const summary = p.tagline || p.description || p.name;
 
       return `
@@ -28,8 +28,8 @@ export async function GET() {
   const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${siteConfig.name} (Showcase)</title>
-    <link>${siteUrl}/showcase</link>
+    <title>${siteConfig.name} (Projects)</title>
+    <link>${siteUrl}/projects</link>
     <description>Software projects, web apps, and desktop tools by ${siteConfig.author.name}.</description>
     <language>en-us</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>

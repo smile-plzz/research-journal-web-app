@@ -19,9 +19,9 @@ export async function GET() {
       .filter((p) => p.curated)
       .map((p) => ({
         title: p.name,
-        link: `${siteUrl}/showcase/${p.slug}`,
+        link: `${siteUrl}/projects/${p.slug}`,
         description: p.tagline || p.description || p.name,
-        category: `Showcase / ${p.category}`,
+        category: `Projects / ${p.category}`,
         date: p.updatedAt,
       })),
   ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());

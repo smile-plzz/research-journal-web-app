@@ -1,130 +1,241 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import {
+  certifications,
+  journeyTimeline,
+  researchCredits,
+  researchStatement,
+} from "@/config/profile";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { buttonClasses } from "@/components/ui/Button";
+import { Chip } from "@/components/ui/Chip";
+import { GetInTouch } from "@/components/ui/GetInTouch";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Academic background, software engineering profile, and contact details for Md. Ismail Hossain (Jahangirnagar University PMIT).",
+    "Background, journey timeline, research credits, and how this site works for Md. Ismail Hossain (North South University and Jahangirnagar University).",
+  alternates: {
+    canonical: `${siteConfig.url}/about`,
+  },
 };
 
 export default function AboutPage() {
   return (
-    <div className="max-w-2xl space-y-10">
+    <div className="max-w-2xl space-y-12">
       <Breadcrumbs items={[{ label: "About" }]} />
 
-      <header className="space-y-2 pb-6 border-b border-hairline">
-        <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-tight">
-          Md. Ismail Hossain
-        </h1>
-        <p className="text-base text-ink-secondary">
-          Computer science researcher and software builder in Dhaka, Bangladesh.
-        </p>
+      {/* Header with 144px Portrait */}
+      <header className="flex flex-col sm:flex-row sm:items-center gap-5 pb-8 border-b border-hairline">
+        <Image
+          src="/images/portrait.webp"
+          alt={`Portrait of ${siteConfig.author.name}`}
+          width={144}
+          height={144}
+          priority
+          className="w-28 h-28 sm:w-36 sm:h-36 rounded-full object-cover border border-hairline flex-shrink-0 bg-surface-muted"
+        />
+        <div className="space-y-1.5 min-w-0">
+          <h1 className="font-serif text-[28px] leading-[36px] sm:text-[32px] sm:leading-[40px] font-semibold text-ink tracking-[-0.015em]">
+            {siteConfig.author.name}
+          </h1>
+          <p className="text-[13px] leading-5 text-ink-secondary">
+            {siteConfig.author.banglaName}
+          </p>
+          <p className="text-[15px] leading-6 text-ink-secondary">
+            {siteConfig.author.expandedRole}
+          </p>
+          <div className="pt-1">
+            <a
+              href={siteConfig.links.portfolio}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 min-h-[36px] text-[15px] font-medium text-accent hover:underline"
+            >
+              <span>Portfolio and CV</span>
+              <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
+            </a>
+          </div>
+        </div>
       </header>
 
+      {/* Bio & Research Statement */}
       <section className="prose-academic space-y-4">
         <p>
-          I am a Computer Science graduate and Master&apos;s candidate in Professional Masters in
-          Information Technology (PMIT) at the{" "}
+          I completed my BSc in Computer Science and Engineering at{" "}
+          <strong>North South University</strong>, where my senior design work on{" "}
+          <Link href="/projects/med-tech" className="text-accent hover:underline">
+            Med-Tech
+          </Link>{" "}
+          combined online doctor consultations with OCR for handwritten prescriptions. I am
+          currently completing my Master&apos;s in Information Technology (PMIT) at the{" "}
           <strong>Institute of Information Technology (IIT), Jahangirnagar University</strong>.
         </p>
-        <p>
-          My work spans two areas. On the research side, I formulated the{" "}
-          <strong>TCRA Framework</strong> (Transparency, Controllability, Reliability, Auditability)
-          to evaluate the intelligence-automation boundary in AI-assisted software systems, alongside
-          studies in critical game studies, spatial public health GIS, open-science digital
-          forensics, and computational musicology.
-        </p>
-        <p>
-          On the software side, I build local-first tools for everyday tasks without accounts or
-          subscriptions: Windows media and backup utilities, Android TV apps, offline mobile
-          utilities, and browser-based web apps.
-        </p>
+        <p>{researchStatement.lead}</p>
+        <ul>
+          {researchStatement.questions.map((q) => (
+            <li key={q}>{q}</li>
+          ))}
+        </ul>
+        <p>{researchStatement.musicThread}</p>
       </section>
 
-      {/* Contact / Collaborate */}
-      <section className="rounded-card border border-hairline bg-surface p-6 space-y-4">
-        <h2 className="font-serif text-xl font-semibold text-ink">
-          Contact and collaboration
+      {/* Journey Timeline (newest first, 6 entries) */}
+      <section className="space-y-6 pt-8 border-t border-hairline">
+        <h2 className="font-serif text-[22px] leading-[30px] font-semibold text-ink">
+          Journey
         </h2>
-        <p className="text-sm text-ink-secondary leading-relaxed">
-          If you want to request a custom build, propose a research collaboration, or share
-          feedback on a project, email me directly.
-        </p>
-        <div className="flex flex-wrap items-center gap-3">
-          <a
-            href={`mailto:${siteConfig.author.email}?subject=Inquiry%20from%20Research%20and%20Projects`}
-            className={buttonClasses({ variant: "primary" })}
-          >
-            <Mail className="w-4 h-4" strokeWidth={1.5} />
-            <span>Email {siteConfig.author.email}</span>
-          </a>
-          <Link
-            href="/showcase"
-            className={buttonClasses({ variant: "quiet" })}
-          >
-            <span>Browse showcase</span>
-          </Link>
-        </div>
+
+        <ol className="relative border-l border-hairline-strong ml-2 space-y-6">
+          {journeyTimeline.map((entry) => (
+            <li key={`${entry.when}-${entry.title}`} className="pl-6 relative">
+              <span
+                aria-hidden="true"
+                className="w-2.5 h-2.5 rounded-full bg-accent absolute -left-[5.5px] top-2 ring-4 ring-bg"
+              />
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2 text-[13px] leading-5 text-ink-secondary">
+                  <span>{entry.when}</span>
+                  <Chip>{entry.kind}</Chip>
+                </div>
+                <h3 className="font-serif text-lg font-semibold text-ink leading-snug">
+                  {entry.title} · {entry.organization}
+                </h3>
+                <p className="text-[15px] leading-6 text-ink-secondary">
+                  {entry.summary}
+                </p>
+                {entry.link && (
+                  <Link
+                    href={entry.link.href}
+                    className="inline-flex items-center gap-1 min-h-[36px] text-[13px] leading-5 font-medium text-accent hover:underline"
+                  >
+                    <span>{entry.link.label}</span>
+                    <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+                  </Link>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      {/* Education */}
-      <section className="space-y-4 pt-4 border-t border-hairline">
-        <h2 className="font-serif text-xl font-semibold text-ink">
-          Education
+      {/* Certifications */}
+      <section className="space-y-4 pt-8 border-t border-hairline">
+        <h2 className="font-serif text-[22px] leading-[30px] font-semibold text-ink">
+          Certifications
+        </h2>
+        <ul className="divide-y divide-hairline rounded-card border border-hairline bg-surface">
+          {certifications.map((cert) => (
+            <li
+              key={`${cert.title}-${cert.date}`}
+              className="min-h-[56px] px-4 py-3 flex flex-wrap items-center justify-between gap-2"
+            >
+              <div>
+                <div className="text-[15px] font-medium text-ink">
+                  {cert.title}
+                </div>
+                <div className="text-[13px] leading-5 text-ink-secondary">
+                  {cert.issuer}
+                </div>
+              </div>
+              <span className="text-[13px] leading-5 text-ink-secondary">
+                {cert.date}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Research Credits */}
+      <section className="space-y-4 pt-8 border-t border-hairline">
+        <h2 className="font-serif text-[22px] leading-[30px] font-semibold text-ink">
+          Research credits
         </h2>
         <div className="space-y-3">
-          <div className="p-4 rounded-card border border-hairline bg-surface">
-            <div className="font-serif font-semibold text-base text-ink">
-              Institute of Information Technology (IIT), Jahangirnagar University
-            </div>
-            <p className="text-xs text-ink-secondary mt-1">
-              Professional Masters in Information Technology (PMIT) · AI software trust and systems reliability
-            </p>
-          </div>
-          <div className="p-4 rounded-card border border-hairline bg-surface">
-            <div className="font-serif font-semibold text-base text-ink">
-              B.Sc. in Computer Science and Engineering (CSE)
-            </div>
-            <p className="text-xs text-ink-secondary mt-1">
-              Algorithms, software engineering, and machine learning systems
-            </p>
-          </div>
+          {researchCredits.map((credit) => (
+            <Link
+              key={credit.workSlug}
+              href={
+                credit.workKind === "work"
+                  ? `/works/${credit.workSlug}`
+                  : `/projects/${credit.workSlug}`
+              }
+              className="block p-4 rounded-card border border-hairline bg-surface hover:border-hairline-strong transition-colors space-y-1"
+            >
+              <div className="font-serif text-base font-semibold text-ink">
+                {credit.workTitle}
+              </div>
+              <p className="text-[13px] leading-5 text-ink-secondary">
+                Supervised by {credit.supervisor} · {credit.department},{" "}
+                {credit.institution}
+              </p>
+            </Link>
+          ))}
         </div>
       </section>
 
-      {/* Links */}
-      <section className="space-y-3 pt-4 border-t border-hairline">
-        <h2 className="font-serif text-xl font-semibold text-ink">
+      {/* Methodology (folded from /methodology) */}
+      <section
+        id="how-this-site-works"
+        className="space-y-4 pt-8 border-t border-hairline scroll-mt-20"
+      >
+        <h2 className="font-serif text-[22px] leading-[30px] font-semibold text-ink">
+          How this site works
+        </h2>
+        <div className="space-y-3 text-[15px] leading-6 text-ink-secondary">
+          <p>
+            GitHub repositories serve as the single, auditable source of truth with zero
+            runtime database. A daily automated sync inspects repository metadata,
+            normalizes manuscripts and release assets, validates schemas, and commits
+            real content updates for static deployment.
+          </p>
+          <p>
+            To maintain academic integrity, the pipeline never fabricates DOIs,
+            affiliations, publication dates, or peer-review claims. Missing fields stay
+            empty and carry provenance records pointing to{" "}
+            <code className="font-mono text-sm">.publication.json</code>,{" "}
+            <code className="font-mono text-sm">CITATION.cff</code>,{" "}
+            <code className="font-mono text-sm">.zenodo.json</code>, or{" "}
+            <code className="font-mono text-sm">README.md</code>.
+          </p>
+        </div>
+      </section>
+
+      {/* Single Contact Component */}
+      <GetInTouch />
+
+      {/* Profiles */}
+      <section className="space-y-3 pt-6 border-t border-hairline">
+        <h2 className="font-serif text-[22px] leading-[30px] font-semibold text-ink">
           Profiles
         </h2>
         <div className="flex flex-wrap items-center gap-3">
           <a
-            href={siteConfig.links.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={buttonClasses({ variant: "quiet" })}
-          >
-            <span>GitHub</span>
-            <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
-          </a>
-          <a
             href={siteConfig.links.portfolio}
             target="_blank"
             rel="noopener noreferrer"
-            className={buttonClasses({ variant: "quiet" })}
+            className={buttonClasses({ variant: "secondary" })}
           >
             <span>Portfolio</span>
+            <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
+          </a>
+          <a
+            href={siteConfig.links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonClasses({ variant: "secondary" })}
+          >
+            <span>GitHub</span>
             <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
           </a>
           <a
             href={siteConfig.links.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className={buttonClasses({ variant: "quiet" })}
+            className={buttonClasses({ variant: "secondary" })}
           >
             <span>LinkedIn</span>
             <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />

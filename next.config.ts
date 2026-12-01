@@ -20,6 +20,45 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/showcase",
+        destination: "/projects",
+        permanent: true,
+      },
+      {
+        source: "/showcase/categories/:category",
+        destination: "/projects",
+        permanent: true,
+      },
+      {
+        source: "/showcase/:slug((?!feed\\.xml$).*)",
+        destination: "/projects/:slug",
+        permanent: true,
+      },
+      {
+        source: "/research-areas",
+        destination: "/research",
+        permanent: true,
+      },
+      {
+        source: "/research-areas/:slug",
+        destination: "/research?area=:slug",
+        permanent: true,
+      },
+      {
+        source: "/collections",
+        destination: "/research",
+        permanent: true,
+      },
+      {
+        source: "/methodology",
+        destination: "/about#how-this-site-works",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

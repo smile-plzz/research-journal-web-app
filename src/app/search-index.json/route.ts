@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 
 export interface SearchIndexItem {
   id: string;
-  wing: "research" | "showcase";
+  wing: "research" | "projects";
   slug: string;
   href: string;
   title: string;
@@ -44,14 +44,14 @@ export async function GET() {
     const cat = getCategoryMeta(p.category);
     return {
       id: `p:${p.slug}`,
-      wing: "showcase",
+      wing: "projects",
       slug: p.slug,
-      href: `/showcase/${p.slug}`,
+      href: `/projects/${p.slug}`,
       title: p.name,
       summary: (p.tagline || p.description || "").slice(0, 140),
-      meta: cat.shortLabel,
+      meta: cat.groupLabel,
       tags: [...p.tech.slice(0, 3), ...p.platforms.slice(0, 2)],
-      badge: p.liveUrl ? "Live" : p.downloads.length > 0 ? "Download" : undefined,
+      badge: p.liveUrl ? "Browser" : p.downloads.length > 0 ? "Download" : undefined,
     };
   });
 

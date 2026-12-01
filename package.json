@@ -7,7 +7,7 @@
     "dev": "next dev",
     "build": "tsx scripts/validate-showcase.ts --strict && next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint src scripts tests --max-warnings=0",
     "sync:github": "tsx scripts/sync-github.ts",
     "validate:showcase": "tsx scripts/validate-showcase.ts",
     "check:bundle": "node scripts/check-bundle-budget.mjs",

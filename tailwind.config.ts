@@ -24,7 +24,14 @@ const config: Config = {
           ink: "var(--accent-ink)",
           soft: "var(--accent-soft)",
         },
-        // Semantic alias preserved for gradual migration clarity
+        success: {
+          DEFAULT: "var(--success)",
+          soft: "var(--success-soft)",
+        },
+        warning: {
+          DEFAULT: "var(--warning)",
+          soft: "var(--warning-soft)",
+        },
         academic: {
           DEFAULT: "var(--accent)",
           hover: "var(--accent-hover)",
@@ -47,7 +54,7 @@ const config: Config = {
           "serif",
         ],
         mono: [
-          '"JetBrains Mono"',
+          "var(--font-mono)",
           "ui-monospace",
           "SFMono-Regular",
           "Menlo",
@@ -56,9 +63,12 @@ const config: Config = {
           "monospace",
         ],
       },
+      maxWidth: {
+        page: "65rem", // 1040px
+      },
       borderRadius: {
-        card: "0.75rem",
-        control: "0.625rem",
+        card: "0.75rem", // 12px
+        control: "0.625rem", // 10px
       },
       boxShadow: {
         sheet: "0 -10px 36px rgba(0, 0, 0, 0.14), 0 4px 16px rgba(0, 0, 0, 0.08)",

@@ -5,6 +5,8 @@ import { formatRelativeDate, formatShortDate } from "../../src/lib/format-date";
 import { curatedCollections } from "../../src/config/collections";
 import { getWorkBySlug } from "../../src/lib/catalog/queries";
 import { getProjectBySlug } from "../../src/lib/showcase/queries";
+import { sanitizeOgText } from "../../src/lib/og-text";
+import { stripTimestampFields } from "../../scripts/check-sync-diff.mjs";
 
 describe("Unified search fuzzy matching", () => {
   const items = [
@@ -77,5 +79,25 @@ describe("Curated collections integrity", () => {
         }
       }
     }
+  });
+});
+
+describe("OG text sanitization and sync timestamp stripping", () => {
+  it("strips emoji and pictographs while preserving readable punctuation", () => {
+    expect(sanitizeOgText("Voxel Toy Box 🎲")).toBe("Voxel Toy Box");
+    expect(sanitizeOgText("L2 Writing AI Sandbox 📚🔬")).toBe("L2 Writing AI Sandbox");
+    expect(sanitizeOgText("Mise — Guided Cooking")).toBe("Mise — Guided Cooking");
+  });
+
+  it("strips timestamp fields before comparing catalogs", () => {
+    const a = stripTimestampFields({
+      generatedAt: "2026-11-29T00:00:00Z",
+      works: [{ slug: "a", lastPushedAt: "2026-11-29T00:00:00Z" }],
+    });
+    const b = stripTimestampFields({
+      generatedAt: "2026-11-30T00:00:00Z",
+      works: [{ slug: "a", lastPushedAt: "2026-11-30T00:00:00Z" }],
+    });
+    expect(a).toEqual(b);
   });
 });

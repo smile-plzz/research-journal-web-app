@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import {
   getAllWorks,
   getManuscriptContent,
@@ -9,21 +9,30 @@ import {
 } from "@/lib/catalog/queries";
 import { getRelatedProjectsForWork } from "@/lib/showcase/queries";
 import { getDomainById } from "@/config/domains";
+import { getSupervisorForWork } from "@/config/profile";
 import { siteConfig } from "@/config/site";
 import { getArchetypeDescription } from "@/lib/classification/detect-archetype";
 import { preprocessGithubMarkdown } from "@/lib/markdown/refine";
 import { extractMarkdownHeadings } from "@/lib/markdown/reader-prefs";
 import { ServerMarkdown } from "@/components/markdown/ServerMarkdown";
 import { WorkReaderShell } from "@/components/publication/WorkReaderShell";
+import { AbstractBlock } from "@/components/publication/AbstractBlock";
 import { ArtifactList } from "@/components/publication/ArtifactList";
 import { formatWorkCitation } from "@/lib/catalog/citations";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { ChipList } from "@/components/ui/Chip";
-import { ShareButton } from "@/components/ui/ShareButton";
 
 interface WorkPageProps {
   params: Promise<{ slug: string }>;
 }
+
+const TYPE_LABELS: Record<string, string> = {
+  thesis: "Thesis",
+  "research-monograph": "Monograph",
+  "empirical-study": "Empirical study",
+  "technical-report": "Technical report",
+  "computational-study": "Computational study",
+  "working-paper": "Working paper",
+};
 
 export async function generateStaticParams() {
   return getAllWorks().map((w) => ({ slug: w.slug }));
@@ -95,9 +104,11 @@ export default async function WorkDetailPage({ params }: WorkPageProps) {
   const manuscriptContent = getManuscriptContent(work.slug);
   const archetypeDesc = getArchetypeDescription(work.archetype);
   const relatedProjects = getRelatedProjectsForWork(work.slug);
+  const supervisorCredit = getSupervisorForWork(work.slug);
   const primaryEdition = work.editions[0];
   const [repoOwner, repoName] = (
-    primaryEdition?.fullName || `smile-plzz/${primaryEdition?.repoName || work.slug}`
+    primaryEdition?.fullName ||
+    `smile-plzz/${primaryEdition?.repoName || work.slug}`
   ).split("/");
 
   const primaryRepoContext = {
@@ -116,16 +127,12 @@ export default async function WorkDetailPage({ params }: WorkPageProps) {
       )
     : [];
 
-  const displayDate = work.publishedAt
-    ? new Date(work.publishedAt).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
-    : new Date(work.lastPushedAt).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-      });
+  const year = new Date(work.publishedAt || work.lastPushedAt).getFullYear();
+  const metaParts = [
+    TYPE_LABELS[work.type] || work.status,
+    Number.isNaN(year) ? null : String(year),
+    work.readingTimeMinutes ? `${work.readingTimeMinutes} min read` : null,
+  ].filter(Boolean);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -135,6 +142,12 @@ export default async function WorkDetailPage({ params }: WorkPageProps) {
     author: work.authors.map((a) => ({
       "@type": "Person",
       name: a.name,
+      url: siteConfig.links.portfolio,
+      sameAs: [
+        siteConfig.links.portfolio,
+        siteConfig.links.github,
+        siteConfig.links.linkedin,
+      ],
       affiliation: a.affiliation
         ? { "@type": "Organization", name: a.affiliation }
         : undefined,
@@ -145,7 +158,7 @@ export default async function WorkDetailPage({ params }: WorkPageProps) {
     publisher: {
       "@type": "Person",
       name: siteConfig.author.name,
-      url: siteConfig.author.githubUrl,
+      url: siteConfig.links.portfolio,
     },
   };
 
@@ -159,88 +172,51 @@ export default async function WorkDetailPage({ params }: WorkPageProps) {
       <article className="space-y-8 pb-16 lg:pb-0">
         <Breadcrumbs
           items={[
-            { label: "Research", href: "/#research-archive" },
+            { label: "Research", href: "/research" },
             ...(domain
-              ? [{ label: domain.shortName, href: `/research-areas/${domain.slug}` }]
+              ? [
+                  {
+                    label: domain.shortName,
+                    href: `/research?area=${domain.slug}`,
+                  },
+                ]
               : []),
             { label: work.title },
           ]}
         />
 
-        {/* Reading-first Publication Header */}
-        <header className="space-y-4 max-w-[68ch]">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-secondary">
-            <span>{work.status}</span>
-            {domain && (
-              <>
-                <span aria-hidden="true">·</span>
-                <Link
-                  href={`/research-areas/${domain.slug}`}
-                  className="hover:text-ink transition-colors"
-                >
-                  {domain.shortName}
-                </Link>
-              </>
-            )}
-            <span aria-hidden="true">·</span>
-            <time dateTime={work.publishedAt || work.lastPushedAt}>
-              {displayDate}
-            </time>
-            {work.readingTimeMinutes && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span>{work.readingTimeMinutes} min read</span>
-              </>
-            )}
+        {/* Above the fold: 1 meta line, title, author, abstract */}
+        <header className="space-y-3 max-w-[68ch]">
+          <div className="text-[13px] leading-5 text-ink-secondary">
+            {metaParts.join(" · ")}
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-tight leading-[1.16]">
+          <h1 className="font-serif text-[28px] leading-[36px] sm:text-[32px] sm:leading-[40px] font-semibold text-ink tracking-[-0.015em]">
             {work.title}
           </h1>
 
-          {work.subtitle && (
-            <p className="font-serif italic text-lg text-ink-secondary leading-relaxed">
-              {work.subtitle}
-            </p>
-          )}
-
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <div className="text-sm text-ink-secondary">
-              <span className="font-medium text-ink">
-                {work.authors.map((a) => a.name).join(", ")}
+          <div className="text-[13px] leading-5 text-ink-secondary flex flex-wrap items-center gap-x-2 gap-y-1">
+            <a
+              href={siteConfig.links.portfolio}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-ink hover:text-accent transition-colors"
+            >
+              <span>{work.authors.map((a) => a.name).join(", ")}</span>
+              <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+            </a>
+            {supervisorCredit && (
+              <span>
+                · Supervised by {supervisorCredit.supervisor} (
+                {supervisorCredit.institution})
               </span>
-              {work.authors[0]?.affiliation && (
-                <span> · {work.authors[0].affiliation}</span>
-              )}
-            </div>
-
-            <ShareButton
-              title={work.title}
-              text={work.abstract.slice(0, 140)}
-              url={`${siteConfig.url}/works/${work.slug}`}
-            />
+            )}
           </div>
-
-          <ChipList items={work.keywords} maxVisible={2} />
         </header>
 
-        {/* Abstract */}
-        <section
-          aria-labelledby="abstract-heading"
-          className="max-w-[68ch] space-y-2 pt-2"
-        >
-          <h2
-            id="abstract-heading"
-            className="text-xs font-medium uppercase tracking-wider text-ink-secondary"
-          >
-            Abstract
-          </h2>
-          <p className="font-serif text-base sm:text-[17px] text-ink leading-relaxed">
-            {work.abstract}
-          </p>
-        </section>
+        <AbstractBlock abstract={work.abstract} abstractBn={work.abstractBn} />
 
-        {/* Body + Controls (Cite/Sources sheet, Reading progress, TOC sheet) */}
+        {/* Read & Cite buttons + Reader controls + Body */}
         <WorkReaderShell
           work={work}
           headings={headings}
@@ -255,8 +231,8 @@ export default async function WorkDetailPage({ params }: WorkPageProps) {
               baseHeadingLevel={2}
             />
           ) : (
-            <p className="text-sm text-ink-secondary">
-              Full text is hosted in the source repository. Open Cite / Sources above to
+            <p className="text-[15px] leading-6 text-ink-secondary">
+              Full text is hosted in the source repository. Open the Edition menu above to
               view repository links.
             </p>
           )}
@@ -265,9 +241,9 @@ export default async function WorkDetailPage({ params }: WorkPageProps) {
         {/* Print-only expanded citation */}
         <section
           data-print-citation="true"
-          className="hidden print:block space-y-2 text-xs"
+          className="hidden print:block space-y-2 text-[13px]"
         >
-          <h2 className="font-serif font-semibold text-sm">Citation</h2>
+          <h2 className="font-serif font-semibold text-base">Citation</h2>
           <p>{formatWorkCitation(work, "apa")}</p>
           <pre className="whitespace-pre-wrap font-mono text-[9pt]">
             {formatWorkCitation(work, "bibtex")}
@@ -280,21 +256,21 @@ export default async function WorkDetailPage({ params }: WorkPageProps) {
         {/* Companion Software */}
         {relatedProjects.length > 0 && (
           <section className="space-y-3 pt-6 border-t border-hairline max-w-[68ch]">
-            <h2 className="font-serif text-lg font-semibold text-ink">
+            <h2 className="font-serif text-[22px] leading-[30px] font-semibold text-ink">
               Companion software
             </h2>
             <div className="space-y-2.5">
               {relatedProjects.map((proj) => (
                 <Link
                   key={proj.slug}
-                  href={`/showcase/${proj.slug}`}
+                  href={`/projects/${proj.slug}`}
                   className="block p-4 rounded-card border border-hairline bg-surface hover:border-hairline-strong transition-colors"
                 >
                   <div className="font-serif font-semibold text-base text-ink">
                     {proj.name}
                   </div>
                   {proj.tagline && (
-                    <p className="text-xs text-ink-secondary mt-0.5">
+                    <p className="text-[13px] leading-5 text-ink-secondary mt-0.5">
                       {proj.tagline}
                     </p>
                   )}
@@ -316,11 +292,11 @@ export default async function WorkDetailPage({ params }: WorkPageProps) {
                 href={`/works/${prevWork.slug}`}
                 className="min-h-[44px] p-4 rounded-card border border-hairline bg-surface hover:border-hairline-strong transition-colors text-left"
               >
-                <span className="inline-flex items-center gap-1 text-xs text-ink-secondary">
+                <span className="inline-flex items-center gap-1 text-[13px] leading-5 text-ink-secondary">
                   <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.5} />
                   Previous
                 </span>
-                <p className="mt-1 font-serif text-sm font-semibold text-ink line-clamp-2">
+                <p className="mt-1 font-serif text-[15px] font-semibold text-ink line-clamp-2">
                   {prevWork.title}
                 </p>
               </Link>
@@ -333,11 +309,11 @@ export default async function WorkDetailPage({ params }: WorkPageProps) {
                 href={`/works/${nextWork.slug}`}
                 className="min-h-[44px] p-4 rounded-card border border-hairline bg-surface hover:border-hairline-strong transition-colors text-left sm:text-right"
               >
-                <span className="inline-flex items-center gap-1 text-xs text-ink-secondary">
+                <span className="inline-flex items-center gap-1 text-[13px] leading-5 text-ink-secondary">
                   Next
                   <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                 </span>
-                <p className="mt-1 font-serif text-sm font-semibold text-ink line-clamp-2">
+                <p className="mt-1 font-serif text-[15px] font-semibold text-ink line-clamp-2">
                   {nextWork.title}
                 </p>
               </Link>

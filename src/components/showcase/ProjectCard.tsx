@@ -1,14 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Download, ExternalLink } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import {
   Project,
-  PROJECT_PLATFORM_LABELS,
   PROJECT_STATUS_META,
   getCategoryMeta,
 } from "@/lib/showcase/schema";
 import { formatRelativeDate } from "@/lib/format-date";
-import { Chip, ChipList } from "@/components/ui/Chip";
+import { ChipList } from "@/components/ui/Chip";
+import { ProjectCoverTile } from "./ProjectCoverTile";
 
 export type ProjectCardData = Pick<
   Project,
@@ -25,17 +25,16 @@ export type ProjectCardData = Pick<
   | "downloads"
   | "updatedAt"
   | "curated"
-  | "needsReview"
   | "featured"
   | "order"
 >;
 
 interface ProjectCardProps {
   project: ProjectCardData;
-  showCover?: boolean;
+  showVisual?: boolean;
 }
 
-export function ProjectCard({ project, showCover = false }: ProjectCardProps) {
+export function ProjectCard({ project, showVisual = true }: ProjectCardProps) {
   const categoryMeta = getCategoryMeta(project.category);
   const statusMeta = PROJECT_STATUS_META[project.status];
   const primaryDownload = project.downloads[0];
@@ -45,113 +44,61 @@ export function ProjectCard({ project, showCover = false }: ProjectCardProps) {
     "Open details to see how it works.";
   const updatedLabel = formatRelativeDate(project.updatedAt);
 
-  const platformBadge = project.liveUrl
-    ? "Web"
-    : project.platforms[0]
-    ? PROJECT_PLATFORM_LABELS[project.platforms[0]] || project.platforms[0]
-    : null;
+  const actionLabel = project.liveUrl
+    ? "Open app"
+    : primaryDownload
+    ? "Download"
+    : "View project";
 
-  const isDev = process.env.NODE_ENV === "development";
+  const metaParts = [
+    categoryMeta.groupLabel,
+    statusMeta.label,
+    updatedLabel ? `Worked on ${updatedLabel}` : null,
+  ].filter(Boolean);
 
   return (
-    <article className="rounded-card border border-hairline bg-surface hover:border-hairline-strong transition-colors duration-150 flex flex-col justify-between overflow-hidden">
-      <div>
-        {showCover && project.cover && (
-          <Link
-            href={`/showcase/${project.slug}`}
-            className="block relative w-full aspect-[16/9] bg-surface-muted border-b border-hairline overflow-hidden"
-            aria-label={`Open ${project.name}`}
-          >
-            <Image
-              src={project.cover}
-              alt={`${project.name} preview`}
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-cover"
-            />
-          </Link>
-        )}
+    <Link
+      href={`/projects/${project.slug}`}
+      className="group rounded-card border border-hairline bg-surface hover:border-hairline-strong transition-colors duration-150 ease-out p-4 sm:p-6 flex flex-col justify-between gap-4"
+    >
+      <div className="space-y-3">
+        {showVisual &&
+          (project.cover ? (
+            <div className="relative w-full aspect-[16/10] rounded-lg overflow-hidden bg-surface-muted border border-hairline">
+              <Image
+                src={project.cover}
+                alt={`${project.name} preview`}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="object-cover"
+              />
+            </div>
+          ) : (
+            <ProjectCoverTile name={project.name} category={project.category} />
+          ))}
 
-        <div className="p-5 space-y-3">
-          {/* Quiet metadata line */}
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-secondary">
-            <span>{categoryMeta.shortLabel}</span>
-            <span aria-hidden="true">·</span>
-            <span>{statusMeta.label}</span>
-            {platformBadge && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span>{platformBadge}</span>
-              </>
-            )}
-            {updatedLabel && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span>Updated {updatedLabel}</span>
-              </>
-            )}
-            {isDev && project.needsReview && (
-              <Chip className="ml-auto">Needs review</Chip>
-            )}
-          </div>
-
-          {/* Title + one-line summary */}
-          <div className="space-y-1.5">
-            <h3 className="font-serif text-lg sm:text-xl font-semibold text-ink leading-snug">
-              <Link
-                href={`/showcase/${project.slug}`}
-                className="hover:text-accent transition-colors duration-150"
-              >
-                {project.name}
-              </Link>
-            </h3>
-            <p className="text-sm text-ink-secondary leading-relaxed line-clamp-2">
-              {summaryText}
-            </p>
-          </div>
-
-          {/* Max 2 visible tags + "+N" */}
-          <ChipList items={project.tech} maxVisible={2} />
+        <div className="text-[13px] leading-5 text-ink-secondary truncate">
+          {metaParts.join(" · ")}
         </div>
+
+        <div className="space-y-1">
+          <h3 className="font-serif text-lg font-semibold text-ink leading-snug line-clamp-2 group-hover:text-accent transition-colors duration-150">
+            {project.name}
+          </h3>
+          <p className="text-[15px] leading-6 text-ink-secondary line-clamp-1">
+            {summaryText}
+          </p>
+        </div>
+
+        <ChipList items={project.tech} maxVisible={3} />
       </div>
 
-      {/* Quiet footer action */}
-      <div className="px-5 py-3 border-t border-hairline flex items-center justify-between gap-3 text-sm">
-        {project.liveUrl ? (
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="min-h-[44px] inline-flex items-center gap-1.5 font-medium text-accent hover:text-accent-hover transition-colors"
-          >
-            <span>Try live</span>
-            <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.5} />
-          </a>
-        ) : primaryDownload ? (
-          <a
-            href={primaryDownload.url}
-            className="min-h-[44px] inline-flex items-center gap-1.5 font-medium text-accent hover:text-accent-hover transition-colors"
-          >
-            <Download className="w-3.5 h-3.5" strokeWidth={1.5} />
-            <span>Download</span>
-          </a>
-        ) : (
-          <Link
-            href={`/showcase/${project.slug}`}
-            className="min-h-[44px] inline-flex items-center gap-1.5 font-medium text-accent hover:text-accent-hover transition-colors"
-          >
-            <span>Open project</span>
-            <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
-          </Link>
-        )}
-
-        <Link
-          href={`/showcase/${project.slug}`}
-          className="min-h-[44px] inline-flex items-center gap-1 text-xs font-medium text-ink-secondary hover:text-ink transition-colors"
-        >
-          <span>Details</span>
-        </Link>
+      <div className="pt-3 border-t border-hairline flex items-center justify-between gap-3">
+        <span className="inline-flex items-center gap-1.5 text-[15px] font-medium text-accent">
+          <span>{actionLabel}</span>
+          <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+        </span>
       </div>
-    </article>
+    </Link>
   );
 }

@@ -107,7 +107,7 @@ export function BottomSheet({
               {title}
             </h2>
             {subtitle && (
-              <p className="text-xs text-ink-secondary truncate mt-0.5">{subtitle}</p>
+              <p className="text-[13px] leading-5 text-ink-secondary truncate mt-0.5">{subtitle}</p>
             )}
           </div>
           <button

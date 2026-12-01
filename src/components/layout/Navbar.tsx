@@ -16,12 +16,15 @@ export function Navbar() {
   const isReadingPage = pathname.startsWith("/works/");
 
   const isNavItemActive = (href: string) => {
-    if (href === "/") {
+    if (pathname === "/") return false;
+    if (href === "/research") {
       return (
-        pathname === "/" ||
-        pathname.startsWith("/works") ||
-        pathname.startsWith("/research-areas") ||
-        pathname.startsWith("/methodology")
+        pathname.startsWith("/research") || pathname.startsWith("/works")
+      );
+    }
+    if (href === "/projects") {
+      return (
+        pathname.startsWith("/projects") || pathname.startsWith("/showcase")
       );
     }
     return pathname.startsWith(href);
@@ -34,19 +37,19 @@ export function Navbar() {
           isReadingPage ? "relative" : "sticky top-0"
         } z-40 border-b border-hairline bg-bg/92 backdrop-blur-sm transition-colors duration-150`}
       >
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+        <div className="max-w-page mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
           {/* Wordmark */}
           <Link
             href="/"
-            className="min-h-[44px] inline-flex items-center font-serif text-base sm:text-lg font-semibold tracking-tight text-ink hover:text-accent transition-colors truncate"
+            className="min-h-[44px] inline-flex items-center font-serif text-base sm:text-lg font-semibold tracking-tight text-ink hover:text-accent transition-colors duration-150 truncate"
           >
             {siteConfig.name}
           </Link>
 
-          {/* Desktop Navigation */}
+          {/* Desktop Navigation — identical 3 links as mobile */}
           <nav
             aria-label="Main navigation"
-            className="hidden md:flex items-center gap-1 text-sm"
+            className="hidden md:flex items-center gap-1 text-[15px]"
           >
             {siteConfig.nav.map((item) => {
               const active = isNavItemActive(item.href);
@@ -54,10 +57,11 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`min-h-[44px] px-3 inline-flex items-center rounded-control transition-colors duration-150 ${
+                  aria-current={active ? "page" : undefined}
+                  className={`min-h-[40px] px-3 inline-flex items-center rounded-control transition-colors duration-150 ${
                     active
-                      ? "font-medium text-ink bg-surface-muted"
-                      : "text-ink-secondary hover:text-ink hover:bg-surface-muted/60"
+                      ? "font-medium text-accent bg-accent-soft"
+                      : "text-ink-secondary hover:text-ink hover:bg-surface-muted"
                   }`}
                 >
                   {item.label}
@@ -83,7 +87,7 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Bottom Sheet Navigation */}
+      {/* Mobile Bottom Sheet Navigation — identical 3 links */}
       <BottomSheet
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
@@ -91,26 +95,18 @@ export function Navbar() {
         subtitle={siteConfig.subtitle}
       >
         <nav aria-label="Mobile navigation" className="space-y-1">
-          {[
-            { label: "Research", href: "/" },
-            { label: "Showcase", href: "/showcase" },
-            { label: "Research Areas", href: "/research-areas" },
-            { label: "Methodology", href: "/methodology" },
-            { label: "About", href: "/about" },
-          ].map((item) => {
-            const active =
-              item.href === "/"
-                ? pathname === "/" || pathname.startsWith("/works")
-                : pathname.startsWith(item.href);
+          {siteConfig.nav.map((item) => {
+            const active = isNavItemActive(item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? "page" : undefined}
                 onClick={() => setMenuOpen(false)}
-                className={`min-h-[48px] px-3 rounded-control flex items-center justify-between text-base transition-colors ${
+                className={`min-h-[48px] px-3 rounded-control flex items-center justify-between text-[15px] transition-colors duration-150 ${
                   active
-                    ? "bg-surface-muted font-medium text-ink"
-                    : "text-ink-secondary hover:bg-surface-muted/70 hover:text-ink"
+                    ? "bg-accent-soft font-medium text-accent"
+                    : "text-ink-secondary hover:bg-surface-muted hover:text-ink"
                 }`}
               >
                 <span>{item.label}</span>
@@ -118,13 +114,23 @@ export function Navbar() {
             );
           })}
 
-          <div className="pt-3 mt-3 border-t border-hairline">
+          <div className="pt-3 mt-3 border-t border-hairline space-y-1">
+            <a
+              href={siteConfig.links.portfolio}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
+              className="min-h-[48px] px-3 rounded-control flex items-center justify-between text-[15px] text-ink-secondary hover:bg-surface-muted hover:text-ink transition-colors duration-150"
+            >
+              <span>Portfolio</span>
+              <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
+            </a>
             <a
               href={siteConfig.links.github}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="min-h-[48px] px-3 rounded-control flex items-center justify-between text-base text-ink-secondary hover:bg-surface-muted/70 hover:text-ink transition-colors"
+              className="min-h-[48px] px-3 rounded-control flex items-center justify-between text-[15px] text-ink-secondary hover:bg-surface-muted hover:text-ink transition-colors duration-150"
             >
               <span>GitHub</span>
               <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />

@@ -55,7 +55,7 @@ export function CitationBox({ work }: CitationBoxProps) {
             role="tab"
             aria-selected={format === fmt}
             onClick={() => setFormat(fmt)}
-            className={`min-h-[36px] px-3 rounded-lg uppercase text-xs font-mono transition-colors ${
+            className={`min-h-[36px] px-3 rounded-lg uppercase text-[13px] leading-5 font-mono transition-colors ${
               format === fmt
                 ? "bg-accent text-accent-ink font-medium"
                 : "text-ink-secondary hover:text-ink"
@@ -66,7 +66,7 @@ export function CitationBox({ work }: CitationBoxProps) {
         ))}
       </div>
 
-      <pre className="p-3.5 rounded-control bg-surface-muted border border-hairline text-xs font-mono text-ink overflow-x-auto whitespace-pre-wrap break-words leading-relaxed select-all">
+      <pre className="p-3.5 rounded-control bg-surface-muted border border-hairline text-[13px] leading-relaxed font-mono text-ink overflow-x-auto whitespace-pre-wrap break-words select-all">
         {currentText}
       </pre>
 
@@ -92,7 +92,7 @@ export function CitationBox({ work }: CitationBoxProps) {
         <button
           type="button"
           onClick={handleDownloadBibtex}
-          className={buttonClasses({ variant: "quiet" })}
+          className={buttonClasses({ variant: "secondary" })}
         >
           <Download className="w-4 h-4" strokeWidth={1.5} />
           <span>Download .bib</span>

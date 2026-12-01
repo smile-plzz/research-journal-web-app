@@ -1,137 +1,180 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ChevronDown, Search, X } from "lucide-react";
-import {
-  PROJECT_CATEGORIES,
-  PROJECT_PLATFORM_LABELS,
-  PROJECT_STATUS_META,
-  ProjectCategory,
-  ProjectPlatform,
-  ProjectStatus,
-} from "@/lib/showcase/schema";
+import { getCategoryMeta, ProjectGroupId } from "@/lib/showcase/schema";
 import { ProjectCard, ProjectCardData } from "./ProjectCard";
 import { buttonClasses } from "@/components/ui/Button";
+import { EmptyState } from "@/components/ui/EmptyState";
 
-interface ShowcaseBrowserProps {
-  initialProjects: ProjectCardData[];
-  defaultCategory?: ProjectCategory | "all";
-  hideCategoryPills?: boolean;
-}
+export type IntentFilter =
+  | "all"
+  | "browser"
+  | "windows"
+  | "android"
+  | "code";
 
-function SearchParamsSync({
-  onParamsChange,
+const INTENT_OPTIONS: { id: IntentFilter; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "browser", label: "Use in browser" },
+  { id: "windows", label: "Download for Windows" },
+  { id: "android", label: "Get on Android" },
+  { id: "code", label: "Explore the code" },
+];
+
+const GROUP_OPTIONS: { id: ProjectGroupId | "all"; label: string }[] = [
+  { id: "all", label: "All categories" },
+  { id: "web", label: "Web apps" },
+  { id: "desktop-mobile", label: "Desktop and mobile" },
+  { id: "data-tools", label: "Data and research tools" },
+  { id: "games-experiments", label: "Games and experiments" },
+];
+
+function ParamsSync({
+  onSync,
 }: {
-  onParamsChange: (params: {
-    status: string | null;
-    platform: string | null;
-    q: string | null;
+  onSync: (params: {
+    intent: IntentFilter;
+    group: ProjectGroupId | "all";
+    sort: "featured" | "date" | "name";
+    q: string;
   }) => void;
 }) {
   const searchParams = useSearchParams();
-  const prevRef = useRef<string | null>(null);
 
   useEffect(() => {
-    const serialized = searchParams.toString();
-    if (prevRef.current === null && serialized === "") {
-      prevRef.current = serialized;
-      return;
+    const doParam = searchParams.get("do") || "";
+    const statusParam = searchParams.get("status") || "";
+    const platformParam = searchParams.get("platform") || "";
+    const groupParam = searchParams.get("group") || "";
+    const sortParam = searchParams.get("sort") || "featured";
+    const qParam = searchParams.get("q") || "";
+
+    let intent: IntentFilter = "all";
+    if (INTENT_OPTIONS.some((o) => o.id === doParam)) {
+      intent = doParam as IntentFilter;
+    } else if (statusParam === "live" || platformParam === "web") {
+      intent = "browser";
+    } else if (platformParam === "windows") {
+      intent = "windows";
+    } else if (platformParam === "android") {
+      intent = "android";
     }
-    if (prevRef.current !== serialized) {
-      prevRef.current = serialized;
-      onParamsChange({
-        status: searchParams.get("status"),
-        platform: searchParams.get("platform"),
-        q: searchParams.get("q"),
-      });
-    }
-  }, [searchParams, onParamsChange]);
+
+    const group: ProjectGroupId | "all" = GROUP_OPTIONS.some(
+      (g) => g.id === groupParam
+    )
+      ? (groupParam as ProjectGroupId | "all")
+      : "all";
+
+    const sort =
+      sortParam === "date" || sortParam === "name" ? sortParam : "featured";
+
+    onSync({ intent, group, sort, q: qParam });
+  }, [searchParams, onSync]);
 
   return null;
 }
 
-export function ShowcaseBrowser({
-  initialProjects,
-  defaultCategory = "all",
-  hideCategoryPills = false,
-}: ShowcaseBrowserProps) {
+function matchesIntent(project: ProjectCardData, intent: IntentFilter): boolean {
+  switch (intent) {
+    case "all":
+      return true;
+    case "browser":
+      return Boolean(project.liveUrl);
+    case "windows":
+      return (
+        project.platforms.includes("windows") ||
+        project.downloads.some((d) =>
+          d.platform.toLowerCase().includes("windows")
+        )
+      );
+    case "android":
+      return (
+        project.platforms.includes("android") ||
+        project.downloads.some((d) =>
+          d.platform.toLowerCase().includes("android")
+        )
+      );
+    case "code":
+      return !project.liveUrl && project.downloads.length === 0;
+  }
+}
+
+interface ShowcaseBrowserProps {
+  initialProjects: ProjectCardData[];
+}
+
+export function ShowcaseBrowser({ initialProjects }: ShowcaseBrowserProps) {
+  const router = useRouter();
+  const pathname = usePathname();
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<string>(defaultCategory);
-  const [selectedStatus, setSelectedStatus] = useState<string>("all");
-  const [selectedPlatform, setSelectedPlatform] = useState<string>("all");
-  const [sortBy, setSortBy] = useState<"featured" | "date" | "name">("featured");
+  const [selectedIntent, setSelectedIntent] = useState<IntentFilter>("all");
+  const [selectedGroup, setSelectedGroup] = useState<ProjectGroupId | "all">(
+    "all"
+  );
+  const [sortBy, setSortBy] = useState<"featured" | "date" | "name">(
+    "featured"
+  );
   const [showMore, setShowMore] = useState(false);
 
-  const handleParamsChange = useCallback(
+  const handleSync = useCallback(
     ({
-      status,
-      platform,
+      intent,
+      group,
+      sort,
       q,
     }: {
-      status: string | null;
-      platform: string | null;
-      q: string | null;
+      intent: IntentFilter;
+      group: ProjectGroupId | "all";
+      sort: "featured" | "date" | "name";
+      q: string;
     }) => {
-      if (status && status in PROJECT_STATUS_META) {
-        setSelectedStatus(status);
-      } else if (status === null) {
-        setSelectedStatus("all");
-      }
-
-      if (platform) {
-        setSelectedPlatform(platform);
-      } else {
-        setSelectedPlatform("all");
-      }
-
-      if (q !== null) {
-        setSearchQuery(q);
-      }
+      setSelectedIntent(intent);
+      setSelectedGroup(group);
+      setSortBy(sort);
+      setSearchQuery(q);
     },
     []
   );
 
-  const availablePlatforms = useMemo(() => {
-    const set = new Set<ProjectPlatform>();
-    for (const p of initialProjects) {
-      for (const pl of p.platforms) set.add(pl);
-    }
-    return Array.from(set);
-  }, [initialProjects]);
-
-  const categoryCounts = useMemo(() => {
-    const map = new Map<string, number>();
-    for (const p of initialProjects) {
-      map.set(p.category, (map.get(p.category) || 0) + 1);
-    }
-    return map;
-  }, [initialProjects]);
+  const pushUrlParams = useCallback(
+    (next: {
+      intent: IntentFilter;
+      group: ProjectGroupId | "all";
+      sort: "featured" | "date" | "name";
+      q: string;
+    }) => {
+      const params = new URLSearchParams();
+      if (next.intent !== "all") params.set("do", next.intent);
+      if (next.group !== "all") params.set("group", next.group);
+      if (next.sort !== "featured") params.set("sort", next.sort);
+      if (next.q.trim()) params.set("q", next.q.trim());
+      const qs = params.toString();
+      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    },
+    [pathname, router]
+  );
 
   const filteredProjects = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
 
     return initialProjects
       .filter((p) => {
-        if (selectedCategory !== "all" && p.category !== selectedCategory) {
-          return false;
-        }
-        if (selectedStatus !== "all" && p.status !== selectedStatus) {
-          return false;
-        }
-        if (
-          selectedPlatform !== "all" &&
-          !p.platforms.includes(selectedPlatform as ProjectPlatform)
-        ) {
-          return false;
+        if (!matchesIntent(p, selectedIntent)) return false;
+        if (selectedGroup !== "all") {
+          const meta = getCategoryMeta(p.category);
+          if (meta.groupId !== selectedGroup) return false;
         }
         if (q) {
+          const meta = getCategoryMeta(p.category);
           return (
             p.name.toLowerCase().includes(q) ||
             p.tagline.toLowerCase().includes(q) ||
             p.description.toLowerCase().includes(q) ||
             p.tech.some((t) => t.toLowerCase().includes(q)) ||
-            p.category.toLowerCase().includes(q) ||
+            meta.groupLabel.toLowerCase().includes(q) ||
             p.platforms.some((pl) => pl.toLowerCase().includes(q))
           );
         }
@@ -146,21 +189,18 @@ export function ShowcaseBrowser({
             const orderB = b.order ?? 999;
             if (orderA !== orderB) return orderA - orderB;
           }
-          return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
+          return (
+            new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+          );
         }
         if (sortBy === "date") {
-          return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
+          return (
+            new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+          );
         }
         return a.name.localeCompare(b.name);
       });
-  }, [
-    initialProjects,
-    searchQuery,
-    selectedCategory,
-    selectedStatus,
-    selectedPlatform,
-    sortBy,
-  ]);
+  }, [initialProjects, searchQuery, selectedIntent, selectedGroup, sortBy]);
 
   const curatedMatches = useMemo(
     () => filteredProjects.filter((p) => p.curated),
@@ -174,16 +214,16 @@ export function ShowcaseBrowser({
 
   const hasActiveFilters =
     searchQuery !== "" ||
-    selectedCategory !== defaultCategory ||
-    selectedStatus !== "all" ||
-    selectedPlatform !== "all";
+    selectedIntent !== "all" ||
+    selectedGroup !== "all" ||
+    sortBy !== "featured";
 
   const clearFilters = () => {
     setSearchQuery("");
-    setSelectedCategory(defaultCategory);
-    setSelectedStatus("all");
-    setSelectedPlatform("all");
+    setSelectedIntent("all");
+    setSelectedGroup("all");
     setSortBy("featured");
+    router.replace(pathname, { scroll: false });
   };
 
   const showUncuratedGrid =
@@ -192,12 +232,12 @@ export function ShowcaseBrowser({
   return (
     <div className="space-y-6">
       <Suspense fallback={null}>
-        <SearchParamsSync onParamsChange={handleParamsChange} />
+        <ParamsSync onSync={handleSync} />
       </Suspense>
 
-      {/* Large Search Field on Top */}
+      {/* Search Field */}
       <div className="relative">
-        <label htmlFor="showcase-search-input" className="sr-only">
+        <label htmlFor="projects-search-input" className="sr-only">
           Search projects
         </label>
         <Search
@@ -205,20 +245,37 @@ export function ShowcaseBrowser({
           strokeWidth={1.5}
         />
         <input
-          id="showcase-search-input"
+          id="projects-search-input"
           type="search"
           inputMode="search"
           enterKeyHint="search"
           autoComplete="off"
           value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search apps, desktop software, platforms, or tools..."
-          className="w-full min-h-[48px] pl-10 pr-11 py-3 rounded-control border border-hairline-strong bg-surface text-base sm:text-sm text-ink placeholder:text-ink-secondary focus:outline-none"
+          onChange={(e) => {
+            const q = e.target.value;
+            setSearchQuery(q);
+            pushUrlParams({
+              intent: selectedIntent,
+              group: selectedGroup,
+              sort: sortBy,
+              q,
+            });
+          }}
+          placeholder="Search web apps, Windows software, Android tools..."
+          className="w-full min-h-[44px] pl-10 pr-11 py-2 rounded-control border border-hairline-strong bg-surface text-[15px] text-ink placeholder:text-ink-secondary focus:outline-none"
         />
         {searchQuery && (
           <button
             type="button"
-            onClick={() => setSearchQuery("")}
+            onClick={() => {
+              setSearchQuery("");
+              pushUrlParams({
+                intent: selectedIntent,
+                group: selectedGroup,
+                sort: sortBy,
+                q: "",
+              });
+            }}
             aria-label="Clear search"
             className="absolute right-1 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-ink-secondary hover:text-ink"
           >
@@ -227,78 +284,67 @@ export function ShowcaseBrowser({
         )}
       </div>
 
-      {/* Horizontally Scrollable Category Pills on Mobile */}
-      {!hideCategoryPills && (
+      {/* Primary Question: What do you want to do? */}
+      <div className="space-y-2.5">
+        <div className="text-[13px] leading-5 font-medium text-ink-secondary">
+          What do you want to do?
+        </div>
         <div
           role="tablist"
-          aria-label="Filter by category"
+          aria-label="What do you want to do?"
           className="flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap pb-1"
         >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={selectedCategory === "all"}
-            onClick={() => setSelectedCategory("all")}
-            className={`min-h-[40px] px-3.5 rounded-full text-xs font-medium whitespace-nowrap flex-shrink-0 transition-colors duration-150 ${
-              selectedCategory === "all"
-                ? "bg-accent text-accent-ink"
-                : "bg-surface border border-hairline text-ink-secondary hover:text-ink"
-            }`}
-          >
-            All ({initialProjects.length})
-          </button>
-
-          {PROJECT_CATEGORIES.map((cat) => {
-            const count = categoryCounts.get(cat.id) || 0;
-            if (count === 0) return null;
-            const active = selectedCategory === cat.id;
+          {INTENT_OPTIONS.map((opt) => {
+            const active = selectedIntent === opt.id;
             return (
               <button
-                key={cat.id}
+                key={opt.id}
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`min-h-[40px] px-3.5 rounded-full text-xs font-medium whitespace-nowrap flex-shrink-0 transition-colors duration-150 ${
+                onClick={() => {
+                  setSelectedIntent(opt.id);
+                  pushUrlParams({
+                    intent: opt.id,
+                    group: selectedGroup,
+                    sort: sortBy,
+                    q: searchQuery,
+                  });
+                }}
+                className={`min-h-[40px] px-3.5 rounded-full text-[13px] leading-5 font-medium whitespace-nowrap flex-shrink-0 transition-colors duration-150 ${
                   active
                     ? "bg-accent text-accent-ink"
                     : "bg-surface border border-hairline text-ink-secondary hover:text-ink"
                 }`}
               >
-                {cat.label} ({count})
+                {opt.label}
               </button>
             );
           })}
         </div>
-      )}
+      </div>
 
-      {/* Compact Secondary Filters + Count */}
+      {/* Secondary Row: Category Group + Sort + Count */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-hairline">
         <div className="flex flex-wrap items-center gap-2">
           <select
-            aria-label="Filter by status"
-            value={selectedStatus}
-            onChange={(e) => setSelectedStatus(e.target.value)}
-            className="min-h-[44px] px-3 py-2 rounded-control border border-hairline bg-surface text-sm text-ink focus:outline-none"
+            aria-label="Filter by category"
+            value={selectedGroup}
+            onChange={(e) => {
+              const group = e.target.value as ProjectGroupId | "all";
+              setSelectedGroup(group);
+              pushUrlParams({
+                intent: selectedIntent,
+                group,
+                sort: sortBy,
+                q: searchQuery,
+              });
+            }}
+            className="min-h-[44px] sm:min-h-[40px] px-3 py-2 rounded-control border border-hairline-strong bg-surface text-[15px] text-ink focus:outline-none"
           >
-            <option value="all">All statuses</option>
-            {(Object.keys(PROJECT_STATUS_META) as ProjectStatus[]).map((status) => (
-              <option key={status} value={status}>
-                {PROJECT_STATUS_META[status].label}
-              </option>
-            ))}
-          </select>
-
-          <select
-            aria-label="Filter by platform"
-            value={selectedPlatform}
-            onChange={(e) => setSelectedPlatform(e.target.value)}
-            className="min-h-[44px] px-3 py-2 rounded-control border border-hairline bg-surface text-sm text-ink focus:outline-none"
-          >
-            <option value="all">All platforms</option>
-            {availablePlatforms.map((pl) => (
-              <option key={pl} value={pl}>
-                {PROJECT_PLATFORM_LABELS[pl] || pl}
+            {GROUP_OPTIONS.map((g) => (
+              <option key={g.id} value={g.id}>
+                {g.label}
               </option>
             ))}
           </select>
@@ -306,18 +352,25 @@ export function ShowcaseBrowser({
           <select
             aria-label="Sort projects"
             value={sortBy}
-            onChange={(e) =>
-              setSortBy(e.target.value as "featured" | "date" | "name")
-            }
-            className="min-h-[44px] px-3 py-2 rounded-control border border-hairline bg-surface text-sm text-ink focus:outline-none"
+            onChange={(e) => {
+              const sort = e.target.value as "featured" | "date" | "name";
+              setSortBy(sort);
+              pushUrlParams({
+                intent: selectedIntent,
+                group: selectedGroup,
+                sort,
+                q: searchQuery,
+              });
+            }}
+            className="min-h-[44px] sm:min-h-[40px] px-3 py-2 rounded-control border border-hairline-strong bg-surface text-[15px] text-ink focus:outline-none"
           >
             <option value="featured">Featured first</option>
-            <option value="date">Recently updated</option>
-            <option value="name">Alphabetical</option>
+            <option value="date">Recently worked on</option>
+            <option value="name">A to Z</option>
           </select>
         </div>
 
-        <div className="flex items-center gap-3 text-xs text-ink-secondary">
+        <div className="flex items-center gap-3 text-[13px] leading-5 text-ink-secondary">
           <span>
             {filteredProjects.length}{" "}
             {filteredProjects.length === 1 ? "project" : "projects"}
@@ -326,9 +379,9 @@ export function ShowcaseBrowser({
             <button
               type="button"
               onClick={clearFilters}
-              className="min-h-[44px] inline-flex items-center text-accent hover:underline font-medium"
+              className="min-h-[44px] sm:min-h-[40px] inline-flex items-center text-accent hover:underline font-medium"
             >
-              Reset
+              Clear
             </button>
           )}
         </div>
@@ -336,26 +389,19 @@ export function ShowcaseBrowser({
 
       {/* Results */}
       {filteredProjects.length === 0 ? (
-        <div className="py-12 text-center space-y-3">
-          <p className="text-sm text-ink-secondary">
-            No projects match your current filters.
-          </p>
-          <button
-            type="button"
-            onClick={clearFilters}
-            className={buttonClasses({ variant: "quiet" })}
-          >
-            Clear filters
-          </button>
-        </div>
+        <EmptyState
+          message="No projects match your current selection."
+          actionLabel="Clear filters"
+          onAction={clearFilters}
+        />
       ) : (
-        <div className="space-y-10">
+        <div className="space-y-12">
           {curatedMatches.length > 0 && (
             <section className="space-y-4">
               <h2 className="sr-only">Curated projects</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {curatedMatches.map((project) => (
-                  <ProjectCard key={project.slug} project={project} />
+                  <ProjectCard key={project.slug} project={project} showVisual />
                 ))}
               </div>
             </section>
@@ -365,11 +411,11 @@ export function ShowcaseBrowser({
             <section className="pt-6 border-t border-hairline space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <h2 className="font-serif text-lg font-semibold text-ink">
+                  <h2 className="font-serif text-[22px] leading-[30px] font-semibold text-ink">
                     More projects ({uncuratedMatches.length})
                   </h2>
-                  <p className="text-xs text-ink-secondary mt-0.5">
-                    Smaller prototypes and utilities indexed directly from source repositories.
+                  <p className="text-[13px] leading-5 text-ink-secondary mt-0.5">
+                    Smaller prototypes and utilities indexed from source repositories.
                   </p>
                 </div>
 
@@ -378,7 +424,7 @@ export function ShowcaseBrowser({
                     type="button"
                     onClick={() => setShowMore((prev) => !prev)}
                     aria-expanded={showUncuratedGrid}
-                    className={buttonClasses({ variant: "quiet" })}
+                    className={buttonClasses({ variant: "secondary" })}
                   >
                     <span>
                       {showUncuratedGrid
@@ -396,9 +442,13 @@ export function ShowcaseBrowser({
               </div>
 
               {showUncuratedGrid && (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {uncuratedMatches.map((project) => (
-                    <ProjectCard key={project.slug} project={project} />
+                    <ProjectCard
+                      key={project.slug}
+                      project={project}
+                      showVisual={false}
+                    />
                   ))}
                 </div>
               )}

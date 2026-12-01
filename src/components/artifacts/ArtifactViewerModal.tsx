@@ -50,7 +50,7 @@ export function ArtifactViewerModal({
               {artifact.label}
             </h2>
             {artifact.description && (
-              <p className="text-xs text-ink-secondary truncate">
+              <p className="text-[13px] leading-5 text-ink-secondary truncate">
                 {artifact.description}
               </p>
             )}

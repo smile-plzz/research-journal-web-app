@@ -1,17 +1,23 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { getAllWorks } from "@/lib/catalog/queries";
 import { getAllProjects } from "@/lib/showcase/queries";
+import { getDomainById } from "@/config/domains";
+import { researchStatement } from "@/config/profile";
+import { siteConfig } from "@/config/site";
 import { formatRelativeDate } from "@/lib/format-date";
-import { JournalSearch } from "@/components/search/JournalSearch";
-import { WorkCardData } from "@/components/publication/PublicationCard";
-import { Chip } from "@/components/ui/Chip";
+import { getNowNote, pickStartHereItems } from "@/lib/start-here";
+import { getCategoryMeta } from "@/lib/showcase/schema";
+import { ListRow } from "@/components/ui/ListRow";
+import { ProjectCoverTile } from "@/components/showcase/ProjectCoverTile";
 
-interface RecentFeedItem {
+export const revalidate = 3600;
+
+interface RecentItem {
   id: string;
-  wing: "Research" | "Showcase";
   title: string;
-  summary: string;
+  meta: string;
   href: string;
   timestamp: string;
 }
@@ -19,183 +25,256 @@ interface RecentFeedItem {
 export default function HomePage() {
   const allWorks = getAllWorks();
   const allProjects = getAllProjects();
+  const startHere = pickStartHereItems(allWorks, allProjects);
+  const nowNote = getNowNote();
 
-  const workCards: WorkCardData[] = allWorks.map((w) => ({
-    id: w.id,
-    slug: w.slug,
-    title: w.title,
-    subtitle: w.subtitle,
-    abstract: w.abstract,
-    domainId: w.domainId,
-    keywords: w.keywords,
-    type: w.type,
-    status: w.status,
-    publishedAt: w.publishedAt,
-    lastPushedAt: w.lastPushedAt,
-    featured: w.featured,
-    readingTimeMinutes: w.readingTimeMinutes,
-    authors: w.authors.slice(0, 1),
-    editions: w.editions,
-  }));
-
-  const recentlyUpdated: RecentFeedItem[] = [
-    ...allWorks.map((w) => ({
-      id: `work-${w.slug}`,
-      wing: "Research" as const,
-      title: w.title,
-      summary: w.abstract,
-      href: `/works/${w.slug}`,
-      timestamp: w.lastPushedAt,
-    })),
-    ...allProjects
-      .filter((p) => p.curated)
-      .map((p) => ({
+  const recentItems: RecentItem[] = [
+    ...allWorks.map((w) => {
+      const rel = formatRelativeDate(w.lastPushedAt);
+      return {
+        id: `work-${w.slug}`,
+        title: w.title,
+        meta: rel ? `Research · Worked on ${rel}` : "Research",
+        href: `/works/${w.slug}`,
+        timestamp: w.lastPushedAt,
+      };
+    }),
+    ...allProjects.map((p) => {
+      const rel = formatRelativeDate(p.updatedAt);
+      return {
         id: `project-${p.slug}`,
-        wing: "Showcase" as const,
         title: p.name,
-        summary: p.tagline || p.description,
-        href: `/showcase/${p.slug}`,
+        meta: rel ? `Projects · Worked on ${rel}` : "Projects",
+        href: `/projects/${p.slug}`,
         timestamp: p.updatedAt,
-      })),
+      };
+    }),
   ]
     .sort(
       (a, b) =>
         new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
     )
-    .slice(0, 5);
+    .slice(0, 6);
 
   return (
     <div className="space-y-12 sm:space-y-16">
-      {/* Short Editorial Intro */}
+      {/* Intro: Portrait, Name, Role, Portfolio Link, Research Statement */}
       <section className="space-y-6">
-        <div className="space-y-2.5 max-w-2xl">
-          <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-tight leading-tight">
-            Md. Ismail Hossain
-          </h1>
-          <p className="text-base sm:text-lg text-ink-secondary leading-relaxed">
-            An archive of scholarly research monographs alongside everyday software tools built to
-            run in your browser or on your desktop.
-          </p>
-          <div className="pt-0.5">
-            <Link
-              href="/methodology"
-              className="inline-flex items-center gap-1 min-h-[36px] text-sm text-accent hover:underline"
-            >
-              <span>How this site works</span>
-              <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
-            </Link>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+          <Image
+            src="/images/portrait.webp"
+            alt={`Portrait of ${siteConfig.author.name}`}
+            width={96}
+            height={96}
+            priority
+            className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border border-hairline flex-shrink-0 bg-surface-muted"
+          />
+          <div className="space-y-1.5 min-w-0">
+            <h1 className="font-serif text-[32px] leading-[40px] sm:text-[40px] sm:leading-[48px] font-semibold text-ink tracking-[-0.02em]">
+              {siteConfig.author.name}
+            </h1>
+            <p className="text-[15px] leading-6 text-ink-secondary">
+              {siteConfig.author.role}
+            </p>
+            <div className="pt-0.5">
+              <a
+                href={siteConfig.links.portfolio}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 min-h-[36px] text-[15px] font-medium text-accent hover:underline"
+              >
+                <span>Portfolio and CV</span>
+                <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
+              </a>
+            </div>
           </div>
         </div>
 
-        {/* Two Equal, Quiet Entry Points */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <a
-            href="#research-archive"
-            className="group rounded-card border border-hairline bg-surface hover:border-hairline-strong transition-colors duration-150 p-6 flex flex-col justify-between gap-4"
-          >
-            <div className="space-y-2">
-              <div className="text-xs text-ink-secondary">
-                Research · {allWorks.length} works
-              </div>
-              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-ink">
-                Research Archive
-              </h2>
-              <p className="text-sm text-ink-secondary leading-relaxed">
-                Master&apos;s theses, game studies monographs, public health GIS studies, and
-                empirical investigations.
-              </p>
-            </div>
-            <span className="inline-flex items-center gap-1.5 text-sm font-medium text-accent group-hover:text-accent-hover transition-colors">
-              <span>Browse publications</span>
-              <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-            </span>
-          </a>
-
-          <Link
-            href="/showcase"
-            className="group rounded-card border border-hairline bg-surface hover:border-hairline-strong transition-colors duration-150 p-6 flex flex-col justify-between gap-4"
-          >
-            <div className="space-y-2">
-              <div className="text-xs text-ink-secondary">
-                Showcase · {allProjects.length} projects
-              </div>
-              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-ink">
-                Project Showcase
-              </h2>
-              <p className="text-sm text-ink-secondary leading-relaxed">
-                Browser-ready web apps and direct Windows or Android downloads with no developer
-                setup needed.
-              </p>
-            </div>
-            <span className="inline-flex items-center gap-1.5 text-sm font-medium text-accent group-hover:text-accent-hover transition-colors">
-              <span>Explore software</span>
-              <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-            </span>
-          </Link>
+        {/* Research Statement */}
+        <div className="max-w-2xl space-y-2 text-[15px] leading-6 text-ink-secondary">
+          <p className="text-ink font-medium">{researchStatement.lead}</p>
+          <ul className="space-y-1 list-disc pl-5">
+            {researchStatement.questions.map((q) => (
+              <li key={q}>{q}</li>
+            ))}
+          </ul>
+          <p className="pt-1">{researchStatement.musicThread}</p>
         </div>
       </section>
 
-      {/* Recently Updated Feed Mixing Both Wings */}
+      {/* Start Here: 1 work + 2 curated projects rotated hourly */}
       <section className="space-y-4">
         <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-hairline">
-          <h2 className="font-serif text-xl sm:text-2xl font-semibold text-ink">
-            Recently updated
+          <h2 className="font-serif text-[22px] leading-[30px] font-semibold text-ink">
+            Start here
           </h2>
-          <Link
-            href="/showcase"
-            className="text-xs text-ink-secondary hover:text-ink transition-colors"
-          >
-            View showcase
-          </Link>
+          <span className="text-[13px] leading-5 text-ink-secondary">
+            Rotated hourly
+          </span>
         </div>
 
-        <ul className="divide-y divide-hairline rounded-card border border-hairline bg-surface">
-          {recentlyUpdated.map((item) => {
-            const rel = formatRelativeDate(item.timestamp);
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {startHere.work && (
+            <Link
+              href={`/works/${startHere.work.slug}`}
+              className="group rounded-card border border-hairline bg-surface hover:border-hairline-strong transition-colors duration-150 ease-out p-4 sm:p-6 flex flex-col justify-between gap-4"
+            >
+              <div className="space-y-3">
+                <div className="text-[13px] leading-5 text-ink-secondary">
+                  Research ·{" "}
+                  {getDomainById(startHere.work.domainId)?.shortName ||
+                    startHere.work.status}
+                </div>
+                <h3 className="font-serif text-lg font-semibold text-ink leading-snug line-clamp-2 group-hover:text-accent transition-colors duration-150">
+                  {startHere.work.title}
+                </h3>
+                <p className="text-[15px] leading-6 text-ink-secondary line-clamp-2">
+                  {startHere.work.abstract}
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1 text-[15px] font-medium text-accent pt-2 border-t border-hairline">
+                <span>Read paper</span>
+                <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+              </span>
+            </Link>
+          )}
+
+          {startHere.projects.map((project) => {
+            const cat = getCategoryMeta(project.category);
             return (
-              <li key={item.id}>
-                <Link
-                  href={item.href}
-                  className="block px-4 sm:px-5 py-4 hover:bg-surface-muted/50 transition-colors duration-150"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                    <Chip>{item.wing}</Chip>
-                    {rel && (
-                      <span className="text-xs text-ink-secondary">
-                        Updated {rel}
-                      </span>
-                    )}
-                  </div>
-                  <div className="font-serif text-base sm:text-lg font-semibold text-ink leading-snug">
-                    {item.title}
-                  </div>
-                  {item.summary && (
-                    <p className="text-sm text-ink-secondary line-clamp-1 mt-1">
-                      {item.summary}
-                    </p>
+              <Link
+                key={project.slug}
+                href={`/projects/${project.slug}`}
+                className="group rounded-card border border-hairline bg-surface hover:border-hairline-strong transition-colors duration-150 ease-out p-4 sm:p-6 flex flex-col justify-between gap-4"
+              >
+                <div className="space-y-3">
+                  {project.cover ? (
+                    <div className="relative w-full aspect-[16/10] rounded-lg overflow-hidden bg-surface-muted border border-hairline">
+                      <Image
+                        src={project.cover}
+                        alt={`${project.name} preview`}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  ) : (
+                    <ProjectCoverTile
+                      name={project.name}
+                      category={project.category}
+                    />
                   )}
-                </Link>
-              </li>
+                  <div className="text-[13px] leading-5 text-ink-secondary">
+                    Projects · {cat.groupLabel}
+                  </div>
+                  <h3 className="font-serif text-lg font-semibold text-ink leading-snug line-clamp-2 group-hover:text-accent transition-colors duration-150">
+                    {project.name}
+                  </h3>
+                  <p className="text-[15px] leading-6 text-ink-secondary line-clamp-1">
+                    {project.tagline || project.description}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1 text-[15px] font-medium text-accent pt-2 border-t border-hairline">
+                  <span>{project.liveUrl ? "Open app" : "View project"}</span>
+                  <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                </span>
+              </Link>
             );
           })}
-        </ul>
+        </div>
       </section>
 
-      {/* Full Research Archive */}
-      <section id="research-archive" className="space-y-6 scroll-mt-20">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-hairline">
-          <h2 className="font-serif text-xl sm:text-2xl font-semibold text-ink">
-            Publications
+      {/* Two Door Cards */}
+      <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <Link
+          href="/research"
+          className="group rounded-card border border-hairline bg-surface hover:border-hairline-strong transition-colors duration-150 ease-out p-4 sm:p-6 flex flex-col justify-between gap-4"
+        >
+          <div className="space-y-2">
+            <div className="text-[13px] leading-5 text-ink-secondary">
+              Research · {allWorks.length} works
+            </div>
+            <h2 className="font-serif text-[22px] leading-[30px] font-semibold text-ink">
+              Research Archive
+            </h2>
+            <p className="text-[15px] leading-6 text-ink-secondary">
+              Master&apos;s theses, game studies monographs, public health GIS studies, and
+              empirical investigations.
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 text-[15px] font-medium text-accent">
+            <span>Browse research</span>
+            <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+          </span>
+        </Link>
+
+        <Link
+          href="/projects"
+          className="group rounded-card border border-hairline bg-surface hover:border-hairline-strong transition-colors duration-150 ease-out p-4 sm:p-6 flex flex-col justify-between gap-4"
+        >
+          <div className="space-y-2">
+            <div className="text-[13px] leading-5 text-ink-secondary">
+              Projects · {allProjects.length} projects
+            </div>
+            <h2 className="font-serif text-[22px] leading-[30px] font-semibold text-ink">
+              Software Projects
+            </h2>
+            <p className="text-[15px] leading-6 text-ink-secondary">
+              Browser-ready web apps and direct Windows or Android downloads with no developer
+              setup needed.
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 text-[15px] font-medium text-accent">
+            <span>Browse projects</span>
+            <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+          </span>
+        </Link>
+      </section>
+
+      {/* Now Section */}
+      {nowNote && (
+        <section className="rounded-card border border-hairline bg-surface p-4 sm:p-6 space-y-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="font-serif text-[22px] leading-[30px] font-semibold text-ink">
+              What I&apos;m working on
+            </h2>
+            {nowNote.updated && (
+              <span className="text-[13px] leading-5 text-ink-secondary">
+                Updated {nowNote.updated}
+              </span>
+            )}
+          </div>
+          <p className="text-[15px] leading-6 text-ink-secondary max-w-2xl">
+            {nowNote.body}
+          </p>
+        </section>
+      )}
+
+      {/* Recently Worked On: 6 most recent items across both sections */}
+      <section className="space-y-4">
+        <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-hairline">
+          <h2 className="font-serif text-[22px] leading-[30px] font-semibold text-ink">
+            Recently worked on
           </h2>
           <Link
-            href="/research-areas"
-            className="text-sm text-accent hover:underline"
+            href="/projects"
+            className="text-[13px] leading-5 text-ink-secondary hover:text-ink transition-colors"
           >
-            Browse by area
+            All projects
           </Link>
         </div>
 
-        <JournalSearch initialWorks={workCards} />
+        <ul className="divide-y divide-hairline rounded-card border border-hairline bg-surface overflow-hidden">
+          {recentItems.map((item) => (
+            <li key={item.id}>
+              <ListRow
+                title={item.title}
+                meta={item.meta}
+                href={item.href}
+              />
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );

@@ -38,7 +38,7 @@ export function DownloadSafetyNote({ platforms = [] }: DownloadSafetyNoteProps) 
       </button>
 
       {expanded && (
-        <div className="pb-3 pt-1 space-y-2.5 text-xs sm:text-sm text-ink-secondary leading-relaxed border-t border-hairline mt-1">
+        <div className="pb-3 pt-1 space-y-2.5 text-[13px] sm:text-[15px] text-ink-secondary leading-relaxed border-t border-hairline mt-1">
           <p className="pt-2">
             Independent open-source builds do not carry paid publisher certificates, so your device
             may show a warning the first time you open the installer. You can verify the SHA-256

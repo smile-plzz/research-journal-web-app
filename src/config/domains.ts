@@ -14,6 +14,13 @@ export interface DomainDefinition {
   keywords: string[];
 }
 
+const NEUTRAL_DOMAIN_TOKEN = {
+  bg: "bg-surface-muted",
+  text: "text-ink-secondary",
+  border: "border-hairline",
+  accent: "#9A3F2E",
+};
+
 export const researchDomains: DomainDefinition[] = [
   {
     id: "ai-hci-tcra",
@@ -21,15 +28,10 @@ export const researchDomains: DomainDefinition[] = [
     name: "AI, Human-Computer Interaction & Software Engineering",
     shortName: "AI & HCI",
     description:
-      "Locating the intelligence–automation boundary, evaluating vibe-coded LLM systems, code auditor frameworks, and empirical evaluation of AI software trust.",
+      "Locating the intelligence-automation boundary, evaluating vibe-coded LLM systems, code auditor frameworks, and empirical evaluation of AI software trust.",
     longDescription:
       "Investigates the boundary between human intent and automated code generation. Central to this domain is the TCRA Framework (Transparency, Controllability, Reliability, Auditability) formulated at Jahangirnagar University PMIT, alongside empirical benchmarking of developer agency, reliability boundaries, and model hallucinations in software development.",
-    color: {
-      bg: "bg-amber-50 dark:bg-amber-950/30",
-      text: "text-amber-800 dark:text-amber-300",
-      border: "border-amber-200 dark:border-amber-800/40",
-      accent: "#B45309",
-    },
+    color: NEUTRAL_DOMAIN_TOKEN,
     keywords: [
       "TCRA Framework",
       "Vibecoding",
@@ -50,12 +52,7 @@ export const researchDomains: DomainDefinition[] = [
       "Interdisciplinary scholarly monographs deconstructing narrative deception, moral complicity, military satire, and procedural trauma in interactive media.",
     longDescription:
       "Employs critical humanities, procedural rhetoric, narrative theory, and post-Cold War political analysis to examine major contemporary video game texts. Conducted through the structured 15+ stage monograph pipeline covering exhaustive scene-matrices, ludonarrative dissonance, and moral agency.",
-    color: {
-      bg: "bg-stone-100 dark:bg-stone-900/40",
-      text: "text-stone-800 dark:text-stone-300",
-      border: "border-stone-300 dark:border-stone-800",
-      accent: "#57534E",
-    },
+    color: NEUTRAL_DOMAIN_TOKEN,
     keywords: [
       "Ludology",
       "Critical Game Studies",
@@ -76,12 +73,7 @@ export const researchDomains: DomainDefinition[] = [
       "Spatial disparities in healthcare accessibility, OSM routing network analysis, socioeconomic inequality modeling, and deep learning MRI classification.",
     longDescription:
       "Combines geospatial data science (OSM road networks, catchment modeling, Lorenz inequality indices) with deep learning architectures (EfficientNet with Grad-CAM visual interpretability) to tackle healthcare delivery inequities and clinical diagnostics in developing nations.",
-    color: {
-      bg: "bg-emerald-50 dark:bg-emerald-950/30",
-      text: "text-emerald-800 dark:text-emerald-300",
-      border: "border-emerald-200 dark:border-emerald-800/40",
-      accent: "#047857",
-    },
+    color: NEUTRAL_DOMAIN_TOKEN,
     keywords: [
       "Healthcare Accessibility",
       "GIS",
@@ -102,12 +94,7 @@ export const researchDomains: DomainDefinition[] = [
       "Empirical investigations of disinformation, YouTube influencer dynamics, state censorship, and mass mobilization during political transformations.",
     longDescription:
       "Examines the information ecosystem surrounding the July 2024 Bangladesh political transition. Utilizes Interrupted Time Series (ITS) regression, claims ledgers, verified fact-checking corpora, and open-science ethics to track digital mob dynamics, censorship circumvention, and political cancellation.",
-    color: {
-      bg: "bg-rose-50 dark:bg-rose-950/30",
-      text: "text-rose-800 dark:text-rose-300",
-      border: "border-rose-200 dark:border-rose-800/40",
-      accent: "#BE123C",
-    },
+    color: NEUTRAL_DOMAIN_TOKEN,
     keywords: [
       "Digital Forensics",
       "Disinformation",
@@ -127,12 +114,7 @@ export const researchDomains: DomainDefinition[] = [
       "Network analysis of genre development, longitudinal listener taste evolution, artist influence graphs, and musical subculture dynamics in Bangladesh.",
     longDescription:
       "Bridges ethnomusicology, sociological preference curves, and graph theory. Analyzes the fifty-year evolution of contemporary Bangladeshi music through artist influence networks, concert ecosystem taxonomies, and demographic openness aging models.",
-    color: {
-      bg: "bg-indigo-50 dark:bg-indigo-950/30",
-      text: "text-indigo-800 dark:text-indigo-300",
-      border: "border-indigo-200 dark:border-indigo-800/40",
-      accent: "#4338CA",
-    },
+    color: NEUTRAL_DOMAIN_TOKEN,
     keywords: [
       "Computational Musicology",
       "Network Analysis",
@@ -147,4 +129,3 @@ export const researchDomains: DomainDefinition[] = [
 export function getDomainById(id: string): DomainDefinition | undefined {
   return researchDomains.find((d) => d.id === id || d.slug === id);
 }
-

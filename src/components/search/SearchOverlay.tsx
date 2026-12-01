@@ -2,13 +2,18 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Search, ArrowRight, BookOpen, Compass } from "lucide-react";
+import { ArrowRight, BookOpen, Clock, Compass, Search, X } from "lucide-react";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { Chip } from "@/components/ui/Chip";
 import { filterAndRankSearch } from "@/lib/search/fuzzy";
-import type { SearchIndexItem, SearchIndexPayload } from "@/app/search-index.json/route";
+import type {
+  SearchIndexItem,
+  SearchIndexPayload,
+} from "@/app/search-index.json/route";
 
 let cachedIndex: SearchIndexItem[] | null = null;
+const RECENT_KEY = "rj-recent-searches-v1";
+const MAX_RECENT = 5;
 
 export function SearchTrigger() {
   const [open, setOpen] = useState(false);
@@ -16,6 +21,7 @@ export function SearchTrigger() {
   const [items, setItems] = useState<SearchIndexItem[]>(cachedIndex || []);
   const [loading, setLoading] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
 
@@ -43,6 +49,48 @@ export function SearchTrigger() {
     setOpen(true);
     void loadIndex();
   }, [loadIndex]);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(RECENT_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          setRecentSearches(
+            parsed.filter((v): v is string => typeof v === "string").slice(0, MAX_RECENT)
+          );
+        }
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const recordRecentSearch = (term: string) => {
+    const clean = term.trim();
+    if (clean.length < 2) return;
+    setRecentSearches((prev) => {
+      const next = [clean, ...prev.filter((item) => item.toLowerCase() !== clean.toLowerCase())].slice(
+        0,
+        MAX_RECENT
+      );
+      try {
+        window.localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
+
+  const clearRecentSearches = () => {
+    setRecentSearches([]);
+    try {
+      window.localStorage.removeItem(RECENT_KEY);
+    } catch {
+      // ignore
+    }
+  };
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -81,20 +129,46 @@ export function SearchTrigger() {
     }
   }, [open]);
 
-  const ranked = useMemo(() => {
-    if (!query.trim()) {
-      const research = items.filter((i) => i.wing === "research").slice(0, 4);
-      const showcase = items.filter((i) => i.wing === "showcase").slice(0, 4);
-      return [...showcase, ...research];
-    }
-    return filterAndRankSearch(items, query, 14);
-  }, [items, query]);
+  const { researchResults, projectResults, flatResults, totalResearch, totalProjects } =
+    useMemo(() => {
+      const trimmed = query.trim();
+      const researchAll = items.filter((i) => i.wing === "research");
+      const projectsAll = items.filter((i) => i.wing === "projects");
+
+      if (!trimmed) {
+        const resSlice = researchAll.slice(0, 5);
+        const projSlice = projectsAll.slice(0, 5);
+        return {
+          researchResults: resSlice,
+          projectResults: projSlice,
+          flatResults: [...resSlice, ...projSlice],
+          totalResearch: researchAll.length,
+          totalProjects: projectsAll.length,
+        };
+      }
+
+      const rankedResearch = filterAndRankSearch(researchAll, trimmed, 50);
+      const rankedProjects = filterAndRankSearch(projectsAll, trimmed, 50);
+      const resSlice = rankedResearch.slice(0, 5);
+      const projSlice = rankedProjects.slice(0, 5);
+
+      return {
+        researchResults: resSlice,
+        projectResults: projSlice,
+        flatResults: [...resSlice, ...projSlice],
+        totalResearch: rankedResearch.length,
+        totalProjects: rankedProjects.length,
+      };
+    }, [items, query]);
 
   useEffect(() => {
     setActiveIndex(0);
   }, [query]);
 
   const navigate = (href: string) => {
+    if (query.trim()) {
+      recordRecentSearch(query);
+    }
     setOpen(false);
     router.push(href);
   };
@@ -102,16 +176,99 @@ export function SearchTrigger() {
   const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setActiveIndex((prev) => (ranked.length ? (prev + 1) % ranked.length : 0));
+      setActiveIndex((prev) =>
+        flatResults.length ? (prev + 1) % flatResults.length : 0
+      );
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       setActiveIndex((prev) =>
-        ranked.length ? (prev - 1 + ranked.length) % ranked.length : 0
+        flatResults.length
+          ? (prev - 1 + flatResults.length) % flatResults.length
+          : 0
       );
-    } else if (e.key === "Enter" && ranked[activeIndex]) {
+    } else if (e.key === "Enter" && flatResults[activeIndex]) {
       e.preventDefault();
-      navigate(ranked[activeIndex].href);
+      navigate(flatResults[activeIndex].href);
     }
+  };
+
+  const seeAllResearchHref = query.trim()
+    ? `/research?q=${encodeURIComponent(query.trim())}`
+    : "/research";
+  const seeAllProjectsHref = query.trim()
+    ? `/projects?q=${encodeURIComponent(query.trim())}`
+    : "/projects";
+
+  const renderGroup = (
+    heading: string,
+    groupItems: SearchIndexItem[],
+    total: number,
+    seeAllHref: string,
+    offset: number
+  ) => {
+    if (groupItems.length === 0) return null;
+    return (
+      <div className="space-y-1.5">
+        <div className="flex items-center justify-between px-1">
+          <h3 className="text-[13px] leading-5 font-semibold uppercase tracking-wider text-ink-secondary">
+            {heading} ({total})
+          </h3>
+          <button
+            type="button"
+            onClick={() => navigate(seeAllHref)}
+            className="min-h-[36px] inline-flex items-center gap-1 text-[13px] leading-5 font-medium text-accent hover:underline"
+          >
+            <span>See all</span>
+            <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+          </button>
+        </div>
+
+        <ul className="divide-y divide-hairline rounded-card border border-hairline bg-bg overflow-hidden">
+          {groupItems.map((item, localIdx) => {
+            const globalIdx = offset + localIdx;
+            const isSelected = globalIdx === activeIndex;
+            return (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  id={`search-opt-${globalIdx}`}
+                  role="option"
+                  aria-selected={isSelected}
+                  onClick={() => navigate(item.href)}
+                  className={`w-full min-h-[48px] py-2.5 px-3 text-left flex items-start justify-between gap-3 transition-colors duration-150 ${
+                    isSelected
+                      ? "bg-accent-soft"
+                      : "hover:bg-surface-muted/70"
+                  }`}
+                >
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="flex items-center gap-1.5 text-[13px] leading-5 text-ink-secondary">
+                      {item.wing === "research" ? (
+                        <BookOpen className="w-3.5 h-3.5 flex-shrink-0" strokeWidth={1.5} />
+                      ) : (
+                        <Compass className="w-3.5 h-3.5 flex-shrink-0" strokeWidth={1.5} />
+                      )}
+                      <span>{item.meta}</span>
+                    </div>
+                    <div className="font-medium text-[15px] leading-6 text-ink truncate">
+                      {item.title}
+                    </div>
+                    {item.summary && (
+                      <p className="text-[13px] leading-5 text-ink-secondary line-clamp-1">
+                        {item.summary}
+                      </p>
+                    )}
+                  </div>
+                  {item.badge && (
+                    <Chip className="flex-shrink-0 mt-1">{item.badge}</Chip>
+                  )}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    );
   };
 
   return (
@@ -120,11 +277,11 @@ export function SearchTrigger() {
         type="button"
         onClick={openOverlay}
         aria-label="Search papers and projects"
-        className="inline-flex items-center justify-center gap-2 min-w-[44px] min-h-[44px] sm:min-w-0 sm:px-3 rounded-control border border-hairline bg-surface hover:bg-surface-muted text-sm text-ink-secondary hover:text-ink transition-colors duration-150"
+        className="inline-flex items-center justify-center gap-2 min-w-[44px] min-h-[44px] sm:min-h-[40px] sm:min-w-0 sm:px-3 rounded-control border border-hairline bg-surface hover:bg-surface-muted text-[15px] text-ink-secondary hover:text-ink transition-colors duration-150"
       >
         <Search className="w-4 h-4 flex-shrink-0" strokeWidth={1.5} />
-        <span className="hidden md:inline text-xs">Search</span>
-        <kbd className="hidden lg:inline-block px-1.5 py-0.5 rounded bg-surface-muted text-[11px] font-mono text-ink-secondary">
+        <span className="hidden md:inline text-[13px] leading-5">Search</span>
+        <kbd className="hidden lg:inline-block px-1.5 py-0.5 rounded bg-surface-muted text-[13px] leading-4 font-mono text-ink-secondary">
           /
         </kbd>
       </button>
@@ -133,7 +290,7 @@ export function SearchTrigger() {
         open={open}
         onClose={() => setOpen(false)}
         title="Search"
-        subtitle="Research papers, software projects, and topics"
+        subtitle="Press / or Ctrl+K anytime · Use arrow keys and Enter"
       >
         <div className="space-y-4">
           <div className="relative">
@@ -144,6 +301,12 @@ export function SearchTrigger() {
             <input
               ref={inputRef}
               type="search"
+              role="combobox"
+              aria-expanded={flatResults.length > 0}
+              aria-controls="search-results-listbox"
+              aria-activedescendant={
+                flatResults[activeIndex] ? `search-opt-${activeIndex}` : undefined
+              }
               inputMode="search"
               enterKeyHint="search"
               autoComplete="off"
@@ -151,80 +314,100 @@ export function SearchTrigger() {
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={handleInputKeyDown}
               placeholder="Search titles, summaries, or tags..."
-              aria-label="Search research and software"
-              className="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-control border border-hairline-strong bg-bg text-base sm:text-sm text-ink placeholder:text-ink-secondary focus:outline-none"
+              aria-label="Search research and projects"
+              className="w-full min-h-[44px] pl-10 pr-10 py-2 rounded-control border border-hairline-strong bg-bg text-[15px] text-ink placeholder:text-ink-secondary focus:outline-none"
             />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                aria-label="Clear search query"
+                className="absolute right-1 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-ink-secondary hover:text-ink"
+              >
+                <X className="w-4 h-4" strokeWidth={1.5} />
+              </button>
+            )}
           </div>
 
           {!query.trim() && (
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              <button
-                type="button"
-                onClick={() => navigate("/showcase?status=live")}
-                className="min-h-[44px] px-3 py-2 rounded-control border border-hairline bg-bg hover:bg-surface-muted text-left flex items-center justify-between text-ink transition-colors"
-              >
-                <span>Live web apps</span>
-                <ArrowRight className="w-3.5 h-3.5 text-ink-secondary" strokeWidth={1.5} />
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate("/research-areas")}
-                className="min-h-[44px] px-3 py-2 rounded-control border border-hairline bg-bg hover:bg-surface-muted text-left flex items-center justify-between text-ink transition-colors"
-              >
-                <span>Research areas</span>
-                <ArrowRight className="w-3.5 h-3.5 text-ink-secondary" strokeWidth={1.5} />
-              </button>
+            <div className="space-y-3">
+              {recentSearches.length > 0 && (
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-[13px] leading-5 text-ink-secondary">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock className="w-3.5 h-3.5" strokeWidth={1.5} />
+                      Recent searches
+                    </span>
+                    <button
+                      type="button"
+                      onClick={clearRecentSearches}
+                      className="text-accent hover:underline"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {recentSearches.map((term) => (
+                      <button
+                        key={term}
+                        type="button"
+                        onClick={() => setQuery(term)}
+                        className="min-h-[32px] px-3 rounded-full bg-surface-muted hover:bg-accent-soft text-[13px] leading-5 text-ink transition-colors"
+                      >
+                        {term}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="flex items-center justify-between rounded-control border border-hairline bg-bg px-3 py-2 text-[13px] leading-5 text-ink-secondary">
+                <span>Tip: press `/` or `Ctrl+K` to open search from any page</span>
+              </div>
             </div>
           )}
 
           {loading ? (
-            <p className="text-sm text-ink-secondary py-6 text-center">
+            <p className="text-[15px] text-ink-secondary py-6 text-center">
               Loading index...
             </p>
-          ) : ranked.length === 0 ? (
-            <p className="text-sm text-ink-secondary py-6 text-center">
-              No matching research or projects found.
-            </p>
+          ) : flatResults.length === 0 ? (
+            <div className="py-6 text-center space-y-2">
+              <p className="text-[15px] text-ink-secondary">
+                No matching research or projects found.
+              </p>
+              {query.trim() && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  className="text-[13px] leading-5 font-medium text-accent hover:underline"
+                >
+                  Clear search
+                </button>
+              )}
+            </div>
           ) : (
-            <ul className="divide-y divide-hairline" role="listbox">
-              {ranked.map((item, idx) => (
-                <li key={item.id}>
-                  <button
-                    type="button"
-                    role="option"
-                    aria-selected={idx === activeIndex}
-                    onClick={() => navigate(item.href)}
-                    className={`w-full min-h-[44px] py-3 px-2.5 rounded-control text-left flex items-start justify-between gap-3 transition-colors ${
-                      idx === activeIndex ? "bg-surface-muted" : "hover:bg-surface-muted/70"
-                    }`}
-                  >
-                    <div className="min-w-0 space-y-0.5">
-                      <div className="flex items-center gap-1.5 text-xs text-ink-secondary">
-                        {item.wing === "research" ? (
-                          <BookOpen className="w-3.5 h-3.5 flex-shrink-0" strokeWidth={1.5} />
-                        ) : (
-                          <Compass className="w-3.5 h-3.5 flex-shrink-0" strokeWidth={1.5} />
-                        )}
-                        <span>
-                          {item.wing === "research" ? "Research" : "Showcase"} · {item.meta}
-                        </span>
-                      </div>
-                      <div className="font-medium text-sm text-ink truncate">
-                        {item.title}
-                      </div>
-                      {item.summary && (
-                        <p className="text-xs text-ink-secondary line-clamp-1">
-                          {item.summary}
-                        </p>
-                      )}
-                    </div>
-                    {item.badge && (
-                      <Chip className="flex-shrink-0 mt-1">{item.badge}</Chip>
-                    )}
-                  </button>
-                </li>
-              ))}
-            </ul>
+            <div
+              id="search-results-listbox"
+              role="listbox"
+              aria-label="Search results"
+              className="space-y-4"
+            >
+              {renderGroup(
+                "Research",
+                researchResults,
+                totalResearch,
+                seeAllResearchHref,
+                0
+              )}
+              {renderGroup(
+                "Projects",
+                projectResults,
+                totalProjects,
+                seeAllProjectsHref,
+                researchResults.length
+              )}
+            </div>
           )}
         </div>
       </BottomSheet>
