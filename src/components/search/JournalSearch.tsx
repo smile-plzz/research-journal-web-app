@@ -306,11 +306,14 @@ export function JournalSearch({ initialWorks }: JournalSearchProps) {
 
       {/* Cards Grid */}
       {filteredWorks.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filteredWorks.map((work) => (
-            <PublicationCard key={work.id} work={work} />
-          ))}
-        </div>
+        <section aria-label="Publications list">
+          <h2 className="sr-only">Publications</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {filteredWorks.map((work) => (
+              <PublicationCard key={work.id} work={work} />
+            ))}
+          </div>
+        </section>
       ) : (
         <EmptyState
           message="No works match those filters."

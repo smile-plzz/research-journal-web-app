@@ -67,7 +67,7 @@ export default function AboutPage() {
         <p>
           I completed my BSc in Computer Science and Engineering at{" "}
           <strong>North South University</strong>, where my senior design work on{" "}
-          <Link href="/projects/med-tech" className="text-accent hover:underline">
+          <Link href="/projects/med-tech" className="text-accent underline underline-offset-2 hover:text-accent-hover">
             Med-Tech
           </Link>{" "}
           combined online doctor consultations with OCR for handwritten prescriptions. I am

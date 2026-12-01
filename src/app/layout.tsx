@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Inter, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { Navbar } from "@/components/layout/Navbar";
@@ -113,6 +114,12 @@ export default function RootLayout({
           <Footer />
           <BackToTopButton />
           <PwaRegister />
+          {process.env.VERCEL === "1" && (
+            <Script
+              src="/_vercel/insights/script.js"
+              strategy="afterInteractive"
+            />
+          )}
         </ThemeProvider>
       </body>
     </html>

@@ -7,6 +7,9 @@ import { getWorkBySlug } from "../../src/lib/catalog/queries";
 import { getProjectBySlug } from "../../src/lib/showcase/queries";
 import { sanitizeOgText } from "../../src/lib/og-text";
 import { stripTimestampFields } from "../../scripts/check-sync-diff.mjs";
+import { pickStartHereItems } from "../../src/lib/start-here";
+import { getAllWorks } from "../../src/lib/catalog/queries";
+import { getAllProjects } from "../../src/lib/showcase/queries";
 
 describe("Unified search fuzzy matching", () => {
   const items = [
@@ -99,5 +102,34 @@ describe("OG text sanitization and sync timestamp stripping", () => {
       works: [{ slug: "a", lastPushedAt: "2026-11-30T00:00:00Z" }],
     });
     expect(a).toEqual(b);
+  });
+});
+
+describe("Start here hourly rotation", () => {
+  const works = getAllWorks();
+  const projects = getAllProjects();
+
+  it("picks 1 work and 2 curated projects deterministically for a given hour seed", () => {
+    const first = pickStartHereItems(works, projects, 500000);
+    const repeat = pickStartHereItems(works, projects, 500000);
+    expect(first.work).not.toBeNull();
+    expect(first.projects).toHaveLength(2);
+    expect(first.projects.every((p) => p.curated)).toBe(true);
+    expect(first.work?.slug).toBe(repeat.work?.slug);
+    expect(first.projects.map((p) => p.slug)).toEqual(
+      repeat.projects.map((p) => p.slug)
+    );
+  });
+
+  it("never repeats an item across consecutive hours", () => {
+    for (let h = 500010; h < 500030; h++) {
+      const curr = pickStartHereItems(works, projects, h);
+      const next = pickStartHereItems(works, projects, h + 1);
+      expect(curr.work?.slug).not.toBe(next.work?.slug);
+      const currSlugs = new Set(curr.projects.map((p) => p.slug));
+      for (const p of next.projects) {
+        expect(currSlugs.has(p.slug)).toBe(false);
+      }
+    }
   });
 });

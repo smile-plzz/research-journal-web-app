@@ -47,6 +47,11 @@ export function mergeProjectWithEditorial(
     provenance.description = "manual-override";
   }
 
+  if (editorial.whyBuilt !== undefined) {
+    merged.whyBuilt = editorial.whyBuilt;
+    provenance.whyBuilt = "manual-override";
+  }
+
   if (editorial.audience !== undefined) {
     merged.audience = editorial.audience;
     provenance.audience = "manual-override";

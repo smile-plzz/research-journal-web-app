@@ -1,6 +1,7 @@
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 async function waitForServer(url, timeoutMs = 30000) {
   const start = Date.now();
@@ -16,8 +17,24 @@ async function waitForServer(url, timeoutMs = 30000) {
   throw new Error(`Server did not respond within ${timeoutMs}ms`);
 }
 
+async function checkZeroOverflow(page, label, width) {
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth
+  );
+  if (overflow > 1) {
+    throw new Error(`${label} has horizontal overflow at ${width}px: ${overflow}px`);
+  }
+}
+
 async function main() {
-  const pwTarget = process.env.PLAYWRIGHT_CORE_PATH || "playwright-core";
+  const rawTarget = process.env.PLAYWRIGHT_CORE_PATH;
+  const pwTarget = rawTarget
+    ? pathToFileURL(
+        fs.statSync(rawTarget).isDirectory()
+          ? path.join(rawTarget, "index.mjs")
+          : rawTarget
+      ).href
+    : "playwright-core";
   const pwModule = await import(pwTarget).catch(() => null);
   if (!pwModule) {
     console.log("playwright-core not installed; skipping browser smoke test.");
@@ -49,6 +66,29 @@ async function main() {
 
   try {
     await waitForServer(baseUrl);
+
+    // Check permanent redirects & RSS preservation
+    for (const [fromPath, expectedLocation] of [
+      ["/showcase", "/projects"],
+      ["/showcase/luma", "/projects/luma"],
+      ["/research-areas/ai-hci-tcra", "/research?area=ai-hci-tcra"],
+      ["/collections", "/research"],
+      ["/methodology", "/about"],
+    ]) {
+      const res = await fetch(`${baseUrl}${fromPath}`, { redirect: "manual" });
+      if (res.status !== 308 && res.status !== 307 && res.status !== 301) {
+        throw new Error(`Expected redirect for ${fromPath}, got ${res.status}`);
+      }
+      const loc = res.headers.get("location") || "";
+      if (!loc.includes(expectedLocation)) {
+        throw new Error(`Unexpected redirect target for ${fromPath}: ${loc}`);
+      }
+    }
+    const rssRes = await fetch(`${baseUrl}/showcase/feed.xml`);
+    if (!rssRes.ok) {
+      throw new Error(`Expected /showcase/feed.xml 200, got ${rssRes.status}`);
+    }
+
     const context = await browser.newContext({
       viewport: { width: 360, height: 844 },
     });
@@ -58,53 +98,58 @@ async function main() {
 
     // 1. Home loads cleanly with zero horizontal overflow
     await page.goto(baseUrl, { waitUntil: "networkidle" });
-    const homeOverflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - window.innerWidth
-    );
-    if (homeOverflow > 1) {
-      throw new Error(`Home has horizontal overflow on 360px: ${homeOverflow}px`);
-    }
+    await checkZeroOverflow(page, "Home", 360);
 
-    // 2. Unified search overlay opens and filters
+    // 2. Unified search overlay opens, groups results, and filters
     await page.getByRole("button", { name: /search papers and projects/i }).click();
-    const searchInput = page.getByRole("searchbox", {
-      name: /search research and software/i,
+    const searchInput = page.getByRole("combobox", {
+      name: /search research and projects/i,
     });
     await searchInput.waitFor({ state: "visible" });
     await searchInput.fill("luma");
     await page.getByRole("option", { name: /Luma/i }).first().waitFor({ state: "visible" });
     await page.keyboard.press("Escape");
 
-    // 3. Work renders, Contents & Cite sheets open
+    // 3. Research page loads cleanly
+    await page.goto(`${baseUrl}/research`, { waitUntil: "networkidle" });
+    await checkZeroOverflow(page, "Research", 360);
+
+    // 4. Work page renders, abstract within 600px at 390px, Contents & Cite sheets open
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${baseUrl}/works/tcra-intelligence-automation-boundary`, {
       waitUntil: "networkidle",
     });
-    const workOverflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - window.innerWidth
-    );
-    if (workOverflow > 1) {
-      throw new Error(`Work page has horizontal overflow on 360px: ${workOverflow}px`);
+    await checkZeroOverflow(page, "Work detail", 390);
+    const abstractTop = await page.evaluate(() => {
+      const el = document.getElementById("abstract-heading");
+      return el ? el.getBoundingClientRect().top : 9999;
+    });
+    if (abstractTop > 600) {
+      throw new Error(`Work abstract starts too low at 390px: ${abstractTop}px`);
     }
     await page.getByRole("button", { name: /contents/i }).click();
     await page.getByRole("dialog", { name: /contents/i }).waitFor({ state: "visible" });
     await page.keyboard.press("Escape");
 
-    // 4. Showcase project download panel & safety note toggle
-    await page.goto(`${baseUrl}/showcase/luma`, { waitUntil: "networkidle" });
-    const showcaseOverflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - window.innerWidth
-    );
-    if (showcaseOverflow > 1) {
-      throw new Error(`Showcase detail has horizontal overflow on 360px: ${showcaseOverflow}px`);
-    }
+    // 5. Projects list & detail download + safety note toggle
+    await page.setViewportSize({ width: 360, height: 844 });
+    await page.goto(`${baseUrl}/projects`, { waitUntil: "networkidle" });
+    await checkZeroOverflow(page, "Projects", 360);
+
+    await page.goto(`${baseUrl}/projects/luma`, { waitUntil: "networkidle" });
+    await checkZeroOverflow(page, "Project detail", 360);
     await page.getByRole("button", { name: /is this safe\?/i }).click();
-    await page.getByText(/SmartScreen/i).waitFor({ state: "visible" });
+    await page.getByText(/Extract the ZIP folder first/i).first().waitFor({ state: "visible" });
+
+    // 6. About page
+    await page.goto(`${baseUrl}/about`, { waitUntil: "networkidle" });
+    await checkZeroOverflow(page, "About", 360);
 
     if (errors.length > 0) {
       throw new Error(`Runtime page errors detected: ${errors.join("; ")}`);
     }
 
-    console.log("Mobile smoke test passed across home, search, work reader, and showcase download.");
+    console.log("Mobile smoke test passed across all routes, redirects, search, reader, and downloads.");
     await context.close();
   } finally {
     await browser.close();

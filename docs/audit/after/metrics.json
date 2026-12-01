@@ -1,50 +1,10 @@
 {
   "phase": "after",
-  "timestamp": "2026-11-12T09:53:52.782Z",
+  "timestamp": "2026-12-01T09:42:39.313Z",
   "overflowIssues": [],
   "lighthouse": [
     {
       "route": "/",
-      "scores": {
-        "performance": 74,
-        "accessibility": 100,
-        "bestPractices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "lcpMs": 1178,
-        "cls": 0,
-        "tbtMs": 1451,
-        "inpMs": 453,
-        "fcpMs": 1178,
-        "speedIndexMs": 2061,
-        "totalByteWeightKB": 324,
-        "jsBytesKB": 162
-      },
-      "a11yFails": []
-    },
-    {
-      "route": "/works/tcra-intelligence-automation-boundary",
-      "scores": {
-        "performance": 79,
-        "accessibility": 100,
-        "bestPractices": 100,
-        "seo": 100
-      },
-      "metrics": {
-        "lcpMs": 1280,
-        "cls": 0,
-        "tbtMs": 929,
-        "inpMs": 473,
-        "fcpMs": 1280,
-        "speedIndexMs": 2222,
-        "totalByteWeightKB": 277,
-        "jsBytesKB": 132
-      },
-      "a11yFails": []
-    },
-    {
-      "route": "/showcase",
       "scores": {
         "performance": 86,
         "accessibility": 100,
@@ -52,54 +12,114 @@
         "seo": 100
       },
       "metrics": {
-        "lcpMs": 1207,
+        "lcpMs": 855,
         "cls": 0,
-        "tbtMs": 556,
-        "inpMs": 364,
-        "fcpMs": 1207,
-        "speedIndexMs": 1207,
-        "totalByteWeightKB": 391,
-        "jsBytesKB": 153
+        "tbtMs": 573,
+        "inpMs": 384,
+        "fcpMs": 855,
+        "speedIndexMs": 2011,
+        "totalByteWeightKB": 321,
+        "jsBytesKB": 143
       },
       "a11yFails": []
     },
     {
-      "route": "/showcase/luma",
+      "route": "/research",
       "scores": {
-        "performance": 94,
+        "performance": 88,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "lcpMs": 932,
+        "cls": 0,
+        "tbtMs": 470,
+        "inpMs": 362,
+        "fcpMs": 932,
+        "speedIndexMs": 1526,
+        "totalByteWeightKB": 277,
+        "jsBytesKB": 144
+      },
+      "a11yFails": []
+    },
+    {
+      "route": "/works/tcra-intelligence-automation-boundary",
+      "scores": {
+        "performance": 88,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "lcpMs": 1063,
+        "cls": 0,
+        "tbtMs": 493,
+        "inpMs": 275,
+        "fcpMs": 1063,
+        "speedIndexMs": 1899,
+        "totalByteWeightKB": 318,
+        "jsBytesKB": 144
+      },
+      "a11yFails": []
+    },
+    {
+      "route": "/projects",
+      "scores": {
+        "performance": 91,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "lcpMs": 913,
+        "cls": 0,
+        "tbtMs": 373,
+        "inpMs": 271,
+        "fcpMs": 913,
+        "speedIndexMs": 1278,
+        "totalByteWeightKB": 307,
+        "jsBytesKB": 152
+      },
+      "a11yFails": []
+    },
+    {
+      "route": "/projects/luma",
+      "scores": {
+        "performance": 85,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100
       },
       "metrics": {
         "lcpMs": 1072,
-        "cls": 0.0717,
-        "tbtMs": 242,
-        "inpMs": 264,
+        "cls": 0,
+        "tbtMs": 566,
+        "inpMs": 473,
         "fcpMs": 1072,
-        "speedIndexMs": 1072,
-        "totalByteWeightKB": 331,
-        "jsBytesKB": 153
+        "speedIndexMs": 1973,
+        "totalByteWeightKB": 309,
+        "jsBytesKB": 152
       },
       "a11yFails": []
     },
     {
-      "route": "/research-areas",
+      "route": "/about",
       "scores": {
-        "performance": 92,
+        "performance": 77,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100
       },
       "metrics": {
-        "lcpMs": 799,
-        "cls": 0.0329,
-        "tbtMs": 358,
-        "inpMs": 277,
-        "fcpMs": 799,
-        "speedIndexMs": 946,
-        "totalByteWeightKB": 299,
-        "jsBytesKB": 132
+        "lcpMs": 762,
+        "cls": 0.0022,
+        "tbtMs": 1154,
+        "inpMs": 638,
+        "fcpMs": 762,
+        "speedIndexMs": 1794,
+        "totalByteWeightKB": 306,
+        "jsBytesKB": 131
       },
       "a11yFails": []
     }

@@ -9,11 +9,13 @@
 
 ## Overview
 
-A two-wing static-first platform by Md. Ismail Hossain combining an academic publication archive (**Wing A: Research**) with a non-technical **Software & Project Showcase** (**Wing B: Showcase**).
+A two-wing static-first platform by Md. Ismail Hossain combining an academic publication archive (**Research**) with a plain-language **Software Projects** showcase (**Projects**).
 
-- **Research Wing (`/`, `/works/[slug]`, `/research-areas`, `/collections`):** Discovers, ingests, and normalizes academic repositories into structured scholarly publication records with provenance tracking, mobile Contents bottom sheet and desktop sticky TOC, conditional KaTeX math, BibTeX/APA/IEEE/Chicago citations, static Open Graph images, and RSS syndication (`/feed.xml`, `/feed-all.xml`).
-- **Showcase Wing (`/showcase`, `/showcase/[slug]`, `/showcase/categories/[category]`):** Presents software projects as accessible products for non-GitHub readers, featuring plain-language summaries, live web app links, OS-aware GitHub Release downloads, collapsed `"Is this safe?"` guidance, collapsed developer documentation, and Showcase RSS (`/showcase/feed.xml`).
-- **Unified Lazy Search (`/search-index.json`):** Command-style search overlay (`/` or `Cmd/Ctrl+K`, plus header search icon) with fuzzy matching across both wings.
+- **Home (`/`)**: Editorial intro with portrait, research statement, "What I'm working on" note (`src/content/now.md`), hourly-rotated **Start here** picks (1 work + 2 curated projects via ISR `revalidate = 3600`), two door cards, and **Recently worked on** feed.
+- **Research Wing (`/research`, `/works/[slug]`):** Discovers, ingests, and normalizes academic repositories into structured scholarly publication records with URL-synced area/type/sort filters, provenance tracking, one-click citation copy + BibTeX/APA/IEEE/Chicago sheet, unified Reader popover (font, size, theme), optional English/Bangla abstract toggle, static Open Graph images, and RSS syndication (`/feed.xml`, `/feed-all.xml`).
+- **Projects Wing (`/projects`, `/projects/[slug]`):** Presents software projects as accessible products with intent-based filtering ("What do you want to do?"), four plain category groups, generated initials+icon cover tiles, OS-aware GitHub Release downloads, collapsed `"Is this safe?"` guidance, `"Why I built this"` notes, collapsed developer documentation, and RSS (`/projects/feed.xml`, `/showcase/feed.xml`).
+- **Permanent Redirects:** Legacy `/showcase/*`, `/research-areas/*`, `/collections`, and `/methodology` routes redirect permanently (HTTP 308) into the 5 core page types + `/about`.
+- **Unified Lazy Search (`/search-index.json`):** Command-style search overlay (`/` or `Cmd/Ctrl+K`, plus header search icon) grouping up to 5 results per wing with recent browser searches and full keyboard navigation.
 
 ### Core Capabilities
 

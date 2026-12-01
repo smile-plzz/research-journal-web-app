@@ -59,7 +59,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": true,
       "order": 1,
       "updatedAt": "2026-11-30T05:19:40Z",
@@ -77,8 +77,10 @@
         "slug": "manual-override",
         "audience": "manual-override",
         "features": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "I wanted a fast Windows photo and video library that works straight off my existing folders and external drives without importing copies or uploading anything to the cloud."
     },
     {
       "slug": "nowshowing-tv",
@@ -133,7 +135,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": true,
       "order": 2,
       "updatedAt": "2026-11-30T04:40:00Z",
@@ -154,8 +156,10 @@
         "slug": "manual-override",
         "audience": "manual-override",
         "features": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "Most streaming wrappers are built for touchscreens rather than a TV remote, so I built a native Android TV app focused on D-pad navigation and quick source switching."
     },
     {
       "slug": "neardrop",
@@ -212,7 +216,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": true,
       "order": 3,
       "updatedAt": "2026-11-03T08:39:45Z",
@@ -233,8 +237,10 @@
         "slug": "manual-override",
         "audience": "manual-override",
         "features": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "Moving photos, links, and large files between Windows and an iPhone or Android shouldn't require messaging yourself or installing another phone app."
     },
     {
       "slug": "dedupe-light",
@@ -255,7 +261,7 @@
       ],
       "tech": [
         "C#",
-        ".NET",
+        ".NET 9",
         "Windows"
       ],
       "screenshots": [],
@@ -291,7 +297,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": true,
       "order": 4,
       "updatedAt": "2026-11-03T08:25:31Z",
@@ -313,8 +319,10 @@
         "license": "github-api",
         "slug": "manual-override",
         "audience": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "Years of manual backups leave duplicate photos and folders across drives, and I wanted a calm tool that verifies matches with SHA-256 and never deletes anything automatically."
     },
     {
       "slug": "trek-route-visualizer",
@@ -352,7 +360,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": true,
       "order": 5,
       "updatedAt": "2026-11-03T21:29:01Z",
@@ -370,8 +378,10 @@
         "tech": "manual-override",
         "slug": "manual-override",
         "audience": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "I wanted to turn hiking photos and GPX tracks into animated 3D route videos right in the browser without uploading personal GPS history to a server."
     },
     {
       "slug": "tracklist",
@@ -408,7 +418,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": true,
       "order": 6,
       "updatedAt": "2026-11-04T11:46:57Z",
@@ -426,8 +436,10 @@
         "tech": "manual-override",
         "slug": "manual-override",
         "audience": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "Sharing or playing a curated list of YouTube tracks shouldn't require signing into an account or fighting algorithm sidebars."
     },
     {
       "slug": "tcra-code-auditor-v4",
@@ -466,7 +478,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": false,
       "order": 7,
       "updatedAt": "2026-09-08T13:03:22Z",
@@ -489,8 +501,10 @@
         "slug": "manual-override",
         "audience": "manual-override",
         "features": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "I built this companion auditor to test my Master's thesis TCRA dimensions directly against real AI-generated code."
     },
     {
       "slug": "bangladesh-music-evolution",
@@ -527,7 +541,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": false,
       "order": 8,
       "updatedAt": "2026-11-05T20:00:46Z",
@@ -547,8 +561,10 @@
         "slug": "manual-override",
         "audience": "manual-override",
         "features": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "After years filming music videos and running a fair-pay pre-release project for local bands, I wanted the 1972-onward music history to be explorable visually alongside the paper."
     },
     {
       "slug": "ibackup",
@@ -603,7 +619,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": false,
       "order": 9,
       "updatedAt": "2026-11-03T08:37:54Z",
@@ -624,8 +640,10 @@
         "tech": "manual-override",
         "slug": "manual-override",
         "audience": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "Backing up iPhone photos to Windows should put ordinary files into ordinary folders on your own drive instead of locking them inside proprietary databases."
     },
     {
       "slug": "elementshot",
@@ -691,7 +709,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": false,
       "order": 10,
       "updatedAt": "2026-10-14T20:52:36Z",
@@ -710,8 +728,10 @@
         "slug": "manual-override",
         "audience": "manual-override",
         "features": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "Taking clean component screenshots for documentation shouldn't require cropping full-screen grabs or installing extensions with remote tracking."
     },
     {
       "slug": "khoroch",
@@ -748,7 +768,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": false,
       "order": 11,
       "updatedAt": "2026-10-25T10:44:13Z",
@@ -765,8 +785,10 @@
         "tech": "manual-override",
         "slug": "manual-override",
         "audience": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "Every expense tracker asks for manual entry or cloud login, even though bKash, Nagad, Rocket, and bank SMS alerts already arrive on the phone."
     },
     {
       "slug": "photo-library",
@@ -852,7 +874,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": false,
       "order": 12,
       "updatedAt": "2026-10-15T09:33:23Z",
@@ -872,8 +894,10 @@
         "tech": "manual-override",
         "slug": "manual-override",
         "audience": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "I missed Picasa's simple folder-first browsing across platforms, so I built a cross-platform Avalonia UI version that leaves original files untouched."
     },
     {
       "slug": "tv-bridge",
@@ -928,7 +952,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": false,
       "order": 13,
       "updatedAt": "2026-10-20T10:59:57Z",
@@ -949,8 +973,10 @@
         "slug": "manual-override",
         "audience": "manual-override",
         "features": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "Sending an APK, photo, or long URL from a phone to an Android TV shouldn't require third-party cloud drives or typing with a TV remote."
     },
     {
       "slug": "nowshowing",
@@ -987,7 +1013,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": false,
       "order": 14,
       "updatedAt": "2026-04-20T21:05:56Z",
@@ -1010,8 +1036,10 @@
         "license": "github-api",
         "slug": "manual-override",
         "audience": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "I wanted one clean browser interface to check what is playing, manage a personal watchlist, and pick up titles across screens."
     },
     {
       "slug": "physiotrace",
@@ -1048,7 +1076,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": false,
       "order": 15,
       "updatedAt": "2026-07-30T20:16:05Z",
@@ -1068,8 +1096,10 @@
         "tech": "manual-override",
         "slug": "manual-override",
         "audience": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "Pharmacokinetic curves are much easier to grasp when you can adjust biometrics and watch absorption and clearance curves update live."
     },
     {
       "slug": "timecapsule",
@@ -1105,7 +1135,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": false,
       "order": 16,
       "updatedAt": "2026-08-06T17:32:14Z",
@@ -1123,8 +1153,10 @@
         "slug": "manual-override",
         "audience": "manual-override",
         "features": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "Downloaded social media ZIP exports are painful to browse as raw HTML, so I built a private, local viewer to revisit memories by date and map."
     },
     {
       "slug": "betweenus",
@@ -1160,7 +1192,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": false,
       "order": 17,
       "updatedAt": "2026-10-07T17:14:12Z",
@@ -1178,8 +1210,10 @@
         "slug": "manual-override",
         "audience": "manual-override",
         "features": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "Everyday links, recipes, restaurant spots, and gift hints get buried in chat history, so I wanted a quiet shared home built specifically for two people."
     },
     {
       "slug": "watchmatch",
@@ -1216,7 +1250,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": false,
       "order": 18,
       "updatedAt": "2026-08-06T18:14:03Z",
@@ -1238,8 +1272,10 @@
         "slug": "manual-override",
         "audience": "manual-override",
         "features": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "I wanted a conversational movie assistant that remembers what you rejected and adjusts right away instead of showing the same generic grid."
     },
     {
       "slug": "swipetrack",
@@ -1276,7 +1312,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": false,
       "order": 19,
       "updatedAt": "2026-07-30T11:15:31Z",
@@ -1297,8 +1333,10 @@
         "tech": "manual-override",
         "slug": "manual-override",
         "audience": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "Logging movies, shows, and games in forms feels tedious, so I turned backlog tracking into a quick card deck."
     },
     {
       "slug": "westeros-chronicles",
@@ -1336,7 +1374,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": false,
       "order": 20,
       "updatedAt": "2026-11-12T19:24:05Z",
@@ -1355,8 +1393,10 @@
         "license": "github-api",
         "slug": "manual-override",
         "audience": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "Following dozens of character journeys across Westeros and Essos without running into spoilers is much clearer on a timeline-scrubbed vector map."
     },
     {
       "slug": "brainstorm-ai-v2",
@@ -1392,7 +1432,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": false,
       "order": 21,
       "updatedAt": "2026-07-17T19:30:09Z",
@@ -1410,8 +1450,10 @@
         "tech": "manual-override",
         "slug": "manual-override",
         "audience": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "Single-prompt AI chats agree too easily, so I built a multi-persona debate room to stress-test ideas from conflicting angles."
     },
     {
       "slug": "astronode",
@@ -1447,7 +1489,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": false,
       "order": 22,
       "updatedAt": "2026-01-05T10:14:27Z",
@@ -1465,8 +1507,10 @@
         "slug": "manual-override",
         "audience": "manual-override",
         "features": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "I wanted to experiment with building a dense, legible orbital tracking HUD using TLE ground tracks and telemetry visualizations."
     },
     {
       "slug": "pillpal",
@@ -1502,7 +1546,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": false,
       "order": 23,
       "updatedAt": "2025-11-22T08:07:34Z",
@@ -1522,8 +1566,10 @@
         "tech": "manual-override",
         "slug": "manual-override",
         "audience": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "Keeping up with multi-dose schedules and refill dates is easier with clear reminders and adherence tracking in the browser."
     },
     {
       "slug": "traillink-android-app",
@@ -1559,7 +1605,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": false,
       "order": 24,
       "updatedAt": "2026-11-03T16:53:38Z",
@@ -1578,8 +1624,10 @@
         "tech": "manual-override",
         "slug": "manual-override",
         "audience": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "Using an older Samsung Galaxy S7 as a backpack travel hotspot meant I needed thermal alerts and signal diagnostics without rooting the phone."
     },
     {
       "slug": "autopoweroff",
@@ -1615,13 +1663,13 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": false,
       "order": 25,
       "updatedAt": "2026-11-02T09:48:26Z",
       "relatedWorks": [],
       "relatedProjects": [
-        "traillink"
+        "traillink-android-app"
       ],
       "provenance": {
         "name": "manual-override",
@@ -1634,8 +1682,10 @@
         "tech": "manual-override",
         "slug": "manual-override",
         "audience": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "Secondary Android devices left unattended can drain flat or stay unlocked, so I built a configurable idle timer with a cancellation countdown."
     },
     {
       "slug": "nook-tv",
@@ -1671,7 +1721,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": false,
       "order": 26,
       "updatedAt": "2026-10-17T17:01:08Z",
@@ -1691,8 +1741,10 @@
         "slug": "manual-override",
         "audience": "manual-override",
         "features": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "Smart TV launchers fill the living room with promoted rows; I wanted a calm home screen with just my apps, a few feeds, and phone video handoff."
     },
     {
       "slug": "vibebench-forensic-viewer",
@@ -1787,7 +1839,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": false,
       "order": 28,
       "updatedAt": "2025-08-18T17:45:21Z",
@@ -1804,8 +1856,10 @@
         "slug": "manual-override",
         "audience": "manual-override",
         "features": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "Searching specific articles of the Bangladesh Constitution in English or Bangla works better when answers cite the exact sections they come from."
     },
     {
       "slug": "hermes-model-router",
@@ -1840,7 +1894,7 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": false,
       "order": 29,
       "updatedAt": "2026-08-13T09:30:57Z",
@@ -1857,14 +1911,16 @@
         "slug": "manual-override",
         "audience": "manual-override",
         "features": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "Switching manually between free-tier AI models wastes time, so I built a router that matches each prompt type to the strongest free provider."
     },
     {
       "slug": "med-tech",
       "name": "Med-Tech",
       "tagline": "An online doctor consultation platform with built-in OCR to digitize handwritten prescriptions.",
-      "description": "Developed as a senior design project at North South University, Med-Tech connects patients and doctors for online consultations and uses OCR to turn handwritten prescriptions into readable digital text.",
+      "description": "Developed as a senior design project (CSE499) at North South University under the supervision of Dr. Shohana Rahman Deeba, Med-Tech connects patients and doctors for online consultations and uses OCR to turn handwritten prescriptions into readable digital text.",
       "audience": "Patients, doctors, and healthcare clinics digitizing handwritten medical records.",
       "features": [
         "Dedicated portals for patients, doctors, and hospital administrators",
@@ -1877,14 +1933,15 @@
         "web"
       ],
       "tech": [
-        "TypeScript",
-        "OCR",
-        "Healthcare"
+        "PHP",
+        "Laravel",
+        "TensorFlow",
+        "MySQL"
       ],
       "screenshots": [],
       "downloads": [],
       "safetyNote": false,
-      "statusNote": "Academic senior design prototype (source available).",
+      "statusNote": "North South University CSE499 senior design prototype (source available).",
       "readmeFile": "med-tech.md",
       "repo": {
         "owner": "smile-plzz",
@@ -1894,11 +1951,14 @@
         "isArchived": false
       },
       "curated": true,
-      "needsReview": true,
+      "needsReview": false,
       "featured": false,
       "order": 30,
       "updatedAt": "2026-08-19T07:06:59Z",
-      "relatedWorks": [],
+      "relatedWorks": [
+        "bd-health-access-gap",
+        "brain-tumor-classification-efficientnet-gradcam"
+      ],
       "relatedProjects": [],
       "provenance": {
         "name": "manual-override",
@@ -1911,8 +1971,10 @@
         "slug": "manual-override",
         "audience": "manual-override",
         "features": "manual-override",
-        "statusNote": "manual-override"
-      }
+        "statusNote": "manual-override",
+        "whyBuilt": "manual-override"
+      },
+      "whyBuilt": "Illegible handwritten prescriptions cause real communication errors between clinics and patients, which motivated our NSU senior design team to combine teleconsultation with OCR."
     },
     {
       "slug": "traillink",

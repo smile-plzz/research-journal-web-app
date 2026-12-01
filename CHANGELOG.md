@@ -5,6 +5,22 @@ All notable changes to the GitHub-Powered Research Journal & Publication Archive
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - 2026-12-01
+
+### Fixed & Hardened
+- Repaired invalid JSON in `vercel.json`, enforced `Content-Security-Policy` with `frame-ancestors 'self' https://smile-plzz.github.io`, and dropped conflicting `X-Frame-Options`.
+- Added `vercel.json` JSON validation to `.github/workflows/ci.yml` and added `npm run build`, bundle budget checks, and timestamp-only diff skipping (`scripts/check-sync-diff.mjs`) to `.github/workflows/sync-github.yml`.
+- Migrated linting from deprecated `next lint` to ESLint 9 CLI (`eslint.config.mjs`).
+- Stripped emoji and non-ASCII pictographs in OG image generation (`src/lib/og-text.ts`) so `next build` works offline without external CDN glyph requests.
+- Wired `siteConfig.url` to `NEXT_PUBLIC_SITE_URL` with fallback `https://research-journal-kappa.vercel.app` and cleaned `.env.example`.
+
+### Changed & Added
+- **Design System**: Added `--success` and `--warning` CSS tokens, removed all raw Tailwind color classes, loaded `JetBrains_Mono` via `next/font`, replaced all `text-xs` instances with 13 px meta sizing, and standardized `Button`, `Chip`, `ListRow`, `EmptyState`, `ProjectCoverTile`, and `GetInTouch`.
+- **Site Architecture & Redesign**: Consolidated site navigation to `Research | Projects | About`, moved the publication browser to `/research`, renamed `/showcase` to `/projects` with permanent HTTP 308 redirects for `/showcase/*`, `/research-areas/*`, `/collections`, and `/methodology`.
+- **Home & Personalization**: Added local portrait (`public/images/portrait.webp`), research statement, `src/content/now.md`, hourly-rotated **Start here** (`revalidate = 3600`), **Recently worked on** feed, CV journey timeline, certifications, research credits, and `IH` monogram icons.
+- **Reader, Projects & Search**: Streamlined `/works/[slug]` (1-click Cite, Edition menu, unified Reader popover, optional Bangla abstract toggle) and `/projects/[slug]` (OS-aware primary CTA, "Why I built this", collapsed safety/README, `GetInTouch`), and grouped `SearchOverlay` results with recent searches.
+- **Editorial Review & Audit**: Verified 29 curated Showcase entries against READMEs, updated `showcase.json`, and completed `docs/audit/REPORT.md` Section 5 (100 Accessibility / 100 SEO, 0 px overflow across 360/390/768/1280 px).
+
 ## [2.1.0] - 2026-11-12
 
 ### Added & Changed

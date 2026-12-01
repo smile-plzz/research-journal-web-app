@@ -105,3 +105,28 @@
 
 
 
+## 2026-12-01
+### Session 10: Production Unblock, Design System Tightening, Product Redesign & Personalization
+- **Timestamp:** 2026-12-01T15:45:00+06:00
+- **Action:** Resolved all 7 handoff issues, shipped design releases (a)-(c), added owner personalization and CV timeline, reviewed curated Showcase entries against READMEs, enforced CSP, and completed the post-redesign mobile/Lighthouse audit.
+- **Milestones Completed:**
+  1. **Deployment, CI & Build Stability (Issues 1-4, 6 & Improvements):**
+     - Repaired invalid JSON in `vercel.json`, added `vercel.json` JSON validation to `.github/workflows/ci.yml`, added `npm run build` + `npm run check:bundle` + timestamp-diff skipping (`scripts/check-sync-diff.mjs`, `.sync-meta.json`) to `.github/workflows/sync-github.yml`.
+     - Migrated `npm run lint` from deprecated `next lint` to ESLint 9 CLI (`eslint.config.mjs`).
+     - Added `sanitizeOgText` (`src/lib/og-text.ts`) so OG images never trigger external `cdn.jsdelivr.net` glyph fetches offline.
+     - Wired `siteConfig.url` to `NEXT_PUBLIC_SITE_URL` with fallback `https://research-journal-kappa.vercel.app`, removed placeholder URL from `.env.example`, and removed unused `ogImage`.
+  2. **Design Release (a) — Tokens, Typography & Shared Components:**
+     - Added `--success` and `--warning` tokens (light/dark), removed all 28 raw Tailwind palette classes from `domains.ts` and `schema.ts`, loaded `JetBrains_Mono` via `next/font/google`, and replaced all 77 `text-xs` occurrences with 13 px meta sizing (`text-[13px]`).
+     - Standardized `Button` (`primary`, `secondary`, `ghost`), `Chip` (max 3 per card), `ListRow`, `EmptyState`, `ProjectCoverTile`, and reusable `GetInTouch`.
+  3. **Design Release (b) & (c) — Navigation, Home, Research, Work, Projects & Search:**
+     - Unified desktop/mobile `Navbar` (`Research`, `Projects`, `About`, nothing highlighted on Home).
+     - Redesigned Home (`/`) with local `portrait.webp` (96 px), research statement, `src/content/now.md`, hourly-rotated **Start here** (`revalidate = 3600`, featured weighted 2x, zero consecutive repeats via `src/lib/start-here.ts`), two door cards, and **Recently worked on** feed.
+     - Built `/research` with URL-synced area/type/sort filters and streamlined `/works/[slug]` (above-the-fold abstract within 600 px at 390 px, `Read` + 1-click `Cite`, collapsed `Edition` menu, single `Reader` popover with font/size/theme, optional English/Bangla abstract toggle, supervisor credits).
+     - Built `/projects` and `/projects/[slug]` with intent-based filtering ("What do you want to do?"), 4 consolidated category labels, OS-aware primary CTA, collapsed safety/developer sections, `GetInTouch` with prefilled subject, and permanent HTTP 308 redirects in `next.config.ts` from `/showcase/*`, `/research-areas/*`, `/collections`, and `/methodology` (keeping `/showcase/feed.xml` active).
+     - Grouped `SearchOverlay` results under Research and Projects (5 per group + "See all"), browser-only recent searches, and `/` + `Ctrl+K` hints.
+  4. **Personalization & Showcase Editorial Review (Issue 5):**
+     - Added `public/images/portrait.webp`, monogram `IH` icons, `src/config/profile.ts` (CV timeline, certifications, research credits with `owner-cv` provenance), and updated `/about`.
+     - Verified 29 curated entries in `src/config/showcase.ts` against cached READMEs, added grounded `whyBuilt` lines, cross-linked `med-tech` to Research, set `needsReview: false` on verified entries, and updated `showcase.json` (`validate:showcase --strict`: 83 projects, 0 warnings).
+  5. **Security & Audit Verification (Issues 3 & 7):**
+     - Enforced `Content-Security-Policy` with `frame-ancestors 'self' https://smile-plzz.github.io` and dropped `X-Frame-Options` in `vercel.json`.
+     - Verified `npx tsc --noEmit`, `npm run lint`, `npm test` (48/48 passing), `npm run build` (214 static routes), `npm run check:bundle`, `scripts/smoke-mobile.mjs`, and mobile Lighthouse (100 Accessibility / 100 Best Practices / 100 SEO, 0 px overflow across 360/390/768/1280 px), recording results in `docs/audit/REPORT.md`.
