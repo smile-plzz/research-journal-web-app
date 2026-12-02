@@ -38,12 +38,12 @@ export const researchStatement = {
 
 export const journeyTimeline: TimelineEntry[] = [
   {
-    when: "2026 (expected)",
+    when: "2026",
     title: "Master's in Information Technology",
     organization: "Jahangirnagar University (IIT)",
     kind: "Education",
     summary:
-      "Graduate research on the TCRA framework (Transparency, Controllability, Reliability, Auditability) for AI-assisted software systems.",
+      "Completed with a CGPA of 3.58/4.00. Graduate research on the TCRA framework (Transparency, Controllability, Reliability, Auditability) for AI-assisted software systems.",
     link: {
       label: "Read TCRA thesis",
       href: "/works/tcra-intelligence-automation-boundary",
@@ -51,7 +51,7 @@ export const journeyTimeline: TimelineEntry[] = [
     provenance: "owner-cv",
   },
   {
-    when: "Apr 2025 to now",
+    when: "Apr 2025 to Oct 2026",
     title: "Executive, CRM",
     organization: "Devsnest LLC",
     kind: "Work",
