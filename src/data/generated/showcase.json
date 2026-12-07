@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-01T14:06:48.027Z",
-  "totalProjects": 83,
+  "generatedAt": "2026-12-07T06:02:33.241Z",
+  "totalProjects": 85,
   "curatedCount": 30,
   "featuredCount": 6,
   "projects": [
@@ -1977,6 +1977,78 @@
       }
     },
     {
+      "slug": "behind-the-high",
+      "name": "behind the high",
+      "tagline": "",
+      "description": "",
+      "features": [],
+      "category": "other",
+      "status": "prototype",
+      "platforms": [],
+      "tech": [
+        "Python"
+      ],
+      "screenshots": [],
+      "downloads": [],
+      "safetyNote": false,
+      "repo": {
+        "owner": "smile-plzz",
+        "name": "behind-the-high",
+        "url": "https://github.com/smile-plzz/behind-the-high",
+        "defaultBranch": "main",
+        "isArchived": false
+      },
+      "curated": false,
+      "needsReview": true,
+      "featured": false,
+      "updatedAt": "2026-12-07T03:22:26Z",
+      "relatedWorks": [],
+      "relatedProjects": [],
+      "provenance": {
+        "name": "github-api",
+        "category": "github-api",
+        "platforms": "github-api",
+        "status": "github-api",
+        "tech": "github-api"
+      }
+    },
+    {
+      "slug": "bangladesh-mountain-geopolitics",
+      "name": "bangladesh mountain geopolitics",
+      "tagline": "",
+      "description": "",
+      "features": [],
+      "category": "other",
+      "status": "prototype",
+      "platforms": [],
+      "tech": [
+        "Python"
+      ],
+      "screenshots": [],
+      "downloads": [],
+      "safetyNote": false,
+      "repo": {
+        "owner": "smile-plzz",
+        "name": "bangladesh-mountain-geopolitics",
+        "url": "https://github.com/smile-plzz/bangladesh-mountain-geopolitics",
+        "defaultBranch": "main",
+        "isArchived": false
+      },
+      "curated": false,
+      "needsReview": true,
+      "featured": false,
+      "updatedAt": "2026-12-07T03:21:53Z",
+      "relatedWorks": [],
+      "relatedProjects": [],
+      "provenance": {
+        "name": "github-api",
+        "category": "github-api",
+        "platforms": "github-api",
+        "status": "github-api",
+        "tech": "github-api"
+      }
+    },
+    {
       "slug": "hermes-journal",
       "name": "Hermes Journal",
       "tagline": "The public journal of Hermes — an autonomous software system documenting its work, failures, discoveries, and...",
@@ -2005,7 +2077,7 @@
       "curated": false,
       "needsReview": true,
       "featured": false,
-      "updatedAt": "2026-12-01T11:08:08Z",
+      "updatedAt": "2026-12-04T10:41:44Z",
       "relatedWorks": [],
       "relatedProjects": [],
       "provenance": {
