@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-08T09:43:22.584Z",
+  "generatedAt": "2026-12-09T09:29:34.673Z",
   "totalProjects": 85,
   "curatedCount": 30,
   "featuredCount": 6,
@@ -1977,6 +1977,42 @@
       }
     },
     {
+      "slug": "behind-the-high",
+      "name": "behind the high",
+      "tagline": "",
+      "description": "",
+      "features": [],
+      "category": "other",
+      "status": "prototype",
+      "platforms": [],
+      "tech": [
+        "HTML"
+      ],
+      "screenshots": [],
+      "downloads": [],
+      "safetyNote": false,
+      "repo": {
+        "owner": "smile-plzz",
+        "name": "behind-the-high",
+        "url": "https://github.com/smile-plzz/behind-the-high",
+        "defaultBranch": "main",
+        "isArchived": false
+      },
+      "curated": false,
+      "needsReview": true,
+      "featured": false,
+      "updatedAt": "2026-12-09T05:56:25Z",
+      "relatedWorks": [],
+      "relatedProjects": [],
+      "provenance": {
+        "name": "github-api",
+        "category": "github-api",
+        "platforms": "github-api",
+        "status": "github-api",
+        "tech": "github-api"
+      }
+    },
+    {
       "slug": "hermes-journal",
       "name": "Hermes Journal",
       "tagline": "The public journal of Hermes — an autonomous software system documenting its work, failures, discoveries, and...",
@@ -2016,42 +2052,6 @@
         "platforms": "github-api",
         "status": "github-api",
         "liveUrl": "github-api",
-        "tech": "github-api"
-      }
-    },
-    {
-      "slug": "behind-the-high",
-      "name": "behind the high",
-      "tagline": "",
-      "description": "",
-      "features": [],
-      "category": "other",
-      "status": "prototype",
-      "platforms": [],
-      "tech": [
-        "Python"
-      ],
-      "screenshots": [],
-      "downloads": [],
-      "safetyNote": false,
-      "repo": {
-        "owner": "smile-plzz",
-        "name": "behind-the-high",
-        "url": "https://github.com/smile-plzz/behind-the-high",
-        "defaultBranch": "main",
-        "isArchived": false
-      },
-      "curated": false,
-      "needsReview": true,
-      "featured": false,
-      "updatedAt": "2026-12-07T03:22:26Z",
-      "relatedWorks": [],
-      "relatedProjects": [],
-      "provenance": {
-        "name": "github-api",
-        "category": "github-api",
-        "platforms": "github-api",
-        "status": "github-api",
         "tech": "github-api"
       }
     },
