@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 
 interface BottomSheetProps {
@@ -35,8 +36,12 @@ export function BottomSheet({
     document.body.style.overflow = "hidden";
 
     const focusTimer = window.setTimeout(() => {
-      const firstFocusable = panelRef.current?.querySelector<HTMLElement>(FOCUSABLE_SELECTOR);
-      firstFocusable?.focus();
+      // Prefer an element marked data-autofocus (e.g. the search input) over
+      // the first focusable, which is the close button.
+      const target =
+        panelRef.current?.querySelector<HTMLElement>("[data-autofocus]") ??
+        panelRef.current?.querySelector<HTMLElement>(FOCUSABLE_SELECTOR);
+      target?.focus();
     }, 20);
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -75,7 +80,10 @@ export function BottomSheet({
 
   if (!open) return null;
 
-  return (
+  // Portal to <body>: a sheet rendered inside the navbar would otherwise be
+  // trapped by its backdrop-filter, which makes `fixed` children position
+  // against the 64px header instead of the viewport.
+  return createPortal(
     <div
       className={`fixed inset-0 z-50 flex ${
         desktopCentered
@@ -94,7 +102,7 @@ export function BottomSheet({
           desktopCentered
             ? "sm:max-w-xl sm:rounded-card"
             : "max-w-2xl"
-        } rounded-t-2xl border border-hairline bg-surface text-ink shadow-sheet flex flex-col max-h-[86dvh] pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-200 ease-out`}
+        } rounded-t-2xl border border-hairline bg-surface text-ink shadow-sheet flex flex-col min-h-0 max-h-[86dvh] pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-200 ease-out`}
       >
         {/* Drag handle hint on mobile */}
         <div className="flex justify-center pt-2.5 pb-1 sm:hidden" aria-hidden="true">
@@ -120,8 +128,9 @@ export function BottomSheet({
           </button>
         </div>
 
-        <div className="overflow-y-auto px-4 sm:px-5 py-4">{children}</div>
+        <div className="min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-5 py-4">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

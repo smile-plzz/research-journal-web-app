@@ -260,7 +260,7 @@ export function SearchTrigger() {
                     )}
                   </div>
                   {item.badge && (
-                    <Chip className="flex-shrink-0 mt-1">{item.badge}</Chip>
+                    <Chip className="hidden sm:inline-flex flex-shrink-0 mt-1">{item.badge}</Chip>
                   )}
                 </button>
               </li>
@@ -310,6 +310,7 @@ export function SearchTrigger() {
               inputMode="search"
               enterKeyHint="search"
               autoComplete="off"
+              data-autofocus
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={handleInputKeyDown}
