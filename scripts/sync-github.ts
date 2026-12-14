@@ -11,10 +11,15 @@ function parseArgs(argv: string[]): {
   target: SyncTarget;
   strict: boolean;
   checkUrls: boolean;
+  remote: boolean;
 } {
   let target: SyncTarget = "all";
   let strict = false;
   let checkUrls = false;
+  // --remote ignores any local paper_repos folder and ingests from the GitHub
+  // API, exactly as CI does. Without it a developer machine with a stale
+  // paper_repos checkout silently produces a different catalog.
+  let remote = process.env.CI === "true";
 
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -37,10 +42,12 @@ function parseArgs(argv: string[]): {
       strict = true;
     } else if (arg === "--check-urls") {
       checkUrls = true;
+    } else if (arg === "--remote") {
+      remote = true;
     }
   }
 
-  return { target, strict, checkUrls };
+  return { target, strict, checkUrls, remote };
 }
 
 function loadKnownWorkSlugs(): string[] {
@@ -57,7 +64,7 @@ function loadKnownWorkSlugs(): string[] {
 }
 
 async function main() {
-  const { target, strict, checkUrls } = parseArgs(process.argv.slice(2));
+  const { target, strict, checkUrls, remote } = parseArgs(process.argv.slice(2));
 
   console.log("=================================================");
   console.log(`🚀 Starting GitHub Sync (target: ${target})`);
@@ -65,7 +72,7 @@ async function main() {
 
   try {
     if (target === "research" || target === "all") {
-      const catalog = await runIngestion();
+      const catalog = await runIngestion({ forceRemote: remote });
       console.log(`📊 Total Scholarly Works: ${catalog.totalWorks}`);
       console.log(`📦 Research Repositories Integrated: ${catalog.totalRepositories}`);
     }

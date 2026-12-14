@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   sync-and-deploy:
@@ -62,3 +63,31 @@ jobs:
           else
             echo "Only timestamps changed or no diff present. Skipping commit and deploy."
           fi
+
+      # A failed daily run opens an issue (or comments on the open one), which
+      # sends a GitHub notification. The next green run closes it.
+      - name: Report Sync Failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create sync-failure --color B60205 --description "Daily sync workflow failed" 2>/dev/null || true
+          open_issue=$(gh issue list --label sync-failure --state open --json number --jq '.[0].number')
+          if [ -n "$open_issue" ]; then
+            gh issue comment "$open_issue" --body "Failed again: $RUN_URL"
+          else
+            gh issue create --label sync-failure --title "Daily sync failed"               --body "The daily research and showcase sync failed: $RUN_URL. This issue closes on the next successful run."
+          fi
+
+      - name: Close Sync Failure Issue
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          for n in $(gh issue list --label sync-failure --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Resolved by successful run: $RUN_URL"
+          done

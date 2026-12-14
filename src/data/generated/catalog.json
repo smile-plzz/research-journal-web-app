@@ -1,9 +1,209 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-14T18:57:29.495Z",
-  "totalWorks": 16,
-  "totalRepositories": 19,
+  "generatedAt": "2026-12-14T19:13:51.699Z",
+  "totalWorks": 19,
+  "totalRepositories": 22,
   "works": [
+    {
+      "id": "politics-of-remembering-1971",
+      "slug": "politics-of-remembering-1971",
+      "title": "The Politics of Remembering 1971",
+      "abstract": "This study develops a longitudinal framework for examining how the 1971 Liberation War has been represented in Bangladesh from 1972 to 2026. It asks how successive governments and politically significant parties have represented the war in official narratives and state-linked institutions, what has changed or persisted across political transitions, and how curricula, textbooks and commemoration have transmitted these accounts. The design combines historical source criticism, comparison of political and institutional documents, edition-specific textbook analysis and a conditional reception study. It separates factual error, omission, misleading framing, political appropriation and falsification from legitimate interpretation, and treats unequal power and institutional control as context. The current manuscript (chapters 1-2) sets out the problem, questions, theory and method; empirical findings are reserved for later stages of primary-source research.",
+      "abstractProvenance": {
+        "value": "This study develops a longitudinal framework for examining how the 1971 Liberation War has been represented in Bangladesh from 1972 to 2026. It asks how successive governments and politically significant parties have represented the war in official narratives and state-linked institutions, what has changed or persisted across political transitions, and how curricula, textbooks and commemoration have transmitted these accounts. The design combines historical source criticism, comparison of political and institutional documents, edition-specific textbook analysis and a conditional reception study. It separates factual error, omission, misleading framing, political appropriation and falsification from legitimate interpretation, and treats unequal power and institutional control as context. The current manuscript (chapters 1-2) sets out the problem, questions, theory and method; empirical findings are reserved for later stages of primary-source research.",
+        "source": "README.md",
+        "method": "extracted",
+        "verified": false
+      },
+      "authors": [
+        {
+          "name": "Md. Ismail Hossain",
+          "affiliation": "Jahangirnagar University, Institute of Information Technology",
+          "github": "smile-plzz"
+        }
+      ],
+      "authorsProvenance": {
+        "value": [
+          {
+            "name": "Md. Ismail Hossain",
+            "affiliation": "Jahangirnagar University, Institute of Information Technology",
+            "github": "smile-plzz"
+          }
+        ],
+        "source": "config/authors.ts",
+        "method": "configured-default",
+        "verified": true
+      },
+      "domainId": "political-social-forensics",
+      "keywords": [],
+      "type": "working-paper",
+      "status": "Working Paper",
+      "publishedAt": null,
+      "publishedAtProvenance": {
+        "value": null,
+        "source": "heuristics",
+        "method": "heuristic-derived",
+        "verified": false
+      },
+      "lastPushedAt": "2026-12-14T19:09:38Z",
+      "featured": true,
+      "readingTimeMinutes": 24,
+      "wordCount": 4842,
+      "archetype": "open-science-investigative-corpus",
+      "manuscriptFile": "politics-of-remembering-1971.md",
+      "editions": [
+        {
+          "repoName": "politics-of-remembering-1971-paper",
+          "fullName": "smile-plzz/politics-of-remembering-1971-paper",
+          "editionLabel": "Working Draft (Chapters 1-2)",
+          "description": "# The Politics of Remembering 1971\n\n**Working title:** The Politics of Remembering 1971: Historical Truth, Political Accountability, and the Construct",
+          "htmlUrl": "https://github.com/smile-plzz/politics-of-remembering-1971-paper",
+          "stars": 0,
+          "forks": 0,
+          "pushedAt": "2026-12-14T19:09:38Z",
+          "primaryLanguage": "Python",
+          "archetype": "open-science-investigative-corpus",
+          "hasManuscript": true,
+          "isSubmissionCopy": false
+        }
+      ],
+      "artifacts": [
+        {
+          "id": "politics-of-remembering-1971-paper-repo",
+          "label": "Repository (Working Draft (Chapters 1-2))",
+          "type": "supplementary",
+          "url": "https://github.com/smile-plzz/politics-of-remembering-1971-paper",
+          "description": "Primary GitHub source repository containing code, docs, and git commit history.",
+          "isPublic": true
+        }
+      ],
+      "bibtexCitation": "@article{politics-of-remembering-1971_2026,\n  author    = {Hossain, Md. Ismail},\n  title     = {The Politics of Remembering 1971},\n  year      = {2026},\n  url       = {https://github.com/smile-plzz/politics-of-remembering-1971-paper},\n  note      = {Academic Research Archive, Md. Ismail Hossain}\n}",
+      "relatedWorkIds": []
+    },
+    {
+      "id": "behind-the-high",
+      "slug": "behind-the-high",
+      "title": "Behind the High",
+      "abstract": "A coordinated desk investigation of drug use, drug markets, youth vulnerability, treatment and public narratives in urban Bangladesh, with Dhaka as the main site and betting as a secondary strand. The evidence points away from the headlines: the 2025 national estimation puts people who use illegal drugs at about 8.2 million (4.88% of the population); cannabis, not yaba, is the most-used illicit drug; there is no prevalence estimate for Dhaka city at all; initiation is young and social; selling is closer to a poverty problem than use is; the betting–drug link is not established for Bangladesh; treatment reaches about 13% of users; and enforcement falls on the bottom of the market. Of eight hypotheses, the claim that public narratives diverge from the evidence is supported with high confidence.",
+      "abstractProvenance": {
+        "value": "A coordinated desk investigation of drug use, drug markets, youth vulnerability, treatment and public narratives in urban Bangladesh, with Dhaka as the main site and betting as a secondary strand. The evidence points away from the headlines: the 2025 national estimation puts people who use illegal drugs at about 8.2 million (4.88% of the population); cannabis, not yaba, is the most-used illicit drug; there is no prevalence estimate for Dhaka city at all; initiation is young and social; selling is closer to a poverty problem than use is; the betting–drug link is not established for Bangladesh; treatment reaches about 13% of users; and enforcement falls on the bottom of the market. Of eight hypotheses, the claim that public narratives diverge from the evidence is supported with high confidence.",
+        "source": "README.md",
+        "method": "extracted",
+        "verified": false
+      },
+      "authors": [
+        {
+          "name": "Md. Ismail Hossain",
+          "affiliation": "Jahangirnagar University, Institute of Information Technology",
+          "github": "smile-plzz"
+        }
+      ],
+      "authorsProvenance": {
+        "value": [
+          {
+            "name": "Md. Ismail Hossain",
+            "affiliation": "Jahangirnagar University, Institute of Information Technology",
+            "github": "smile-plzz"
+          }
+        ],
+        "source": "config/authors.ts",
+        "method": "configured-default",
+        "verified": true
+      },
+      "domainId": "health-gis-biomedical",
+      "keywords": [],
+      "type": "technical-report",
+      "status": "Working Paper",
+      "publishedAt": null,
+      "publishedAtProvenance": {
+        "value": null,
+        "source": "heuristics",
+        "method": "heuristic-derived",
+        "verified": false
+      },
+      "lastPushedAt": "2026-12-14T19:05:47Z",
+      "featured": true,
+      "readingTimeMinutes": 83,
+      "wordCount": 16549,
+      "archetype": "open-science-investigative-corpus",
+      "manuscriptFile": "behind-the-high.md",
+      "editions": [
+        {
+          "repoName": "behind-the-high-paper",
+          "fullName": "smile-plzz/behind-the-high-paper",
+          "editionLabel": "Desk-Research Report v1.0",
+          "description": "# Behind the High\n\n**An Investigation into Drug Culture, Youth Vulnerability and the Urban Drug Economy in Bangladesh**\n\nDesk-research phase · Version",
+          "htmlUrl": "https://github.com/smile-plzz/behind-the-high-paper",
+          "stars": 0,
+          "forks": 0,
+          "pushedAt": "2026-12-14T19:05:47Z",
+          "primaryLanguage": "Python",
+          "archetype": "open-science-investigative-corpus",
+          "hasManuscript": true,
+          "isSubmissionCopy": false
+        }
+      ],
+      "artifacts": [
+        {
+          "id": "behind-the-high-paper-repo",
+          "label": "Repository (Desk-Research Report v1.0)",
+          "type": "supplementary",
+          "url": "https://github.com/smile-plzz/behind-the-high-paper",
+          "description": "Primary GitHub source repository containing code, docs, and git commit history.",
+          "isPublic": true
+        },
+        {
+          "id": "behind-the-high-paper-00_executive_summary.docx",
+          "label": "Document (DOCX) - 00_executive_summary.docx",
+          "type": "docx",
+          "url": "https://github.com/smile-plzz/behind-the-high-paper/blob/main/reports/final/00_executive_summary.docx",
+          "description": "Compiled Word manuscript report.",
+          "isPublic": true
+        },
+        {
+          "id": "behind-the-high-paper-00_executive_summary.pdf",
+          "label": "Manuscript (PDF) - 00_executive_summary.pdf",
+          "type": "pdf",
+          "url": "https://github.com/smile-plzz/behind-the-high-paper/blob/main/reports/final/00_executive_summary.pdf",
+          "description": "Compiled academic manuscript in PDF format.",
+          "isPublic": true
+        },
+        {
+          "id": "behind-the-high-paper-01_main_report.docx",
+          "label": "Document (DOCX) - 01_main_report.docx",
+          "type": "docx",
+          "url": "https://github.com/smile-plzz/behind-the-high-paper/blob/main/reports/final/01_main_report.docx",
+          "description": "Compiled Word manuscript report.",
+          "isPublic": true
+        },
+        {
+          "id": "behind-the-high-paper-01_main_report.pdf",
+          "label": "Manuscript (PDF) - 01_main_report.pdf",
+          "type": "pdf",
+          "url": "https://github.com/smile-plzz/behind-the-high-paper/blob/main/reports/final/01_main_report.pdf",
+          "description": "Compiled academic manuscript in PDF format.",
+          "isPublic": true
+        },
+        {
+          "id": "behind-the-high-paper-research_package.docx",
+          "label": "Document (DOCX) - research_package.docx",
+          "type": "docx",
+          "url": "https://github.com/smile-plzz/behind-the-high-paper/blob/main/reports/final/research_package.docx",
+          "description": "Compiled Word manuscript report.",
+          "isPublic": true
+        },
+        {
+          "id": "behind-the-high-paper-research_package.pdf",
+          "label": "Manuscript (PDF) - research_package.pdf",
+          "type": "pdf",
+          "url": "https://github.com/smile-plzz/behind-the-high-paper/blob/main/reports/final/research_package.pdf",
+          "description": "Compiled academic manuscript in PDF format.",
+          "isPublic": true
+        }
+      ],
+      "bibtexCitation": "@article{behind-the-high_2026,\n  author    = {Hossain, Md. Ismail},\n  title     = {Behind the High},\n  year      = {2026},\n  url       = {https://github.com/smile-plzz/behind-the-high-paper},\n  note      = {Academic Research Archive, Md. Ismail Hossain}\n}",
+      "relatedWorkIds": []
+    },
     {
       "id": "digitally-cancelled-bangladesh-2024",
       "slug": "digitally-cancelled-bangladesh-2024",
@@ -448,6 +648,98 @@
         }
       ],
       "bibtexCitation": "@article{the-last-of-us-part-ii-moral-agency_2026,\n  author    = {Hossain, Md. Ismail},\n  title     = {The Last of Us Part II — Academic Research Project},\n  year      = {2026},\n  url       = {https://github.com/smile-plzz/the-last-of-us-part-ii-paper},\n  note      = {Academic Research Archive, Md. Ismail Hossain}\n}",
+      "relatedWorkIds": []
+    },
+    {
+      "id": "bangladesh-mountain-geopolitics",
+      "slug": "bangladesh-mountain-geopolitics",
+      "title": "Bangladesh Mountain Geopolitics Research Initiative",
+      "abstract": "This baseline paper asks why political and armed conflict in the Chittagong Hill Tracts (CHT) has continued for 29 years after the 1997 Accord, and how changes across the Myanmar border since 2021 have altered it, as of December 2026. It synthesises six research reports holding 325 source records and 450 graded claims. The government says 65 of 72 Accord clauses are implemented; the PCJSS says about two-thirds remain unimplemented, and no independent audit exists. No Hill District Council election has been held since 1989, violence has shifted towards factional killing and a new armed group, and since December 2024 the Arakan Army has held the whole Myanmar side of the border. Alleged external backing of CHT armed groups remains unverified. The paper was produced by AI research agents under human direction from published sources and still needs independent expert review.",
+      "abstractProvenance": {
+        "value": "This baseline paper asks why political and armed conflict in the Chittagong Hill Tracts (CHT) has continued for 29 years after the 1997 Accord, and how changes across the Myanmar border since 2021 have altered it, as of December 2026. It synthesises six research reports holding 325 source records and 450 graded claims. The government says 65 of 72 Accord clauses are implemented; the PCJSS says about two-thirds remain unimplemented, and no independent audit exists. No Hill District Council election has been held since 1989, violence has shifted towards factional killing and a new armed group, and since December 2024 the Arakan Army has held the whole Myanmar side of the border. Alleged external backing of CHT armed groups remains unverified. The paper was produced by AI research agents under human direction from published sources and still needs independent expert review.",
+        "source": "README.md",
+        "method": "extracted",
+        "verified": false
+      },
+      "authors": [
+        {
+          "name": "Md. Ismail Hossain",
+          "affiliation": "Jahangirnagar University, Institute of Information Technology",
+          "github": "smile-plzz"
+        }
+      ],
+      "authorsProvenance": {
+        "value": [
+          {
+            "name": "Md. Ismail Hossain",
+            "affiliation": "Jahangirnagar University, Institute of Information Technology",
+            "github": "smile-plzz"
+          }
+        ],
+        "source": "config/authors.ts",
+        "method": "configured-default",
+        "verified": true
+      },
+      "domainId": "political-social-forensics",
+      "keywords": [],
+      "type": "research-monograph",
+      "status": "Working Paper",
+      "publishedAt": null,
+      "publishedAtProvenance": {
+        "value": null,
+        "source": "heuristics",
+        "method": "heuristic-derived",
+        "verified": false
+      },
+      "lastPushedAt": "2026-12-14T19:09:41Z",
+      "featured": false,
+      "readingTimeMinutes": 62,
+      "wordCount": 12456,
+      "archetype": "open-science-investigative-corpus",
+      "manuscriptFile": "bangladesh-mountain-geopolitics.md",
+      "editions": [
+        {
+          "repoName": "bangladesh-mountain-geopolitics-paper",
+          "fullName": "smile-plzz/bangladesh-mountain-geopolitics-paper",
+          "editionLabel": "Milestone 1 Baseline Paper",
+          "description": "# Bangladesh Mountain Geopolitics Research Initiative\n\n## Abstract\n\nThis baseline paper asks why political and armed conflict in the Chittagong Hill T",
+          "htmlUrl": "https://github.com/smile-plzz/bangladesh-mountain-geopolitics-paper",
+          "stars": 0,
+          "forks": 0,
+          "pushedAt": "2026-12-14T19:09:41Z",
+          "primaryLanguage": "Python",
+          "archetype": "open-science-investigative-corpus",
+          "hasManuscript": true,
+          "isSubmissionCopy": false
+        }
+      ],
+      "artifacts": [
+        {
+          "id": "bangladesh-mountain-geopolitics-paper-repo",
+          "label": "Repository (Milestone 1 Baseline Paper)",
+          "type": "supplementary",
+          "url": "https://github.com/smile-plzz/bangladesh-mountain-geopolitics-paper",
+          "description": "Primary GitHub source repository containing code, docs, and git commit history.",
+          "isPublic": true
+        },
+        {
+          "id": "bangladesh-mountain-geopolitics-paper-Baseline_Paper.docx",
+          "label": "Document (DOCX) - Baseline_Paper.docx",
+          "type": "docx",
+          "url": "https://github.com/smile-plzz/bangladesh-mountain-geopolitics-paper/blob/main/publications/final-edition/out/Baseline_Paper.docx",
+          "description": "Compiled Word manuscript report.",
+          "isPublic": true
+        },
+        {
+          "id": "bangladesh-mountain-geopolitics-paper-Baseline_Paper.pdf",
+          "label": "Manuscript (PDF) - Baseline_Paper.pdf",
+          "type": "pdf",
+          "url": "https://github.com/smile-plzz/bangladesh-mountain-geopolitics-paper/blob/main/publications/final-edition/out/Baseline_Paper.pdf",
+          "description": "Compiled academic manuscript in PDF format.",
+          "isPublic": true
+        }
+      ],
+      "bibtexCitation": "@article{bangladesh-mountain-geopolitics_2026,\n  author    = {Hossain, Md. Ismail},\n  title     = {Bangladesh Mountain Geopolitics Research Initiative},\n  year      = {2026},\n  url       = {https://github.com/smile-plzz/bangladesh-mountain-geopolitics-paper},\n  note      = {Academic Research Archive, Md. Ismail Hossain}\n}",
       "relatedWorkIds": []
     },
     {

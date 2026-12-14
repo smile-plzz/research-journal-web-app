@@ -43,6 +43,9 @@ export const repositoryInclusionList: string[] = [
   "bangladesh-music-evolution-paper",
   "listener-taste-growth-profile-paper",
   "The-Sound-of-Identity-paper",
+  "politics-of-remembering-1971-paper",
+  "behind-the-high-paper",
+  "bangladesh-mountain-geopolitics-paper",
 ];
 
 export const repositoryExclusionList: string[] = [
@@ -231,5 +234,38 @@ export const knownRepoRegistry: Record<string, RepoRegistryItem> = {
     primaryManuscriptFile: "paper/manuscript.md",
     isFeatured: false,
   },
+  // December 2026 Bangladesh research programme
+  "politics-of-remembering-1971-paper": {
+    repoName: "politics-of-remembering-1971-paper",
+    workId: "politics-of-remembering-1971",
+    archetype: "open-science-investigative-corpus",
+    editionLabel: "Working Draft (Chapters 1-2)",
+    domainId: "political-social-forensics",
+    publicationType: "working-paper",
+    publicationStatus: "Working Paper",
+    primaryManuscriptFile: "manuscript/01_introduction_and_research_design.md",
+    isFeatured: true,
+  },
+  "behind-the-high-paper": {
+    repoName: "behind-the-high-paper",
+    workId: "behind-the-high",
+    archetype: "open-science-investigative-corpus",
+    editionLabel: "Desk-Research Report v1.0",
+    domainId: "health-gis-biomedical",
+    publicationType: "technical-report",
+    publicationStatus: "Working Paper",
+    primaryManuscriptFile: "reports/01_main_report.md",
+    isFeatured: true,
+  },
+  "bangladesh-mountain-geopolitics-paper": {
+    repoName: "bangladesh-mountain-geopolitics-paper",
+    workId: "bangladesh-mountain-geopolitics",
+    archetype: "open-science-investigative-corpus",
+    editionLabel: "Milestone 1 Baseline Paper",
+    domainId: "political-social-forensics",
+    publicationType: "research-monograph",
+    publicationStatus: "Working Paper",
+    primaryManuscriptFile: "publications/final-edition/Baseline_Paper.md",
+    isFeatured: false,
+  },
 };
-
