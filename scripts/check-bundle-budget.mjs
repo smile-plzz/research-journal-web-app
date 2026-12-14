@@ -19,7 +19,9 @@ const BUDGETS_KB = {
   "/projects/page": 145,
   "/works/[slug]/page": 135,
   "/projects/[slug]/page": 135,
-  "/about/page": 120,
+  // /about ships the same chunks as / (framework + next/image), so it gets
+  // the same budget. 120 KB left only 0.5 KB of headroom (Dec 2026).
+  "/about/page": 130,
 };
 
 let failed = false;

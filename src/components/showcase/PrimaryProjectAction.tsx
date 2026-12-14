@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Download, ExternalLink } from "lucide-react";
-import { DownloadAsset } from "@/lib/showcase/schema";
+import type { DownloadAsset } from "@/lib/showcase/schema";
 import { buttonClasses } from "@/components/ui/Button";
 
 interface PrimaryProjectActionProps {

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Check, Copy, Download } from "lucide-react";
-import { Work } from "@/lib/catalog/schema";
+import type { Work } from "@/lib/catalog/schema";
 import {
   CitationFormat,
   formatWorkCitation,

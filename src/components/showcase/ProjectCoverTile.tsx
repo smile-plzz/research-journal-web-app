@@ -1,4 +1,4 @@
-import { ProjectCategory } from "@/lib/showcase/schema";
+import type { ProjectCategory } from "@/lib/showcase/schema";
 import { CategoryIcon } from "./CategoryVisuals";
 
 interface ProjectCoverTileProps {

@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { Download, ExternalLink, X } from "lucide-react";
-import { Artifact } from "@/lib/catalog/schema";
+import type { Artifact } from "@/lib/catalog/schema";
 import { buttonClasses } from "@/components/ui/Button";
 
 interface ArtifactViewerModalProps {

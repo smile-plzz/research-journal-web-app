@@ -12,7 +12,7 @@ import {
   MapPin,
   Presentation,
 } from "lucide-react";
-import { Artifact } from "@/lib/catalog/schema";
+import type { Artifact } from "@/lib/catalog/schema";
 
 const ArtifactViewerModal = dynamic(
   () =>

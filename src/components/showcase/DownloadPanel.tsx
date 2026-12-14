@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, Download, ExternalLink } from "lucide-react";
-import { DownloadAsset, ProjectReleaseInfo } from "@/lib/showcase/schema";
+import type { DownloadAsset, ProjectReleaseInfo } from "@/lib/showcase/schema";
 import { formatShortDate } from "@/lib/format-date";
 import { buttonClasses } from "@/components/ui/Button";
 import { DownloadSafetyNote } from "./DownloadSafetyNote";

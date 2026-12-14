@@ -11,7 +11,7 @@ import {
   Quote,
   SlidersHorizontal,
 } from "lucide-react";
-import { Work } from "@/lib/catalog/schema";
+import type { Work } from "@/lib/catalog/schema";
 import { formatWorkCitation } from "@/lib/catalog/citations";
 import { ExtractedHeading } from "@/lib/markdown/reader-prefs";
 import { BottomSheet } from "@/components/ui/BottomSheet";

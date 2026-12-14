@@ -1,5 +1,5 @@
 import { getSupervisorForWork } from "@/config/profile";
-import { Work } from "./schema";
+import type { Work } from "./schema";
 
 export type CitationFormat = "bibtex" | "apa" | "ieee" | "chicago";
 

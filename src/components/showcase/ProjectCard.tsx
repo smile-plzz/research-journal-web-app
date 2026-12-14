@@ -1,11 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import {
-  Project,
-  PROJECT_STATUS_META,
-  getCategoryMeta,
-} from "@/lib/showcase/schema";
+import type { Project } from "@/lib/showcase/schema";
+import { PROJECT_STATUS_META, getCategoryMeta } from "@/lib/showcase/meta";
 import { formatRelativeDate } from "@/lib/format-date";
 import { ChipList } from "@/components/ui/Chip";
 import { ProjectCoverTile } from "./ProjectCoverTile";

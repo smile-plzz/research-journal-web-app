@@ -4,7 +4,7 @@ import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { researchDomains } from "@/config/domains";
-import { Work } from "@/lib/catalog/schema";
+import type { Work } from "@/lib/catalog/schema";
 import { PublicationCard, WorkCardData } from "../publication/PublicationCard";
 import { EmptyState } from "@/components/ui/EmptyState";
 
