@@ -13,6 +13,12 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { buttonClasses } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { GetInTouch } from "@/components/ui/GetInTouch";
+import profileData from "@/data/generated/profile.json";
+import { ProfileFileSchema } from "@/lib/profile/portfolio";
+
+// Bio, headline and status are synced from the portfolio repo
+// (smile-plzz/Ismail_Hossain) by `npm run sync:github`; edit them there.
+const { profile } = ProfileFileSchema.parse(profileData);
 
 export const metadata: Metadata = {
   title: "About",
@@ -46,34 +52,41 @@ export default function AboutPage() {
             {siteConfig.author.banglaName}
           </p>
           <p className="text-[15px] leading-6 text-ink-secondary">
-            {siteConfig.author.expandedRole}
+            {profile.headline ?? siteConfig.author.expandedRole}
           </p>
-          <div className="pt-1">
+          {profile.status && (
+            <p className="text-[13px] leading-5 text-ink-secondary">{profile.status}</p>
+          )}
+          <div className="pt-1 flex flex-wrap gap-x-5">
             <a
               href={siteConfig.links.portfolio}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 min-h-[36px] text-[15px] font-medium text-accent hover:underline"
             >
-              <span>Portfolio and CV</span>
+              <span>Portfolio</span>
               <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
             </a>
+            {profile.resumeUrl && (
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 min-h-[36px] text-[15px] font-medium text-accent hover:underline"
+              >
+                <span>Résumé</span>
+                <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
+              </a>
+            )}
           </div>
         </div>
       </header>
 
       {/* Bio & Research Statement */}
       <section className="prose-academic space-y-4">
-        <p>
-          I completed my BSc in Computer Science and Engineering at{" "}
-          <strong>North South University</strong>, where my senior design work on{" "}
-          <Link href="/projects/med-tech" className="text-accent underline underline-offset-2 hover:text-accent-hover">
-            Med-Tech
-          </Link>{" "}
-          combined online doctor consultations with OCR for handwritten prescriptions. I am
-          currently completing my Master&apos;s in Information Technology (PMIT) at the{" "}
-          <strong>Institute of Information Technology (IIT), Jahangirnagar University</strong>.
-        </p>
+        {profile.bio.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
         <p>{researchStatement.lead}</p>
         <ul>
           {researchStatement.questions.map((q) => (

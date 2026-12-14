@@ -4,8 +4,10 @@ import { runIngestion } from "../src/lib/ingestion/sync";
 import { runShowcaseIngestion } from "../src/lib/showcase/discover";
 import { validateShowcaseCatalog } from "../src/lib/showcase/validate";
 import { Work } from "../src/lib/catalog/schema";
+import { PORTFOLIO_FILE, PORTFOLIO_REPO, toProfileFile } from "../src/lib/profile/portfolio";
 
-type SyncTarget = "research" | "showcase" | "all";
+type SyncTarget = "research" | "showcase" | "profile" | "all";
+const TARGETS: SyncTarget[] = ["research", "showcase", "profile", "all"];
 
 function parseArgs(argv: string[]): {
   target: SyncTarget;
@@ -25,18 +27,18 @@ function parseArgs(argv: string[]): {
     const arg = argv[i];
     if (arg === "--target" && argv[i + 1]) {
       const val = argv[i + 1].toLowerCase();
-      if (val === "research" || val === "showcase" || val === "all") {
-        target = val;
+      if (TARGETS.includes(val as SyncTarget)) {
+        target = val as SyncTarget;
       } else {
-        throw new Error(`Invalid --target "${argv[i + 1]}". Expected: research | showcase | all`);
+        throw new Error(`Invalid --target "${argv[i + 1]}". Expected: research | showcase | profile | all`);
       }
       i += 1;
     } else if (arg.startsWith("--target=")) {
       const val = arg.split("=")[1]?.toLowerCase();
-      if (val === "research" || val === "showcase" || val === "all") {
-        target = val;
+      if (TARGETS.includes(val as SyncTarget)) {
+        target = val as SyncTarget;
       } else {
-        throw new Error(`Invalid --target "${val}". Expected: research | showcase | all`);
+        throw new Error(`Invalid --target "${val}". Expected: research | showcase | profile | all`);
       }
     } else if (arg === "--strict") {
       strict = true;
@@ -63,6 +65,47 @@ function loadKnownWorkSlugs(): string[] {
   }
 }
 
+/**
+ * Pulls the About-page biography from the portfolio repo. A failed fetch keeps
+ * the committed profile.json (the page never goes blank); a portfolio whose
+ * bio block can no longer be found fails the sync so the layout change gets
+ * noticed.
+ */
+async function syncProfile(): Promise<void> {
+  const profilePath = path.join(process.cwd(), "src/data/generated/profile.json");
+  const token = process.env.GITHUB_TOKEN;
+  const headers: Record<string, string> = { "User-Agent": "ResearchJournal-Ingestion/1.0" };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const api = `https://api.github.com/repos/smile-plzz/${PORTFOLIO_REPO}`;
+
+  let html: string;
+  let sha: string | null = null;
+  try {
+    const [fileRes, commitRes] = await Promise.all([
+      fetch(`${api}/contents/${PORTFOLIO_FILE}`, {
+        headers: { ...headers, Accept: "application/vnd.github.raw+json" },
+      }),
+      fetch(`${api}/commits?path=${PORTFOLIO_FILE}&per_page=1`, { headers }),
+    ]);
+    if (!fileRes.ok) throw new Error(`HTTP ${fileRes.status}`);
+    html = await fileRes.text();
+    if (commitRes.ok) {
+      const commits = (await commitRes.json()) as Array<{ sha: string }>;
+      sha = commits[0]?.sha ?? null;
+    }
+  } catch (err) {
+    if (fs.existsSync(profilePath)) {
+      console.warn(`⚠️ Portfolio fetch failed (${(err as Error).message}); keeping existing profile.json`);
+      return;
+    }
+    throw err;
+  }
+
+  const file = toProfileFile(html, sha);
+  fs.writeFileSync(profilePath, JSON.stringify(file, null, 2) + "\n", "utf-8");
+  console.log(`👤 Profile: ${file.profile.bio.length} bio paragraph(s) from ${file.source}`);
+}
+
 async function main() {
   const { target, strict, checkUrls, remote } = parseArgs(process.argv.slice(2));
 
@@ -75,6 +118,10 @@ async function main() {
       const catalog = await runIngestion({ forceRemote: remote });
       console.log(`📊 Total Scholarly Works: ${catalog.totalWorks}`);
       console.log(`📦 Research Repositories Integrated: ${catalog.totalRepositories}`);
+    }
+
+    if (target === "profile" || target === "all") {
+      await syncProfile();
     }
 
     if (target === "showcase" || target === "all") {

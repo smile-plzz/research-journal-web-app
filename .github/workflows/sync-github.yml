@@ -56,7 +56,7 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
           if node scripts/check-sync-diff.mjs; then
-            git add src/data/generated/catalog.json src/data/generated/showcase.json src/content/generated/works/ src/content/generated/showcase/
+            git add src/data/generated/catalog.json src/data/generated/showcase.json src/data/generated/profile.json src/content/generated/works/ src/content/generated/showcase/
             git commit -m "chore(catalog): automated daily research and showcase sync [skip ci]"
             git push
             echo "Changes committed and pushed successfully."

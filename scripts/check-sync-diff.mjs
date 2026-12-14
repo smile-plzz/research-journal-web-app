@@ -61,6 +61,7 @@ export function hasNonTimestampCatalogChanges() {
   for (const relPath of [
     "src/data/generated/catalog.json",
     "src/data/generated/showcase.json",
+    "src/data/generated/profile.json",
   ]) {
     const headJson = readJsonAtHead(relPath);
     const workJson = readJsonWorking(relPath);
