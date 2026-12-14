@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useIsClient } from "@/lib/use-is-client";
 import { Download, ExternalLink } from "lucide-react";
 import type { DownloadAsset } from "@/lib/showcase/schema";
 import { buttonClasses } from "@/components/ui/Button";
@@ -32,11 +32,8 @@ export function PrimaryProjectAction({
   downloads,
   repoUrl,
 }: PrimaryProjectActionProps) {
-  const [clientOS, setClientOS] = useState<DetectedOS>(null);
-
-  useEffect(() => {
-    setClientOS(detectOS());
-  }, []);
+  const isClient = useIsClient();
+  const clientOS: DetectedOS = isClient ? detectOS() : null;
 
   if (liveUrl) {
     return (

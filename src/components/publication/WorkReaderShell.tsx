@@ -51,6 +51,9 @@ export function WorkReaderShell({
   const displayRef = useRef<HTMLDivElement>(null);
   const editionRef = useRef<HTMLDivElement>(null);
 
+  /* eslint-disable react-hooks/set-state-in-effect --
+     Restoring saved state from localStorage has to wait until after
+     hydration, or the server and client markup would differ. */
   useEffect(() => {
     try {
       const savedPrefs = window.localStorage.getItem(PREFS_KEY);
@@ -78,6 +81,7 @@ export function WorkReaderShell({
       // ignore storage failures
     }
   }, [work.slug]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   useEffect(() => {
     const onOutside = (e: MouseEvent) => {
