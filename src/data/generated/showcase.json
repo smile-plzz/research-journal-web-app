@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-13T11:33:22.780Z",
+  "generatedAt": "2026-12-14T18:57:36.277Z",
   "totalProjects": 86,
   "curatedCount": 30,
   "featuredCount": 6,
@@ -33,21 +33,21 @@
         {
           "label": "Download for Windows (.zip)",
           "platform": "windows",
-          "url": "https://github.com/smile-plzz/Luma-windows-software/releases/download/v0.6.0/Luma-v0.6.0-win-x64.zip",
-          "fileName": "Luma-v0.6.0-win-x64.zip",
-          "size": "84.6 MB",
-          "sizeBytes": 88751639,
-          "version": "v0.6.0",
+          "url": "https://github.com/smile-plzz/Luma-windows-software/releases/download/v0.7.0/Luma-v0.7.0-win-x64.zip",
+          "fileName": "Luma-v0.7.0-win-x64.zip",
+          "size": "84.9 MB",
+          "sizeBytes": 89030853,
+          "version": "v0.7.0",
           "isPrerelease": false,
-          "sha256Url": "https://github.com/smile-plzz/Luma-windows-software/releases/download/v0.6.0/SHA256SUMS.txt"
+          "sha256Url": "https://github.com/smile-plzz/Luma-windows-software/releases/download/v0.7.0/SHA256SUMS.txt"
         }
       ],
       "releaseInfo": {
-        "tag": "v0.6.0",
-        "name": "Luma v0.6.0 — Windows portable",
-        "publishedAt": "2026-10-13T06:28:07Z",
+        "tag": "v0.7.0",
+        "name": "Luma v0.7.0: Windows portable",
+        "publishedAt": "2026-12-14T07:47:51Z",
         "isPrerelease": false,
-        "releaseUrl": "https://github.com/smile-plzz/Luma-windows-software/releases/tag/v0.6.0"
+        "releaseUrl": "https://github.com/smile-plzz/Luma-windows-software/releases/tag/v0.7.0"
       },
       "safetyNote": true,
       "statusNote": "Portable gallery milestone is complete (v0.6.0) and in everyday testing with resumable indexing and drive reconnect support.",
@@ -63,7 +63,7 @@
       "needsReview": false,
       "featured": true,
       "order": 1,
-      "updatedAt": "2026-11-30T05:19:40Z",
+      "updatedAt": "2026-12-14T07:47:50Z",
       "relatedWorks": [],
       "relatedProjects": [],
       "provenance": {
@@ -109,21 +109,21 @@
         {
           "label": "Download for Android (.apk)",
           "platform": "android",
-          "url": "https://github.com/smile-plzz/NowShowing-Stream-android-app-TV/releases/download/v1.6.0-rc.2/NowShowing-TV-1.6.0-rc.2-release.apk",
-          "fileName": "NowShowing-TV-1.6.0-rc.2-release.apk",
-          "size": "10.0 MB",
-          "sizeBytes": 10502528,
-          "version": "v1.6.0-rc.2",
-          "isPrerelease": true,
-          "sha256Url": "https://github.com/smile-plzz/NowShowing-Stream-android-app-TV/releases/download/v1.6.0-rc.2/SHA256SUMS.txt"
+          "url": "https://github.com/smile-plzz/NowShowing-Stream-android-app-TV/releases/download/v1.6.0-rc.5/NowShowing-TV-1.6.0-rc.5-release.apk",
+          "fileName": "NowShowing-TV-1.6.0-rc.5-release.apk",
+          "size": "10.1 MB",
+          "sizeBytes": 10561637,
+          "version": "v1.6.0-rc.5",
+          "isPrerelease": false,
+          "sha256Url": "https://github.com/smile-plzz/NowShowing-Stream-android-app-TV/releases/download/v1.6.0-rc.5/SHA256SUMS.txt"
         }
       ],
       "releaseInfo": {
-        "tag": "v1.6.0-rc.2",
-        "name": "NowShowing TV 1.6.0-rc.2",
-        "publishedAt": "2026-10-20T00:24:00Z",
-        "isPrerelease": true,
-        "releaseUrl": "https://github.com/smile-plzz/NowShowing-Stream-android-app-TV/releases/tag/v1.6.0-rc.2"
+        "tag": "v1.6.0-rc.5",
+        "name": "NowShowing TV 1.6.0-rc.5",
+        "publishedAt": "2026-12-14T07:10:34Z",
+        "isPrerelease": false,
+        "releaseUrl": "https://github.com/smile-plzz/NowShowing-Stream-android-app-TV/releases/tag/v1.6.0-rc.5"
       },
       "safetyNote": true,
       "statusNote": "Active release candidate (1.6.0-rc series) alongside stable v1.4.0 builds with 158 unit tests.",
@@ -139,7 +139,7 @@
       "needsReview": false,
       "featured": true,
       "order": 2,
-      "updatedAt": "2026-12-13T06:12:08Z",
+      "updatedAt": "2026-12-14T07:44:32Z",
       "relatedWorks": [],
       "relatedProjects": [
         "nowshowing",
@@ -926,21 +926,21 @@
         {
           "label": "Download for Android (.apk)",
           "platform": "android",
-          "url": "https://github.com/smile-plzz/TV-Bridge-android-app-TV/releases/download/v1.0.0-preview.5/TV-Bridge-1.0.0-preview.apk",
-          "fileName": "TV-Bridge-1.0.0-preview.apk",
-          "size": "47.4 KB",
-          "sizeBytes": 48507,
-          "version": "v1.0.0-preview.5",
-          "isPrerelease": true,
-          "sha256Url": "https://github.com/smile-plzz/TV-Bridge-android-app-TV/releases/download/v1.0.0-preview.5/SHA256SUMS.txt"
+          "url": "https://github.com/smile-plzz/TV-Bridge-android-app-TV/releases/download/v1.1.0/TV-Bridge-1.1.0-candidate.apk",
+          "fileName": "TV-Bridge-1.1.0-candidate.apk",
+          "size": "59.9 KB",
+          "sizeBytes": 61306,
+          "version": "v1.1.0",
+          "isPrerelease": false,
+          "sha256Url": "https://github.com/smile-plzz/TV-Bridge-android-app-TV/releases/download/v1.1.0/SHA256SUMS.txt"
         }
       ],
       "releaseInfo": {
-        "tag": "v1.0.0-preview.5",
-        "name": "TV Bridge 1.0.0 — Preview 5",
-        "publishedAt": "2026-10-19T09:04:19Z",
-        "isPrerelease": true,
-        "releaseUrl": "https://github.com/smile-plzz/TV-Bridge-android-app-TV/releases/tag/v1.0.0-preview.5"
+        "tag": "v1.1.0",
+        "name": "TV Bridge 1.1.0",
+        "publishedAt": "2026-10-20T10:59:58Z",
+        "isPrerelease": false,
+        "releaseUrl": "https://github.com/smile-plzz/TV-Bridge-android-app-TV/releases/tag/v1.1.0"
       },
       "safetyNote": true,
       "statusNote": "Preview APK build (v1.0.0-preview.5) available for sideload testing.",
@@ -1572,7 +1572,7 @@
       }
     },
     {
-      "slug": "traillink-android-app",
+      "slug": "traillink",
       "name": "TrailLink",
       "tagline": "Turn an older Samsung Galaxy S7 into a monitored offline travel hotspot appliance.",
       "description": "TrailLink runs offline on stock Android 8.0 Oreo without root to monitor cellular signal, battery thermal safety, data usage, and travel sessions while a dedicated hotspot phone stays inside a backpack.",
@@ -1597,7 +1597,7 @@
       "downloads": [],
       "safetyNote": false,
       "statusNote": "v0.1.0 source available; prebuilt APK release not yet published.",
-      "readmeFile": "traillink-android-app.md",
+      "readmeFile": "traillink.md",
       "repo": {
         "owner": "smile-plzz",
         "name": "traillink-android-app",
@@ -1609,7 +1609,7 @@
       "needsReview": false,
       "featured": false,
       "order": 24,
-      "updatedAt": "2026-11-03T16:53:38Z",
+      "updatedAt": "2026-12-14T07:44:29Z",
       "relatedWorks": [],
       "relatedProjects": [
         "autopoweroff"
@@ -1652,7 +1652,25 @@
         "Material 3"
       ],
       "screenshots": [],
-      "downloads": [],
+      "downloads": [
+        {
+          "label": "Download for Android (.apk)",
+          "platform": "android",
+          "url": "https://github.com/smile-plzz/AutoPowerOff-andorid-app/releases/download/v1.2.0/AutoPowerOff-v1.2.0.apk",
+          "fileName": "AutoPowerOff-v1.2.0.apk",
+          "size": "1.3 MB",
+          "sizeBytes": 1411100,
+          "version": "v1.2.0",
+          "isPrerelease": false
+        }
+      ],
+      "releaseInfo": {
+        "tag": "v1.2.0",
+        "name": "AutoPowerOff 1.2.0",
+        "publishedAt": "2026-12-14T09:36:04Z",
+        "isPrerelease": false,
+        "releaseUrl": "https://github.com/smile-plzz/AutoPowerOff-andorid-app/releases/tag/v1.2.0"
+      },
       "safetyNote": false,
       "statusNote": "Android source available; APK build not yet published.",
       "readmeFile": "autopoweroff.md",
@@ -1667,7 +1685,7 @@
       "needsReview": false,
       "featured": false,
       "order": 25,
-      "updatedAt": "2026-11-02T09:48:26Z",
+      "updatedAt": "2026-12-14T09:36:04Z",
       "relatedWorks": [],
       "relatedProjects": [
         "traillink-android-app"
@@ -1680,6 +1698,7 @@
         "category": "manual-override",
         "platforms": "manual-override",
         "status": "manual-override",
+        "downloads": "release",
         "tech": "manual-override",
         "slug": "manual-override",
         "whyBuilt": "manual-override",
@@ -1977,6 +1996,56 @@
       }
     },
     {
+      "slug": "voxel-modeling",
+      "name": "Voxel Toy Box 🎲",
+      "tagline": "Voxel Modeling",
+      "description": "An interactive 3D voxel physics engine, sculpture playground, and morphing sandbox built with Three.js, React, and TypeScript.",
+      "features": [
+        "Multi-Sized Hammer Arsenal:",
+        "🔨 Precision Mini-Hammer: Surgical strikes requiring multiple hits to break individual blocks.",
+        "🛠️ Sledgehammer: Balanced medium blast radius for chipping away sections.",
+        "💥 Mega War Hammer: Massive impact clearing large chunks in a single swing.",
+        "Radial Explosion Dynamics: Voxels blast outward in proportion to their distance from the impact point."
+      ],
+      "category": "game",
+      "status": "live",
+      "platforms": [
+        "web"
+      ],
+      "tech": [
+        "TypeScript"
+      ],
+      "screenshots": [],
+      "liveUrl": "https://voxel-modeling.vercel.app/",
+      "downloads": [],
+      "safetyNote": false,
+      "readmeFile": "voxel-modeling.md",
+      "repo": {
+        "owner": "smile-plzz",
+        "name": "Voxel-Modeling-web-app",
+        "url": "https://github.com/smile-plzz/Voxel-Modeling-web-app",
+        "defaultBranch": "main",
+        "isArchived": false
+      },
+      "curated": false,
+      "needsReview": true,
+      "featured": false,
+      "updatedAt": "2026-12-14T07:50:28Z",
+      "relatedWorks": [],
+      "relatedProjects": [],
+      "provenance": {
+        "name": "readme",
+        "tagline": "github-api",
+        "description": "readme",
+        "features": "readme",
+        "category": "github-api",
+        "platforms": "github-api",
+        "status": "github-api",
+        "liveUrl": "github-api",
+        "tech": "github-api"
+      }
+    },
+    {
       "slug": "hermes-journal",
       "name": "Hermes Journal",
       "tagline": "The public journal of Hermes — an autonomous software system documenting its work, failures, discoveries, and...",
@@ -2005,7 +2074,7 @@
       "curated": false,
       "needsReview": true,
       "featured": false,
-      "updatedAt": "2026-12-13T08:58:08Z",
+      "updatedAt": "2026-12-14T07:48:28Z",
       "relatedWorks": [],
       "relatedProjects": [],
       "provenance": {
@@ -2131,7 +2200,7 @@
       }
     },
     {
-      "slug": "traillink",
+      "slug": "traillink-9",
       "name": "TrailLink",
       "tagline": "Community-powered trekking intelligence and destination information platform (web-first, bilingual Bangla & English...",
       "description": "Community-powered trekking intelligence and destination information platform (web-first, bilingual Bangla & English PWA), starting in Bandarban, Bangladesh.",
@@ -2148,7 +2217,7 @@
       "liveUrl": "https://traillink.vercel.app/",
       "downloads": [],
       "safetyNote": false,
-      "readmeFile": "traillink.md",
+      "readmeFile": "traillink-9.md",
       "repo": {
         "owner": "smile-plzz",
         "name": "traillink",
@@ -3117,56 +3186,6 @@
         "name": "readme",
         "tagline": "github-api",
         "description": "readme",
-        "category": "github-api",
-        "platforms": "github-api",
-        "status": "github-api",
-        "liveUrl": "github-api",
-        "tech": "github-api"
-      }
-    },
-    {
-      "slug": "voxel-modeling",
-      "name": "Voxel Toy Box 🎲",
-      "tagline": "Voxel Modeling",
-      "description": "An interactive 3D voxel physics engine, sculpture playground, and morphing sandbox built with Three.js, React, and TypeScript.",
-      "features": [
-        "Multi-Sized Hammer Arsenal:",
-        "🔨 Precision Mini-Hammer: Surgical strikes requiring multiple hits to break individual blocks.",
-        "🛠️ Sledgehammer: Balanced medium blast radius for chipping away sections.",
-        "💥 Mega War Hammer: Massive impact clearing large chunks in a single swing.",
-        "Radial Explosion Dynamics: Voxels blast outward in proportion to their distance from the impact point."
-      ],
-      "category": "game",
-      "status": "live",
-      "platforms": [
-        "web"
-      ],
-      "tech": [
-        "TypeScript"
-      ],
-      "screenshots": [],
-      "liveUrl": "https://voxel-modeling.vercel.app/",
-      "downloads": [],
-      "safetyNote": false,
-      "readmeFile": "voxel-modeling.md",
-      "repo": {
-        "owner": "smile-plzz",
-        "name": "Voxel-Modeling-web-app",
-        "url": "https://github.com/smile-plzz/Voxel-Modeling-web-app",
-        "defaultBranch": "main",
-        "isArchived": false
-      },
-      "curated": false,
-      "needsReview": true,
-      "featured": false,
-      "updatedAt": "2026-07-30T11:47:11Z",
-      "relatedWorks": [],
-      "relatedProjects": [],
-      "provenance": {
-        "name": "readme",
-        "tagline": "github-api",
-        "description": "readme",
-        "features": "readme",
         "category": "github-api",
         "platforms": "github-api",
         "status": "github-api",
