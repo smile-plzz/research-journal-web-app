@@ -5,6 +5,25 @@ All notable changes to the GitHub-Powered Research Journal & Publication Archive
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.0] - 2026-12-15
+
+### Added
+- Three research works: *The Politics of Remembering 1971*, *Behind the High* and *Bangladesh Mountain Geopolitics*. Their repositories were renamed with the `-paper` suffix and registered in `src/config/repositories.ts`.
+- `/about` biography, headline, availability line and résumé link are synced from the portfolio repo `smile-plzz/Ismail_Hossain` (`index.html`) into `src/data/generated/profile.json` by a new `sync:github --target profile` step (included in `all`).
+- `sync:github --remote` ignores local `paper_repos` folders so a local run matches CI.
+- The daily sync opens (or comments on) a `sync-failure` issue when it fails and closes it on the next successful run.
+- Abstracts fall back to the manuscript's Abstract section or first prose paragraph before the generic placeholder; author/affiliation front matter is skipped.
+
+### Changed
+- The Hollow Knight, Red Dead, CoD4 and Battlefield V papers moved to Game Studies (they had fallen into the AI & HCI default).
+- The political domain is now *Politics, History & Digital Forensics* ("Politics & History").
+- Research cards show three lines of abstract and a wrapping metadata line, and hide placeholder abstracts. Projects intent chips wrap on mobile.
+- `check:bundle` reads the scripts each prerendered page loads instead of `app-build-manifest.json`; `/about` budget raised to 130 KB to match `/`.
+
+### Security
+- zod 3.25 to 4.6.7 (GHSA-mrhx-c7xc-m3w5). Client components no longer import zod (`lib/showcase/meta.ts`), cutting `/projects` from 139.6 to 126.2 KB gzip.
+- npm `overrides` moves Next's bundled postcss from 8.4.31 to ^8.5.23 (GHSA-6g55-p6wh-862q, GHSA-r28c-9q8g-f849, GHSA-fxqj-rqcc-2cmp, GHSA-qx2v-qp2m-jg93). The Next 16 upgrade is on branch `chore/next-16` and held back: it adds about 31 KB gzip to every page.
+
 ## [2.2.0] - 2026-12-01
 
 ### Fixed & Hardened

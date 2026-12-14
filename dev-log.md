@@ -130,3 +130,10 @@
   5. **Security & Audit Verification (Issues 3 & 7):**
      - Enforced `Content-Security-Policy` with `frame-ancestors 'self' https://smile-plzz.github.io` and dropped `X-Frame-Options` in `vercel.json`.
      - Verified `npx tsc --noEmit`, `npm run lint`, `npm test` (48/48 passing), `npm run build` (214 static routes), `npm run check:bundle`, `scripts/smoke-mobile.mjs`, and mobile Lighthouse (100 Accessibility / 100 Best Practices / 100 SEO, 0 px overflow across 360/390/768/1280 px), recording results in `docs/audit/REPORT.md`.
+
+## 2026-12-15
+### Session: December papers, About from the portfolio, dependency fixes, research UX
+- Renamed `behind-the-high`, `bangladesh-mountain-geopolitics` and `politics-of-remembering-1971` to `-paper` and registered them; added README abstracts to the 1971 and mountain repos. A sync run right after pushing a README can still read the old file from raw.githubusercontent.com's cache for a few minutes.
+- About bio now comes from `smile-plzz/Ismail_Hossain/index.html` (first `.block` in `<main>`, or `id="bio"` if added). `portfolio-cms-ismail-web-app` is outdated and archived; do not use it.
+- Branch `chore/next-16` builds and passes lint/tests on Next 16.5.1 but the client runtime is ~31 KB gzip heavier per page (same with `--webpack`), so main stays on Next 15.5.29 with a postcss override.
+- Verified: lint, `tsc --noEmit`, 58/58 tests, `validate:showcase --strict` (83 projects), build, `check:bundle`; dispatched sync and CI on `3c9c82f` both green; live `/about` and `/research` show the changes.

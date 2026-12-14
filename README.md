@@ -53,6 +53,8 @@ npm run sync:github
 # Optional targets:
 npm run sync:github -- --target research
 npm run sync:github -- --target showcase --strict
+npm run sync:github -- --target profile   # About bio from smile-plzz/Ismail_Hossain
+npm run sync:github -- --remote           # ignore local paper_repos folders, like CI
 ```
 
 ### Showcase Validation
@@ -106,6 +108,7 @@ Deploying or promoting future updates is zero-configuration:
 ### 3. Automated Daily Sync Pipeline
 - `.github/workflows/sync-github.yml` fires daily at `00:00 UTC` and supports manual triggers via `workflow_dispatch`.
 - It executes `npm run sync:github` in cloud mode, fetching candidate repositories via GitHub API, regenerating the catalog, running tests, and pushing changes back to the repository.
+- A failed run opens (or comments on) a `sync-failure` issue, which sends a GitHub notification; the next successful run closes it.
 - Vercel automatically deploys the updated catalog on commit.
 
 
