@@ -7,6 +7,7 @@ export const ProvenanceSourceEnum = z.enum([
   "README.md",
   "context.md",
   "config/authors.ts",
+  "manuscript",
   "heuristics",
 ]);
 export type ProvenanceSource = z.infer<typeof ProvenanceSourceEnum>;

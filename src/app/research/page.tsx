@@ -24,7 +24,8 @@ export default function ResearchPage() {
     slug: w.slug,
     title: w.title,
     subtitle: w.subtitle,
-    abstract: w.abstract,
+    // The ingestion placeholder says nothing about the work; keep it off cards.
+    abstract: w.abstractProvenance?.method === "heuristic-derived" ? "" : w.abstract,
     domainId: w.domainId,
     keywords: w.keywords,
     type: w.type,

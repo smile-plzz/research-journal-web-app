@@ -88,12 +88,12 @@ export const researchDomains: DomainDefinition[] = [
   {
     id: "political-social-forensics",
     slug: "political-social-forensics",
-    name: "Political Science & Digital Forensics",
-    shortName: "Digital Forensics",
+    name: "Politics, History & Digital Forensics",
+    shortName: "Politics & History",
     description:
-      "Empirical investigations of disinformation, YouTube influencer dynamics, state censorship, and mass mobilization during political transformations.",
+      "Investigations of political communication, conflict and national memory in Bangladesh: disinformation and mobilization in 2024, the Chittagong Hill Tracts after the 1997 Accord, and how the 1971 war is remembered.",
     longDescription:
-      "Examines the information ecosystem surrounding the July 2024 Bangladesh political transition. Utilizes Interrupted Time Series (ITS) regression, claims ledgers, verified fact-checking corpora, and open-science ethics to track digital mob dynamics, censorship circumvention, and political cancellation.",
+      "Evidence-led studies of Bangladeshi politics. Work here covers the information ecosystem around the July 2024 transition (interrupted time series, claims ledgers, fact-checking corpora), a source-graded baseline of conflict in the Chittagong Hill Tracts and on the Myanmar border, and a longitudinal design for how successive governments have represented the 1971 Liberation War. Every claim is traced to a source record.",
     color: NEUTRAL_DOMAIN_TOKEN,
     keywords: [
       "Digital Forensics",
@@ -103,6 +103,9 @@ export const researchDomains: DomainDefinition[] = [
       "Political Cancellation",
       "Fact-Checking Corpus",
       "Claims Ledger",
+      "Collective Memory",
+      "1971 Liberation War",
+      "Chittagong Hill Tracts",
     ],
   },
   {

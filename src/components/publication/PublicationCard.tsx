@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Work } from "@/lib/catalog/schema";
+import type { Work } from "@/lib/catalog/schema";
 import { getDomainById } from "@/config/domains";
 import { ChipList } from "@/components/ui/Chip";
 
@@ -53,17 +53,19 @@ export function PublicationCard({ work }: PublicationCardProps) {
       className="group rounded-card border border-hairline bg-surface hover:border-hairline-strong transition-colors duration-150 ease-out p-4 sm:p-6 flex flex-col justify-between gap-4"
     >
       <div className="space-y-3">
-        <div className="text-[13px] leading-5 text-ink-secondary truncate">
+        <div className="text-[13px] leading-5 text-ink-secondary line-clamp-2">
           {metaParts.join(" · ")}
         </div>
 
         <div className="space-y-1.5">
-          <h3 className="font-serif text-lg font-semibold text-ink leading-snug line-clamp-2 group-hover:text-accent transition-colors duration-150">
+          <h3 className="font-serif text-lg font-semibold text-ink leading-snug line-clamp-3 group-hover:text-accent transition-colors duration-150">
             {work.title}
           </h3>
-          <p className="text-[15px] leading-6 text-ink-secondary line-clamp-1">
-            {work.abstract}
-          </p>
+          {work.abstract && (
+            <p className="text-[15px] leading-6 text-ink-secondary line-clamp-3">
+              {work.abstract}
+            </p>
+          )}
         </div>
 
         <ChipList items={work.keywords} maxVisible={3} />

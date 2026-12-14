@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-14T19:13:51.699Z",
+  "generatedAt": "2026-12-14T19:34:02.984Z",
   "totalWorks": 19,
   "totalRepositories": 22,
   "works": [
@@ -310,10 +310,10 @@
       "id": "bd-health-access-gap",
       "slug": "bd-health-access-gap",
       "title": "BD Health Access Gap",
-      "abstract": "**Author:** Md. Ismail Hossain  \n**Institutional Affiliation:** Institute of Information Technology (IIT), Jahangirnagar University, Dhaka, Bangladesh  \n**Contact:** ismailhossain013@gmail.com | [Portfolio](https://smile-plzz.github.io/Ismail_Hossain/) | [GitHub](https://github.com/smile-plzz) | [LinkedIn](https://www.linkedin.com/in/md-ismail-hossain-2938541b1/) | [Facebook](https://www.facebook.com/optimisticyetpessimist/)",
+      "abstract": "Which upazilas in Bangladesh have the worst road-network access to health facilities, and does that gap correlate with poverty/literacy?",
       "abstractProvenance": {
-        "value": "**Author:** Md. Ismail Hossain  \n**Institutional Affiliation:** Institute of Information Technology (IIT), Jahangirnagar University, Dhaka, Bangladesh  \n**Contact:** ismailhossain013@gmail.com | [Portfolio](https://smile-plzz.github.io/Ismail_Hossain/) | [GitHub](https://github.com/smile-plzz) | [LinkedIn](https://www.linkedin.com/in/md-ismail-hossain-2938541b1/) | [Facebook](https://www.facebook.com/optimisticyetpessimist/)",
-        "source": "context.md",
+        "value": "Which upazilas in Bangladesh have the worst road-network access to health facilities, and does that gap correlate with poverty/literacy?",
+        "source": "manuscript",
         "method": "extracted",
         "verified": false
       },
@@ -410,11 +410,11 @@
       "id": "bangladesh-music-evolution",
       "slug": "bangladesh-music-evolution",
       "title": "The Evolution of Contemporary Bangladeshi Music Culture",
-      "abstract": "Academic research investigation and technical project covering The Evolution of Contemporary Bangladeshi Music Culture. Full research documentation, analytical matrices, and supporting artifacts are available in the repository.",
+      "abstract": "This document collects and organizes scholarly and secondary sources relevant to the evolution of Bangladeshi music culture, with emphasis on band/rock/metal scenes, global influence and local adaptation, audience formation, and digital transformation.",
       "abstractProvenance": {
-        "value": "Academic research investigation and technical project covering The Evolution of Contemporary Bangladeshi Music Culture. Full research documentation, analytical matrices, and supporting artifacts are available in the repository.",
-        "source": "heuristics",
-        "method": "heuristic-derived",
+        "value": "This document collects and organizes scholarly and secondary sources relevant to the evolution of Bangladeshi music culture, with emphasis on band/rock/metal scenes, global influence and local adaptation, audience formation, and digital transformation.",
+        "source": "manuscript",
+        "method": "extracted",
         "verified": false
       },
       "authors": [
@@ -746,11 +746,11 @@
       "id": "hollow-knight-lore",
       "slug": "hollow-knight-lore",
       "title": "Beyond Hallownest: Civilization, Memory, Divinity, Ecology, and Identity in Hollow Knight and Hollow Knight: Silksong",
-      "abstract": "Academic research investigation and technical project covering Beyond Hallownest: Civilization, Memory, Divinity, Ecology, and Identity in Hollow Knight and Hollow Knight: Silksong. Full research documentation, analytical matrices, and supporting artifacts are available in the repository.",
+      "abstract": "An interdisciplinary academic comparative game studies research project examining Team Cherry's Hollow Knight (2017) and Hollow Knight: Silksong (2025).",
       "abstractProvenance": {
-        "value": "Academic research investigation and technical project covering Beyond Hallownest: Civilization, Memory, Divinity, Ecology, and Identity in Hollow Knight and Hollow Knight: Silksong. Full research documentation, analytical matrices, and supporting artifacts are available in the repository.",
-        "source": "heuristics",
-        "method": "heuristic-derived",
+        "value": "An interdisciplinary academic comparative game studies research project examining Team Cherry's Hollow Knight (2017) and Hollow Knight: Silksong (2025).",
+        "source": "manuscript",
+        "method": "extracted",
         "verified": false
       },
       "authors": [
@@ -772,7 +772,7 @@
         "method": "configured-default",
         "verified": true
       },
-      "domainId": "ai-hci-tcra",
+      "domainId": "ludology-game-studies",
       "keywords": [],
       "type": "working-paper",
       "status": "Working Paper",
@@ -830,11 +830,11 @@
       "id": "the-sound-of-identity",
       "slug": "the-sound-of-identity",
       "title": "The Sound of Identity",
-      "abstract": "Academic research investigation and technical project covering The Sound of Identity. Full research documentation, analytical matrices, and supporting artifacts are available in the repository.",
+      "abstract": "Music is both a record of social life and a resource through which people organize identity, belonging, memory, distinction, and collective action. Yet public discussion often reduces this relationship to stereotypes: hip-hop is assigned to criminality, rock to rebellion, pop to passive consumption, and metal to aggression. This structured integrative review develops a more defensible account of genre cultures by synthesizing research from popular-music studies, cultural geography, developmental psychology, communication, public health, and peace and conflict studies. It asks how music participates in cultural and geographical identity; how rock, metal, hip-hop, pop, folk/fusion, and electronic music organize contrasting but overlapping social worlds; how age and generation shape musical identification; how peer relations and substance use should be interpreted without causal overstatement; and under what conditions music can express grievance, mobilize protest, normalize violent identities, or support peacebuilding.",
       "abstractProvenance": {
-        "value": "Academic research investigation and technical project covering The Sound of Identity. Full research documentation, analytical matrices, and supporting artifacts are available in the repository.",
-        "source": "heuristics",
-        "method": "heuristic-derived",
+        "value": "Music is both a record of social life and a resource through which people organize identity, belonging, memory, distinction, and collective action. Yet public discussion often reduces this relationship to stereotypes: hip-hop is assigned to criminality, rock to rebellion, pop to passive consumption, and metal to aggression. This structured integrative review develops a more defensible account of genre cultures by synthesizing research from popular-music studies, cultural geography, developmental psychology, communication, public health, and peace and conflict studies. It asks how music participates in cultural and geographical identity; how rock, metal, hip-hop, pop, folk/fusion, and electronic music organize contrasting but overlapping social worlds; how age and generation shape musical identification; how peer relations and substance use should be interpreted without causal overstatement; and under what conditions music can express grievance, mobilize protest, normalize violent identities, or support peacebuilding.",
+        "source": "manuscript",
+        "method": "extracted",
         "verified": false
       },
       "authors": [
@@ -906,11 +906,11 @@
       "id": "driver-psychology-traffic-behavior",
       "slug": "driver-psychology-traffic-behavior",
       "title": "Driver Psychology & Traffic Behavior Analysis",
-      "abstract": "Academic research investigation and technical project covering Driver Psychology & Traffic Behavior Analysis. Full research documentation, analytical matrices, and supporting artifacts are available in the repository.",
+      "abstract": "An open computer vision + behavioral telemetry pipeline to analyze urban road driving psychology using window-frame video data. Currently configured to be tested immediately with a synthetic mock mode, and ready to plug in a real camera when you install one.",
       "abstractProvenance": {
-        "value": "Academic research investigation and technical project covering Driver Psychology & Traffic Behavior Analysis. Full research documentation, analytical matrices, and supporting artifacts are available in the repository.",
-        "source": "heuristics",
-        "method": "heuristic-derived",
+        "value": "An open computer vision + behavioral telemetry pipeline to analyze urban road driving psychology using window-frame video data. Currently configured to be tested immediately with a synthetic mock mode, and ready to plug in a real camera when you install one.",
+        "source": "manuscript",
+        "method": "extracted",
         "verified": false
       },
       "authors": [
@@ -1180,11 +1180,11 @@
       "id": "brain-tumor-classification-efficientnet-gradcam",
       "slug": "brain-tumor-classification-efficientnet-gradcam",
       "title": "Brain Tumor Classification using EfficientNet and Grad-CAM",
-      "abstract": "Academic research investigation and technical project covering Brain Tumor Classification using EfficientNet and Grad-CAM. Full research documentation, analytical matrices, and supporting artifacts are available in the repository.",
+      "abstract": "Reliable classification of brain tumor subtypes from magnetic resonance imaging (MRI) supports faster diagnostic workflows, but many high-accuracy deep learning models assume compute budgets unavailable in resource-constrained clinical settings, and few pair their predictions with region-level explanations a radiologist can audit. We revisit a dense-layer-augmented EfficientNetB0 architecture for four-class brain tumor classification (glioma, meningioma, pituitary tumor, no tumor) on a 3,260-image T1-weighted contrast-enhanced MRI corpus, trained on a single consumer-grade GPU (NVIDIA GTX 1050, 8 GB), and pair it with Grad-CAM activation mapping for prediction-level interpretability. We compare the dense EfficientNet against a ResNet-50 baseline trained under identical preprocessing (min-max normalization, rotation/shift/zoom augmentation).",
       "abstractProvenance": {
-        "value": "Academic research investigation and technical project covering Brain Tumor Classification using EfficientNet and Grad-CAM. Full research documentation, analytical matrices, and supporting artifacts are available in the repository.",
-        "source": "heuristics",
-        "method": "heuristic-derived",
+        "value": "Reliable classification of brain tumor subtypes from magnetic resonance imaging (MRI) supports faster diagnostic workflows, but many high-accuracy deep learning models assume compute budgets unavailable in resource-constrained clinical settings, and few pair their predictions with region-level explanations a radiologist can audit. We revisit a dense-layer-augmented EfficientNetB0 architecture for four-class brain tumor classification (glioma, meningioma, pituitary tumor, no tumor) on a 3,260-image T1-weighted contrast-enhanced MRI corpus, trained on a single consumer-grade GPU (NVIDIA GTX 1050, 8 GB), and pair it with Grad-CAM activation mapping for prediction-level interpretability. We compare the dense EfficientNet against a ResNet-50 baseline trained under identical preprocessing (min-max normalization, rotation/shift/zoom augmentation).",
+        "source": "manuscript",
+        "method": "extracted",
         "verified": false
       },
       "authors": [
@@ -1280,11 +1280,11 @@
       "id": "listener-taste-growth-profile",
       "slug": "listener-taste-growth-profile",
       "title": "listener-taste-growth-profile",
-      "abstract": "Academic research investigation and technical project covering listener-taste-growth-profile. Full research documentation, analytical matrices, and supporting artifacts are available in the repository.",
+      "abstract": "Music preference is often treated as fixed once formed, but psychological and behavioral-data research shows it follows a structured arc across the lifespan: rapid crystallization in adolescence and young adulthood, a lasting bias toward music from that period (the \"reminiscence bump\"), and a gradual narrowing of active discovery from the late 20s onward. Earlier versions of this paper argued that the evidence splits into two independent axes — a timing axis (age-driven: when taste crystallizes and how discovery declines) and a content axis (personality-driven and age-stable: which region of the preference space a listener occupies). This version retains that distinction but substantially revises it. Large-sample age-trend work (Bonneville-Roussy, Rentfrow, Xu & Potter, 2013; Bonneville-Roussy, Stillwell, Kosinski & Rust, 2017) shows preference content is not in fact age-stable in the aggregate: liking for Unpretentious and Jazzy/Sophisticated material rises with age, Classical holds flat, and Intense and Contemporary material declines.",
       "abstractProvenance": {
-        "value": "Academic research investigation and technical project covering listener-taste-growth-profile. Full research documentation, analytical matrices, and supporting artifacts are available in the repository.",
-        "source": "heuristics",
-        "method": "heuristic-derived",
+        "value": "Music preference is often treated as fixed once formed, but psychological and behavioral-data research shows it follows a structured arc across the lifespan: rapid crystallization in adolescence and young adulthood, a lasting bias toward music from that period (the \"reminiscence bump\"), and a gradual narrowing of active discovery from the late 20s onward. Earlier versions of this paper argued that the evidence splits into two independent axes — a timing axis (age-driven: when taste crystallizes and how discovery declines) and a content axis (personality-driven and age-stable: which region of the preference space a listener occupies). This version retains that distinction but substantially revises it. Large-sample age-trend work (Bonneville-Roussy, Rentfrow, Xu & Potter, 2013; Bonneville-Roussy, Stillwell, Kosinski & Rust, 2017) shows preference content is not in fact age-stable in the aggregate: liking for Unpretentious and Jazzy/Sophisticated material rises with age, Classical holds flat, and Intense and Contemporary material declines.",
+        "source": "manuscript",
+        "method": "extracted",
         "verified": false
       },
       "authors": [
@@ -1566,7 +1566,7 @@
         "method": "configured-default",
         "verified": true
       },
-      "domainId": "ai-hci-tcra",
+      "domainId": "ludology-game-studies",
       "keywords": [],
       "type": "working-paper",
       "status": "Working Paper",
@@ -1650,7 +1650,7 @@
         "method": "configured-default",
         "verified": true
       },
-      "domainId": "ai-hci-tcra",
+      "domainId": "ludology-game-studies",
       "keywords": [],
       "type": "working-paper",
       "status": "Working Paper",
@@ -1758,7 +1758,7 @@
         "method": "configured-default",
         "verified": true
       },
-      "domainId": "ai-hci-tcra",
+      "domainId": "ludology-game-studies",
       "keywords": [],
       "type": "working-paper",
       "status": "Working Paper",

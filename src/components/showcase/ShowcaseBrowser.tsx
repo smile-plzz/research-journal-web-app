@@ -3,7 +3,7 @@
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ChevronDown, Search, X } from "lucide-react";
-import { getCategoryMeta, ProjectGroupId } from "@/lib/showcase/schema";
+import { getCategoryMeta, type ProjectGroupId } from "@/lib/showcase/meta";
 import { ProjectCard, ProjectCardData } from "./ProjectCard";
 import { buttonClasses } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -292,7 +292,7 @@ export function ShowcaseBrowser({ initialProjects }: ShowcaseBrowserProps) {
         <div
           role="tablist"
           aria-label="What do you want to do?"
-          className="flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap pb-1"
+          className="flex flex-wrap items-center gap-2 pb-1"
         >
           {INTENT_OPTIONS.map((opt) => {
             const active = selectedIntent === opt.id;

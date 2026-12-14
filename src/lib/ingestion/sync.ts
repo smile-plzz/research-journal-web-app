@@ -23,6 +23,7 @@ import { parsePublicationManifest } from "../parsers/publication-manifest";
 import { parseCitationCff } from "../parsers/citation-cff";
 import { parseZenodoJson } from "../parsers/zenodo";
 import { parseReadmeMarkdown } from "../parsers/readme-parser";
+import { extractManuscriptAbstract, looksLikeMetadata } from "../parsers/manuscript-abstract";
 import { detectArchetype } from "../classification/detect-archetype";
 import { findLocalPaperRepos } from "./local-source";
 import { GitHubClient } from "../github/client";
@@ -273,7 +274,7 @@ export async function runIngestion(options: SyncOptions = {}): Promise<Catalog> 
       const ctxMatch = repo.contextContent.match(
         /##\s+(?:Academic Investigation|Project Overview|Mission|Technical Scope)[\s\S]*?\n\n([\s\S]*?)(?=\n##|$)/i
       );
-      if (ctxMatch) {
+      if (ctxMatch && !looksLikeMetadata(ctxMatch[1])) {
         abstract = ctxMatch[1].trim();
         abstractSource = {
           source: "context.md",
@@ -430,6 +431,20 @@ export async function runIngestion(options: SyncOptions = {}): Promise<Catalog> 
             }
           }
         }
+      }
+    }
+
+    // Prefer the manuscript's own abstract (or first prose paragraph) over the
+    // generic placeholder when the repository metadata had none.
+    if (abstractSource.method === "heuristic-derived") {
+      const fromManuscript = extractManuscriptAbstract(manuscriptContent);
+      if (fromManuscript) {
+        abstract = fromManuscript;
+        abstractSource = {
+          source: "manuscript",
+          method: "extracted",
+          verified: false,
+        };
       }
     }
 
