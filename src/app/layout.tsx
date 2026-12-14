@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Inter, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
+import localFont from "next/font/local";
 import { siteConfig } from "@/config/site";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -9,24 +9,32 @@ import { BackToTopButton } from "@/components/ui/BackToTopButton";
 import { PwaRegister } from "@/components/layout/PwaRegister";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
+// Self-hosted latin variable fonts (SIL OFL, see src/app/fonts/OFL-*.txt).
+// next/font/google fetched these from Google at build time, and the daily
+// scheduled build failed on 2026-12-14 when that fetch returned a font URL
+// the Next 15.1 loader could not parse. Local files keep builds offline-safe.
+const inter = localFont({
+  src: "./fonts/Inter-latin-var.woff2",
+  weight: "100 900",
   display: "swap",
   variable: "--font-sans",
+  fallback: ["system-ui", "Arial", "sans-serif"],
 });
 
-const sourceSerif = Source_Serif_4({
-  subsets: ["latin"],
+const sourceSerif = localFont({
+  src: "./fonts/SourceSerif4-latin-var.woff2",
+  weight: "400 700",
   display: "swap",
-  weight: ["400", "600", "700"],
   variable: "--font-serif",
+  fallback: ["Georgia", "Times New Roman", "serif"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+const jetbrainsMono = localFont({
+  src: "./fonts/JetBrainsMono-latin-var.woff2",
+  weight: "400 500",
   display: "swap",
-  weight: ["400", "500"],
   variable: "--font-mono",
+  fallback: ["ui-monospace", "Consolas", "monospace"],
 });
 
 export const viewport: Viewport = {
