@@ -2,50 +2,74 @@ import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 
+/**
+ * Measures the JavaScript each key page loads on first visit: every
+ * <script src="/_next/static/..."> in the prerendered HTML, gzipped and
+ * summed (noModule polyfills excluded). Reading the HTML rather than a
+ * bundler manifest keeps the check working across Next.js versions and
+ * bundlers (webpack, Turbopack).
+ */
 const nextDir = path.join(process.cwd(), ".next");
-const appManifestPath = path.join(nextDir, "app-build-manifest.json");
+const appDir = path.join(nextDir, "server", "app");
 
-if (!fs.existsSync(appManifestPath)) {
-  console.error("Missing .next/app-build-manifest.json. Run npm run build first.");
+if (!fs.existsSync(appDir)) {
+  console.error("Missing .next/server/app. Run npm run build first.");
   process.exit(1);
 }
 
-const manifest = JSON.parse(fs.readFileSync(appManifestPath, "utf8"));
-const pages = manifest.pages || {};
-
+// Dynamic routes are measured on their first prerendered page.
 const BUDGETS_KB = {
-  "/page": 130,
-  "/research/page": 135,
-  "/projects/page": 145,
-  "/works/[slug]/page": 135,
-  "/projects/[slug]/page": 135,
+  "/": { html: "index.html", max: 130 },
+  "/research": { html: "research.html", max: 135 },
+  "/projects": { html: "projects.html", max: 145 },
+  "/works/[slug]": { dir: "works", max: 135 },
+  "/projects/[slug]": { dir: "projects", max: 135 },
   // /about ships the same chunks as / (framework + next/image), so it gets
   // the same budget. 120 KB left only 0.5 KB of headroom (Dec 2026).
-  "/about/page": 130,
+  "/about": { html: "about.html", max: 130 },
 };
+
+function resolveHtml(spec) {
+  if (spec.html) return path.join(appDir, spec.html);
+  const dir = path.join(appDir, spec.dir);
+  const first = fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith(".html"))
+    .sort()[0];
+  return first ? path.join(dir, first) : null;
+}
 
 let failed = false;
 
-const layoutChunks = pages["/layout"] || [];
+for (const [route, spec] of Object.entries(BUDGETS_KB)) {
+  const htmlPath = resolveHtml(spec);
+  if (!htmlPath || !fs.existsSync(htmlPath)) {
+    console.log(`FAIL ${route}: no prerendered HTML found`);
+    failed = true;
+    continue;
+  }
 
-for (const [route, maxGzipKb] of Object.entries(BUDGETS_KB)) {
-  const chunks = Array.from(
-    new Set([...layoutChunks, ...(pages[route] || [])])
-  ).filter((f) => f.endsWith(".js"));
+  const html = fs.readFileSync(htmlPath, "utf8");
+  // noModule scripts (legacy polyfills) never run in modern browsers.
+  const scripts = new Set(
+    Array.from(html.matchAll(/<script\b[^>]*>/g), (m) => m[0])
+      .filter((tag) => !/\bnoModule\b/i.test(tag))
+      .map((tag) => tag.match(/src="\/_next\/(static\/[^"?]+\.js)/)?.[1])
+      .filter(Boolean)
+  );
+
   let totalGzipBytes = 0;
-
-  for (const relChunk of chunks) {
-    const absPath = path.join(nextDir, relChunk);
-    if (fs.existsSync(absPath)) {
-      const content = fs.readFileSync(absPath);
-      totalGzipBytes += zlib.gzipSync(content).length;
+  for (const rel of scripts) {
+    const abs = path.join(nextDir, rel);
+    if (fs.existsSync(abs)) {
+      totalGzipBytes += zlib.gzipSync(fs.readFileSync(abs)).length;
     }
   }
 
   const gzipKb = Number((totalGzipBytes / 1024).toFixed(1));
-  const ok = gzipKb <= maxGzipKb;
+  const ok = scripts.size > 0 && gzipKb <= spec.max;
   console.log(
-    `${ok ? "PASS" : "FAIL"} ${route}: ${gzipKb} KB gzip (budget <= ${maxGzipKb} KB)`
+    `${ok ? "PASS" : "FAIL"} ${route}: ${gzipKb} KB gzip in ${scripts.size} scripts (budget <= ${spec.max} KB)`
   );
   if (!ok) failed = true;
 }
