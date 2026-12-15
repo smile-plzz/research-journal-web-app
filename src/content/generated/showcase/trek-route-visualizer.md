@@ -26,9 +26,11 @@
   - 30 FPS vs 60 FPS recording.
   - Layer visibility switches: Telemetry HUD, Mini Elevation Profile Sparkline, App Brand Pill, Progress Bar.
 - 🛡️ **Privacy Trailhead Trim**: Mask sensitive start and end coordinates ($0$ to $2,000\text{m}$) before sharing.
-- 📅 **Multi-Day Stage Segmentation**: Automatic overnight rest detection ($\ge 6\text{h}$) with isolated day telemetry tabs.
+- 📅 **Multi-Day Stage Segmentation**: Automatic overnight rest detection ($\ge 6\text{h}$) with isolated day telemetry tabs. Drop several GPX files (one per day) and they are joined in order.
 - 📥 **Clean GPX 1.1 Export**: Download elevation-enriched tracks as standardized GPX 1.1 XML.
 - 🔒 **100% Client-Side Privacy**: Only photo metadata headers (GPS & timestamp) are read. Photos are never decoded, displayed, or uploaded to any server.
+- 🧭 **Follow Camera**: Look-ahead heading that turns with the trail; switch to a whole-route overview at any time.
+- ⌨️ **Keyboard Shortcuts**: `Space` play/pause, `←`/`→` scrub (hold `Shift` for bigger steps), `Home`/`End` jump.
 - ⚡ **Instant Sample Route**: Try the complete experience in one click with the built-in Matterhorn Alpine Ascent route.
 
 ---
@@ -41,7 +43,8 @@
 
 ### Development
 ```bash
-cd trek-route-visualizer
+git clone https://github.com/smile-plzz/trek-route-visualizer-web-app.git
+cd trek-route-visualizer-web-app
 npm install
 npm run dev
 ```
@@ -63,7 +66,18 @@ npm run test
 
 1. **All processing happens in the browser**: Zero server uploads, zero cookies, zero local storage.
 2. **Never read image pixels**: Only coordinates, altitudes, timestamps, and filenames are parsed from EXIF headers.
-3. **External requests**: Only map and DEM elevation tile requests leave the device.
+3. **External requests**: Only basemap tiles (Esri / Carto / OpenTopoMap), AWS Terrarium elevation tiles and the Google Fonts stylesheet are fetched. Tile requests reveal the map area being viewed to the tile provider, as with any web map; your files and coordinates are never sent anywhere.
+4. **Privacy Trim guarantee**: no coordinate inside a trimmed zone appears in the map, stats, GPX export or video, even on sparse routes.
+
+---
+
+## Live
+
+https://trek-route-visualizer.vercel.app/ — deployed automatically by Vercel on every push to `master`.
+
+## Browser Support
+
+Viewing works in any WebGL-capable browser. Video export needs `MediaRecorder` + `canvas.captureStream` (current Chrome, Edge, Firefox, Safari 14.1+). Chrome/Edge produce MP4; Firefox produces WebM. Keep the tab visible while recording.
 
 ---
 

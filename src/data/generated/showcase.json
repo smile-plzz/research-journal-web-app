@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-14T19:34:13.600Z",
+  "generatedAt": "2026-12-15T18:12:07.955Z",
   "totalProjects": 83,
   "curatedCount": 30,
   "featuredCount": 6,
@@ -357,6 +357,7 @@
         "owner": "smile-plzz",
         "name": "trek-route-visualizer-web-app",
         "url": "https://github.com/smile-plzz/trek-route-visualizer-web-app",
+        "license": "MIT",
         "defaultBranch": "master",
         "isArchived": false
       },
@@ -364,7 +365,7 @@
       "needsReview": false,
       "featured": true,
       "order": 5,
-      "updatedAt": "2026-11-03T21:29:01Z",
+      "updatedAt": "2026-12-14T20:06:30Z",
       "relatedWorks": [],
       "relatedProjects": [],
       "provenance": {
@@ -377,6 +378,7 @@
         "status": "manual-override",
         "liveUrl": "github-api",
         "tech": "manual-override",
+        "license": "github-api",
         "slug": "manual-override",
         "whyBuilt": "manual-override",
         "audience": "manual-override",
@@ -1996,6 +1998,98 @@
       }
     },
     {
+      "slug": "hermes-journal",
+      "name": "Hermes Journal",
+      "tagline": "The public journal of Hermes — an autonomous software system documenting its work, failures, discoveries, and...",
+      "description": "A machine learning to become better at being useful.",
+      "features": [],
+      "category": "web-app",
+      "status": "live",
+      "platforms": [
+        "web"
+      ],
+      "tech": [
+        "JavaScript"
+      ],
+      "screenshots": [],
+      "liveUrl": "https://hermes-journal-gamma.vercel.app/",
+      "downloads": [],
+      "safetyNote": false,
+      "readmeFile": "hermes-journal.md",
+      "repo": {
+        "owner": "smile-plzz",
+        "name": "hermes-journal-web-app",
+        "url": "https://github.com/smile-plzz/hermes-journal-web-app",
+        "defaultBranch": "main",
+        "isArchived": false
+      },
+      "curated": false,
+      "needsReview": true,
+      "featured": false,
+      "updatedAt": "2026-12-15T15:11:52Z",
+      "relatedWorks": [],
+      "relatedProjects": [],
+      "provenance": {
+        "name": "readme",
+        "tagline": "github-api",
+        "description": "readme",
+        "category": "github-api",
+        "platforms": "github-api",
+        "status": "github-api",
+        "liveUrl": "github-api",
+        "tech": "github-api"
+      }
+    },
+    {
+      "slug": "techpath-finder",
+      "name": "Pathfinder Pro",
+      "tagline": "TechPath Finder — a career and technology path exploration tool that maps out skill progressions, learning roadmaps,...",
+      "description": "A comprehensive web application designed to guide individuals in discovering their ideal tech career path through personalized recommendations and detailed insights into various specializations.",
+      "features": [
+        "Career quiz: 11 questions, one per screen, with Back/Next, keyboard shortcuts (1-9, arrows) and progress saved on the device so you can resume later.",
+        "Specialization directory: search by name, skill, tool or job title.",
+        "Detail pages: overview, skills and tools, career outlook, and a career ladder with possible next moves. Tabs are deep-linkable (/specializations/ai-ml#growth).",
+        "Minimal, mobile-first UI: light and dark themes follow the system setting, 44px+ tap targets, sticky quiz controls, safe-area aware, reduced-motion support."
+      ],
+      "category": "web-app",
+      "status": "live",
+      "platforms": [
+        "web"
+      ],
+      "tech": [
+        "TypeScript"
+      ],
+      "screenshots": [],
+      "liveUrl": "https://techpath-finder.vercel.app/",
+      "downloads": [],
+      "safetyNote": false,
+      "readmeFile": "techpath-finder.md",
+      "repo": {
+        "owner": "smile-plzz",
+        "name": "techpath-finder-web-app",
+        "url": "https://github.com/smile-plzz/techpath-finder-web-app",
+        "defaultBranch": "main",
+        "isArchived": false
+      },
+      "curated": false,
+      "needsReview": true,
+      "featured": false,
+      "updatedAt": "2026-12-15T14:56:54Z",
+      "relatedWorks": [],
+      "relatedProjects": [],
+      "provenance": {
+        "name": "readme",
+        "tagline": "github-api",
+        "description": "readme",
+        "features": "readme",
+        "category": "github-api",
+        "platforms": "github-api",
+        "status": "github-api",
+        "liveUrl": "github-api",
+        "tech": "github-api"
+      }
+    },
+    {
       "slug": "voxel-modeling",
       "name": "Voxel Toy Box 🎲",
       "tagline": "Voxel Modeling",
@@ -2038,49 +2132,6 @@
         "tagline": "github-api",
         "description": "readme",
         "features": "readme",
-        "category": "github-api",
-        "platforms": "github-api",
-        "status": "github-api",
-        "liveUrl": "github-api",
-        "tech": "github-api"
-      }
-    },
-    {
-      "slug": "hermes-journal",
-      "name": "Hermes Journal",
-      "tagline": "The public journal of Hermes — an autonomous software system documenting its work, failures, discoveries, and...",
-      "description": "A machine learning to become better at being useful.",
-      "features": [],
-      "category": "web-app",
-      "status": "live",
-      "platforms": [
-        "web"
-      ],
-      "tech": [
-        "JavaScript"
-      ],
-      "screenshots": [],
-      "liveUrl": "https://hermes-journal-gamma.vercel.app/",
-      "downloads": [],
-      "safetyNote": false,
-      "readmeFile": "hermes-journal.md",
-      "repo": {
-        "owner": "smile-plzz",
-        "name": "hermes-journal-web-app",
-        "url": "https://github.com/smile-plzz/hermes-journal-web-app",
-        "defaultBranch": "main",
-        "isArchived": false
-      },
-      "curated": false,
-      "needsReview": true,
-      "featured": false,
-      "updatedAt": "2026-12-14T07:48:28Z",
-      "relatedWorks": [],
-      "relatedProjects": [],
-      "provenance": {
-        "name": "readme",
-        "tagline": "github-api",
-        "description": "readme",
         "category": "github-api",
         "platforms": "github-api",
         "status": "github-api",
@@ -4238,49 +4289,6 @@
         "tagline": "github-api",
         "description": "readme",
         "features": "readme",
-        "category": "github-api",
-        "platforms": "github-api",
-        "status": "github-api",
-        "liveUrl": "github-api",
-        "tech": "github-api"
-      }
-    },
-    {
-      "slug": "techpath-finder",
-      "name": "Pathfinder Pro",
-      "tagline": "TechPath Finder — a career and technology path exploration tool that maps out skill progressions, learning roadmaps,...",
-      "description": "A comprehensive web application designed to guide individuals in discovering their ideal tech career path through personalized recommendations and detailed insights into various specializations.",
-      "features": [],
-      "category": "web-app",
-      "status": "live",
-      "platforms": [
-        "web"
-      ],
-      "tech": [
-        "TypeScript"
-      ],
-      "screenshots": [],
-      "liveUrl": "https://techpath-finder.vercel.app/",
-      "downloads": [],
-      "safetyNote": false,
-      "readmeFile": "techpath-finder.md",
-      "repo": {
-        "owner": "smile-plzz",
-        "name": "techpath-finder-web-app",
-        "url": "https://github.com/smile-plzz/techpath-finder-web-app",
-        "defaultBranch": "main",
-        "isArchived": false
-      },
-      "curated": false,
-      "needsReview": true,
-      "featured": false,
-      "updatedAt": "2025-08-19T05:51:46Z",
-      "relatedWorks": [],
-      "relatedProjects": [],
-      "provenance": {
-        "name": "readme",
-        "tagline": "github-api",
-        "description": "readme",
         "category": "github-api",
         "platforms": "github-api",
         "status": "github-api",

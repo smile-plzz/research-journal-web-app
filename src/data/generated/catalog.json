@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-14T19:34:02.984Z",
+  "generatedAt": "2026-12-15T18:12:02.099Z",
   "totalWorks": 19,
   "totalRepositories": 22,
   "works": [
@@ -654,9 +654,9 @@
       "id": "bangladesh-mountain-geopolitics",
       "slug": "bangladesh-mountain-geopolitics",
       "title": "Bangladesh Mountain Geopolitics Research Initiative",
-      "abstract": "This baseline paper asks why political and armed conflict in the Chittagong Hill Tracts (CHT) has continued for 29 years after the 1997 Accord, and how changes across the Myanmar border since 2021 have altered it, as of December 2026. It synthesises six research reports holding 325 source records and 450 graded claims. The government says 65 of 72 Accord clauses are implemented; the PCJSS says about two-thirds remain unimplemented, and no independent audit exists. No Hill District Council election has been held since 1989, violence has shifted towards factional killing and a new armed group, and since December 2024 the Arakan Army has held the whole Myanmar side of the border. Alleged external backing of CHT armed groups remains unverified. The paper was produced by AI research agents under human direction from published sources and still needs independent expert review.",
+      "abstract": "This baseline paper asks why political and armed conflict in the Chittagong Hill Tracts (CHT) has continued for 29 years after the 1997 Accord, and how changes across the Myanmar border since 2021 have altered it, as of December 2026. It synthesises ten research reports and a master chronology, holding 399 source records and 532 graded claims. The government says 65 of 72 Accord clauses are implemented; the PCJSS says about two-thirds remain unimplemented, and no independent audit exists. No Hill District Council election has been held since 1989, violence has shifted towards factional killing and a new armed group, and since December 2024 the Arakan Army has held the whole Myanmar side of the border. Alleged external backing of CHT armed groups remains unverified. The Land Commission has decided no case, displacement counts are contested, and no conviction was found for any named mass-casualty event against hill or Bengali civilians. The paper was produced by AI research agents under human direction from published sources and still needs independent expert review.",
       "abstractProvenance": {
-        "value": "This baseline paper asks why political and armed conflict in the Chittagong Hill Tracts (CHT) has continued for 29 years after the 1997 Accord, and how changes across the Myanmar border since 2021 have altered it, as of December 2026. It synthesises six research reports holding 325 source records and 450 graded claims. The government says 65 of 72 Accord clauses are implemented; the PCJSS says about two-thirds remain unimplemented, and no independent audit exists. No Hill District Council election has been held since 1989, violence has shifted towards factional killing and a new armed group, and since December 2024 the Arakan Army has held the whole Myanmar side of the border. Alleged external backing of CHT armed groups remains unverified. The paper was produced by AI research agents under human direction from published sources and still needs independent expert review.",
+        "value": "This baseline paper asks why political and armed conflict in the Chittagong Hill Tracts (CHT) has continued for 29 years after the 1997 Accord, and how changes across the Myanmar border since 2021 have altered it, as of December 2026. It synthesises ten research reports and a master chronology, holding 399 source records and 532 graded claims. The government says 65 of 72 Accord clauses are implemented; the PCJSS says about two-thirds remain unimplemented, and no independent audit exists. No Hill District Council election has been held since 1989, violence has shifted towards factional killing and a new armed group, and since December 2024 the Arakan Army has held the whole Myanmar side of the border. Alleged external backing of CHT armed groups remains unverified. The Land Commission has decided no case, displacement counts are contested, and no conviction was found for any named mass-casualty event against hill or Bengali civilians. The paper was produced by AI research agents under human direction from published sources and still needs independent expert review.",
         "source": "README.md",
         "method": "extracted",
         "verified": false
@@ -691,10 +691,10 @@
         "method": "heuristic-derived",
         "verified": false
       },
-      "lastPushedAt": "2026-12-14T19:09:41Z",
+      "lastPushedAt": "2026-12-15T16:56:07Z",
       "featured": false,
-      "readingTimeMinutes": 62,
-      "wordCount": 12456,
+      "readingTimeMinutes": 76,
+      "wordCount": 15198,
       "archetype": "open-science-investigative-corpus",
       "manuscriptFile": "bangladesh-mountain-geopolitics.md",
       "editions": [
@@ -706,7 +706,7 @@
           "htmlUrl": "https://github.com/smile-plzz/bangladesh-mountain-geopolitics-paper",
           "stars": 0,
           "forks": 0,
-          "pushedAt": "2026-12-14T19:09:41Z",
+          "pushedAt": "2026-12-15T16:56:07Z",
           "primaryLanguage": "Python",
           "archetype": "open-science-investigative-corpus",
           "hasManuscript": true,
