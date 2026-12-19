@@ -45,11 +45,17 @@ export function SearchTrigger() {
     }
   }, []);
 
+  // The overlay always opens on an empty query with the first result active.
   const openOverlay = useCallback(() => {
+    setQuery("");
+    setActiveIndex(0);
     setOpen(true);
     void loadIndex();
   }, [loadIndex]);
 
+  /* eslint-disable react-hooks/set-state-in-effect --
+     Restoring saved state from localStorage has to wait until after
+     hydration, or the server and client markup would differ. */
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(RECENT_KEY);
@@ -65,6 +71,7 @@ export function SearchTrigger() {
       // ignore
     }
   }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const recordRecentSearch = (term: string) => {
     const clean = term.trim();
@@ -104,11 +111,11 @@ export function SearchTrigger() {
 
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setOpen((prev) => {
-          const next = !prev;
-          if (next) void loadIndex();
-          return next;
-        });
+        if (open) {
+          setOpen(false);
+        } else {
+          openOverlay();
+        }
       } else if (e.key === "/" && !isTypingField && !open) {
         e.preventDefault();
         openOverlay();
@@ -120,13 +127,9 @@ export function SearchTrigger() {
   }, [loadIndex, open, openOverlay]);
 
   useEffect(() => {
-    if (open) {
-      const timer = window.setTimeout(() => inputRef.current?.focus(), 40);
-      return () => window.clearTimeout(timer);
-    } else {
-      setQuery("");
-      setActiveIndex(0);
-    }
+    if (!open) return;
+    const timer = window.setTimeout(() => inputRef.current?.focus(), 40);
+    return () => window.clearTimeout(timer);
   }, [open]);
 
   const { researchResults, projectResults, flatResults, totalResearch, totalProjects } =
@@ -161,9 +164,11 @@ export function SearchTrigger() {
       };
     }, [items, query]);
 
-  useEffect(() => {
+  // Any change to the query moves the highlight back to the first result.
+  const updateQuery = (next: string) => {
+    setQuery(next);
     setActiveIndex(0);
-  }, [query]);
+  };
 
   const navigate = (href: string) => {
     if (query.trim()) {
@@ -312,7 +317,7 @@ export function SearchTrigger() {
               autoComplete="off"
               data-autofocus
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => updateQuery(e.target.value)}
               onKeyDown={handleInputKeyDown}
               placeholder="Search titles, summaries, or tags..."
               aria-label="Search research and projects"
@@ -321,7 +326,7 @@ export function SearchTrigger() {
             {query && (
               <button
                 type="button"
-                onClick={() => setQuery("")}
+                onClick={() => updateQuery("")}
                 aria-label="Clear search query"
                 className="absolute right-1 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-ink-secondary hover:text-ink"
               >
@@ -352,7 +357,7 @@ export function SearchTrigger() {
                       <button
                         key={term}
                         type="button"
-                        onClick={() => setQuery(term)}
+                        onClick={() => updateQuery(term)}
                         className="min-h-[32px] px-3 rounded-full bg-surface-muted hover:bg-accent-soft text-[13px] leading-5 text-ink transition-colors"
                       >
                         {term}
@@ -380,7 +385,7 @@ export function SearchTrigger() {
               {query.trim() && (
                 <button
                   type="button"
-                  onClick={() => setQuery("")}
+                  onClick={() => updateQuery("")}
                   className="text-[13px] leading-5 font-medium text-accent hover:underline"
                 >
                   Clear search

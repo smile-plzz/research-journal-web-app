@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { useIsClient } from "@/lib/use-is-client";
 import { ChevronDown, Download, ExternalLink } from "lucide-react";
 import type { DownloadAsset, ProjectReleaseInfo } from "@/lib/showcase/schema";
 import { formatShortDate } from "@/lib/format-date";
@@ -36,12 +37,9 @@ export function DownloadPanel({
   projectName,
   repoUrl,
 }: DownloadPanelProps) {
-  const [detectedOS, setDetectedOS] = useState<DetectedOS>("unknown");
+  const isClient = useIsClient();
+  const detectedOS: DetectedOS = isClient ? detectClientOS() : "unknown";
   const [showOther, setShowOther] = useState(false);
-
-  useEffect(() => {
-    setDetectedOS(detectClientOS());
-  }, []);
 
   const { primary, others } = useMemo(() => {
     if (!downloads || downloads.length === 0) {
