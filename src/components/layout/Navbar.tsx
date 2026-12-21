@@ -3,10 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import dynamic from "next/dynamic";
 import { Menu, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { ThemeToggle } from "./ThemeToggle";
-import { SearchTrigger } from "@/components/search/SearchOverlay";
+const SearchTrigger = dynamic(
+  () =>
+    import("@/components/search/SearchOverlay").then((mod) => mod.SearchTrigger),
+  { ssr: false, loading: () => <span className="inline-flex min-w-[44px] min-h-[44px] sm:min-h-[40px]" aria-hidden="true" /> }
+);
 import { BottomSheet } from "@/components/ui/BottomSheet";
 
 export function Navbar() {
