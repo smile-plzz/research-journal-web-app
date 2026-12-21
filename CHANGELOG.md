@@ -5,6 +5,11 @@ All notable changes to the GitHub-Powered Research Journal & Publication Archive
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- Daily sync and CI were failing at `check:bundle` (issue #3) because the Next 16.5.1 / React 19 upgrade (PR #2) adds about 31 KB gzip to every page, which the Next 15 budgets could not absorb (`/` measured 151 KB against 130 KB). Budgets in `scripts/check-bundle-budget.mjs` are re-baselined to the measured Next 16 sizes plus about 5 KB of headroom. This supersedes the 2.3.0 note that the Next 16 upgrade is held back: it has since merged to `main`.
+
 ## [2.3.0] - 2026-12-15
 
 ### Added

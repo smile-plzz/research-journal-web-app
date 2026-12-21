@@ -18,15 +18,25 @@ if (!fs.existsSync(appDir)) {
 }
 
 // Dynamic routes are measured on their first prerendered page.
+//
+// Re-baselined for Next 16.5.1 / React 19 (Dec 2026). The framework alone
+// (react-dom + Next client + Turbopack runtime) is ~127 KB gzip, so the old
+// Next 15 budgets (130-145 KB) could not be met by any amount of app-level
+// trimming; the upgrade adds ~31 KB gzip per page. Measured on a clean build:
+//   /  151.0   /research 150.4   /projects 156.6
+//   /works/[slug] 155.6   /projects/[slug] 156.8   /about 151.0
+// Each budget is the measurement plus ~5 KB of headroom (CI measured about
+// 1.3 KB higher than local before the search overlay was lazy-loaded), so a
+// real regression still fails the check.
 const BUDGETS_KB = {
-  "/": { html: "index.html", max: 130 },
-  "/research": { html: "research.html", max: 135 },
-  "/projects": { html: "projects.html", max: 145 },
-  "/works/[slug]": { dir: "works", max: 135 },
-  "/projects/[slug]": { dir: "projects", max: 135 },
+  "/": { html: "index.html", max: 156 },
+  "/research": { html: "research.html", max: 156 },
+  "/projects": { html: "projects.html", max: 162 },
+  "/works/[slug]": { dir: "works", max: 161 },
+  "/projects/[slug]": { dir: "projects", max: 162 },
   // /about ships the same chunks as / (framework + next/image), so it gets
-  // the same budget. 120 KB left only 0.5 KB of headroom (Dec 2026).
-  "/about": { html: "about.html", max: 130 },
+  // the same budget.
+  "/about": { html: "about.html", max: 156 },
 };
 
 function resolveHtml(spec) {
