@@ -59,10 +59,13 @@ for (const [route, spec] of Object.entries(BUDGETS_KB)) {
   );
 
   let totalGzipBytes = 0;
+  const chunkSizes = [];
   for (const rel of scripts) {
     const abs = path.join(nextDir, rel);
     if (fs.existsSync(abs)) {
-      totalGzipBytes += zlib.gzipSync(fs.readFileSync(abs)).length;
+      const bytes = zlib.gzipSync(fs.readFileSync(abs)).length;
+      totalGzipBytes += bytes;
+      chunkSizes.push({ rel, kb: Number((bytes / 1024).toFixed(1)) });
     }
   }
 
@@ -71,7 +74,12 @@ for (const [route, spec] of Object.entries(BUDGETS_KB)) {
   console.log(
     `${ok ? "PASS" : "FAIL"} ${route}: ${gzipKb} KB gzip in ${scripts.size} scripts (budget <= ${spec.max} KB)`
   );
-  if (!ok) failed = true;
+  if (!ok) {
+    failed = true;
+    for (const chunk of chunkSizes.sort((a, b) => b.kb - a.kb)) {
+      console.log(`  CHUNK ${route}: ${chunk.kb} KB gzip — ${chunk.rel}`);
+    }
+  }
 }
 
 if (failed) {
