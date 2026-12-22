@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-15T18:12:07.955Z",
-  "totalProjects": 83,
+  "generatedAt": "2026-12-22T05:27:01.402Z",
+  "totalProjects": 84,
   "curatedCount": 30,
   "featuredCount": 6,
   "projects": [
@@ -365,7 +365,7 @@
       "needsReview": false,
       "featured": true,
       "order": 5,
-      "updatedAt": "2026-12-14T20:06:30Z",
+      "updatedAt": "2026-12-21T17:13:39Z",
       "relatedWorks": [],
       "relatedProjects": [],
       "provenance": {
@@ -2026,7 +2026,7 @@
       "curated": false,
       "needsReview": true,
       "featured": false,
-      "updatedAt": "2026-12-15T15:11:52Z",
+      "updatedAt": "2026-12-22T02:36:40Z",
       "relatedWorks": [],
       "relatedProjects": [],
       "provenance": {
@@ -2038,6 +2038,51 @@
         "status": "github-api",
         "liveUrl": "github-api",
         "tech": "github-api"
+      }
+    },
+    {
+      "slug": "bangla-archive-map",
+      "name": "Bangla Archive Map",
+      "tagline": "Interactive bilingual map and timeline of sourced events in Bangladesh history: CHT, 1971 and the politics of...",
+      "description": "An interactive map and timeline of sourced events in Bangladesh history, in English and Bangla. Every event shows its verification grade, and competing accounts are shown next to the main account.",
+      "features": [],
+      "category": "web-app",
+      "status": "live",
+      "platforms": [
+        "web"
+      ],
+      "tech": [
+        "TypeScript"
+      ],
+      "screenshots": [],
+      "liveUrl": "https://bangla-archive-map-web-app.vercel.app/",
+      "downloads": [],
+      "safetyNote": false,
+      "readmeFile": "bangla-archive-map.md",
+      "repo": {
+        "owner": "smile-plzz",
+        "name": "bangla-archive-map-web-app",
+        "url": "https://github.com/smile-plzz/bangla-archive-map-web-app",
+        "license": "MIT",
+        "defaultBranch": "main",
+        "isArchived": false
+      },
+      "curated": false,
+      "needsReview": true,
+      "featured": false,
+      "updatedAt": "2026-12-21T17:50:27Z",
+      "relatedWorks": [],
+      "relatedProjects": [],
+      "provenance": {
+        "name": "readme",
+        "tagline": "github-api",
+        "description": "readme",
+        "category": "github-api",
+        "platforms": "github-api",
+        "status": "github-api",
+        "liveUrl": "github-api",
+        "tech": "github-api",
+        "license": "github-api"
       }
     },
     {
