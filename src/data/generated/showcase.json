@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-22T05:27:01.402Z",
+  "generatedAt": "2026-12-23T04:41:33.186Z",
   "totalProjects": 84,
   "curatedCount": 30,
   "featuredCount": 6,
@@ -33,21 +33,21 @@
         {
           "label": "Download for Windows (.zip)",
           "platform": "windows",
-          "url": "https://github.com/smile-plzz/Luma-windows-software/releases/download/v0.7.0/Luma-v0.7.0-win-x64.zip",
-          "fileName": "Luma-v0.7.0-win-x64.zip",
-          "size": "84.9 MB",
-          "sizeBytes": 89030853,
-          "version": "v0.7.0",
+          "url": "https://github.com/smile-plzz/Luma-windows-software/releases/download/v0.9.0/Luma-v0.9.0-win-x64.zip",
+          "fileName": "Luma-v0.9.0-win-x64.zip",
+          "size": "85.0 MB",
+          "sizeBytes": 89154924,
+          "version": "v0.9.0",
           "isPrerelease": false,
-          "sha256Url": "https://github.com/smile-plzz/Luma-windows-software/releases/download/v0.7.0/SHA256SUMS.txt"
+          "sha256Url": "https://github.com/smile-plzz/Luma-windows-software/releases/download/v0.9.0/SHA256SUMS.txt"
         }
       ],
       "releaseInfo": {
-        "tag": "v0.7.0",
-        "name": "Luma v0.7.0: Windows portable",
-        "publishedAt": "2026-12-14T07:47:51Z",
+        "tag": "v0.9.0",
+        "name": "Luma v0.9.0: Windows portable",
+        "publishedAt": "2026-12-22T19:28:46Z",
         "isPrerelease": false,
-        "releaseUrl": "https://github.com/smile-plzz/Luma-windows-software/releases/tag/v0.7.0"
+        "releaseUrl": "https://github.com/smile-plzz/Luma-windows-software/releases/tag/v0.9.0"
       },
       "safetyNote": true,
       "statusNote": "Portable gallery milestone is complete (v0.6.0) and in everyday testing with resumable indexing and drive reconnect support.",
@@ -63,7 +63,7 @@
       "needsReview": false,
       "featured": true,
       "order": 1,
-      "updatedAt": "2026-12-14T07:47:50Z",
+      "updatedAt": "2026-12-22T19:28:45Z",
       "relatedWorks": [],
       "relatedProjects": [],
       "provenance": {
@@ -596,20 +596,20 @@
         {
           "label": "Download for Windows (.zip)",
           "platform": "windows",
-          "url": "https://github.com/smile-plzz/iBackup-windows-software/releases/download/v0.1.3/iBackup-win-x64.zip",
+          "url": "https://github.com/smile-plzz/iBackup-windows-software/releases/download/v0.3.0/iBackup-win-x64.zip",
           "fileName": "iBackup-win-x64.zip",
-          "size": "86.9 MB",
-          "sizeBytes": 91082769,
-          "version": "v0.1.3",
+          "size": "98.0 MB",
+          "sizeBytes": 102758061,
+          "version": "v0.3.0",
           "isPrerelease": false
         }
       ],
       "releaseInfo": {
-        "tag": "v0.1.3",
-        "name": "v0.1.3",
-        "publishedAt": "2026-10-13T19:47:58Z",
+        "tag": "v0.3.0",
+        "name": "iBackup v0.3.0",
+        "publishedAt": "2026-12-22T20:58:02Z",
         "isPrerelease": false,
-        "releaseUrl": "https://github.com/smile-plzz/iBackup-windows-software/releases/tag/v0.1.3"
+        "releaseUrl": "https://github.com/smile-plzz/iBackup-windows-software/releases/tag/v0.3.0"
       },
       "safetyNote": true,
       "statusNote": "Stable v0.1.3 Windows build available alongside v0.1.4 preview.",
@@ -625,7 +625,7 @@
       "needsReview": false,
       "featured": false,
       "order": 9,
-      "updatedAt": "2026-11-03T08:37:54Z",
+      "updatedAt": "2026-12-22T20:55:00Z",
       "relatedWorks": [],
       "relatedProjects": [
         "luma",
@@ -1998,49 +1998,6 @@
       }
     },
     {
-      "slug": "hermes-journal",
-      "name": "Hermes Journal",
-      "tagline": "The public journal of Hermes — an autonomous software system documenting its work, failures, discoveries, and...",
-      "description": "A machine learning to become better at being useful.",
-      "features": [],
-      "category": "web-app",
-      "status": "live",
-      "platforms": [
-        "web"
-      ],
-      "tech": [
-        "JavaScript"
-      ],
-      "screenshots": [],
-      "liveUrl": "https://hermes-journal-gamma.vercel.app/",
-      "downloads": [],
-      "safetyNote": false,
-      "readmeFile": "hermes-journal.md",
-      "repo": {
-        "owner": "smile-plzz",
-        "name": "hermes-journal-web-app",
-        "url": "https://github.com/smile-plzz/hermes-journal-web-app",
-        "defaultBranch": "main",
-        "isArchived": false
-      },
-      "curated": false,
-      "needsReview": true,
-      "featured": false,
-      "updatedAt": "2026-12-22T02:36:40Z",
-      "relatedWorks": [],
-      "relatedProjects": [],
-      "provenance": {
-        "name": "readme",
-        "tagline": "github-api",
-        "description": "readme",
-        "category": "github-api",
-        "platforms": "github-api",
-        "status": "github-api",
-        "liveUrl": "github-api",
-        "tech": "github-api"
-      }
-    },
-    {
       "slug": "bangla-archive-map",
       "name": "Bangla Archive Map",
       "tagline": "Interactive bilingual map and timeline of sourced events in Bangladesh history: CHT, 1971 and the politics of...",
@@ -2070,7 +2027,7 @@
       "curated": false,
       "needsReview": true,
       "featured": false,
-      "updatedAt": "2026-12-21T17:50:27Z",
+      "updatedAt": "2026-12-23T04:22:25Z",
       "relatedWorks": [],
       "relatedProjects": [],
       "provenance": {
@@ -2083,6 +2040,49 @@
         "liveUrl": "github-api",
         "tech": "github-api",
         "license": "github-api"
+      }
+    },
+    {
+      "slug": "hermes-journal",
+      "name": "Hermes Journal",
+      "tagline": "The public journal of Hermes — an autonomous software system documenting its work, failures, discoveries, and...",
+      "description": "A machine learning to become better at being useful.",
+      "features": [],
+      "category": "web-app",
+      "status": "live",
+      "platforms": [
+        "web"
+      ],
+      "tech": [
+        "JavaScript"
+      ],
+      "screenshots": [],
+      "liveUrl": "https://hermes-journal-gamma.vercel.app/",
+      "downloads": [],
+      "safetyNote": false,
+      "readmeFile": "hermes-journal.md",
+      "repo": {
+        "owner": "smile-plzz",
+        "name": "hermes-journal-web-app",
+        "url": "https://github.com/smile-plzz/hermes-journal-web-app",
+        "defaultBranch": "main",
+        "isArchived": false
+      },
+      "curated": false,
+      "needsReview": true,
+      "featured": false,
+      "updatedAt": "2026-12-23T00:56:48Z",
+      "relatedWorks": [],
+      "relatedProjects": [],
+      "provenance": {
+        "name": "readme",
+        "tagline": "github-api",
+        "description": "readme",
+        "category": "github-api",
+        "platforms": "github-api",
+        "status": "github-api",
+        "liveUrl": "github-api",
+        "tech": "github-api"
       }
     },
     {
