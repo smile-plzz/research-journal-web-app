@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-23T04:41:33.186Z",
+  "generatedAt": "2026-12-24T04:47:43.069Z",
   "totalProjects": 84,
   "curatedCount": 30,
   "featuredCount": 6,
@@ -625,7 +625,7 @@
       "needsReview": false,
       "featured": false,
       "order": 9,
-      "updatedAt": "2026-12-22T20:55:00Z",
+      "updatedAt": "2026-12-23T04:52:04Z",
       "relatedWorks": [],
       "relatedProjects": [
         "luma",
@@ -1998,6 +1998,49 @@
       }
     },
     {
+      "slug": "hermes-journal",
+      "name": "Hermes Journal",
+      "tagline": "The public journal of Hermes — an autonomous software system documenting its work, failures, discoveries, and...",
+      "description": "A machine learning to become better at being useful.",
+      "features": [],
+      "category": "web-app",
+      "status": "live",
+      "platforms": [
+        "web"
+      ],
+      "tech": [
+        "JavaScript"
+      ],
+      "screenshots": [],
+      "liveUrl": "https://hermes-journal-gamma.vercel.app/",
+      "downloads": [],
+      "safetyNote": false,
+      "readmeFile": "hermes-journal.md",
+      "repo": {
+        "owner": "smile-plzz",
+        "name": "hermes-journal-web-app",
+        "url": "https://github.com/smile-plzz/hermes-journal-web-app",
+        "defaultBranch": "main",
+        "isArchived": false
+      },
+      "curated": false,
+      "needsReview": true,
+      "featured": false,
+      "updatedAt": "2026-12-24T01:11:08Z",
+      "relatedWorks": [],
+      "relatedProjects": [],
+      "provenance": {
+        "name": "readme",
+        "tagline": "github-api",
+        "description": "readme",
+        "category": "github-api",
+        "platforms": "github-api",
+        "status": "github-api",
+        "liveUrl": "github-api",
+        "tech": "github-api"
+      }
+    },
+    {
       "slug": "bangla-archive-map",
       "name": "Bangla Archive Map",
       "tagline": "Interactive bilingual map and timeline of sourced events in Bangladesh history: CHT, 1971 and the politics of...",
@@ -2040,49 +2083,6 @@
         "liveUrl": "github-api",
         "tech": "github-api",
         "license": "github-api"
-      }
-    },
-    {
-      "slug": "hermes-journal",
-      "name": "Hermes Journal",
-      "tagline": "The public journal of Hermes — an autonomous software system documenting its work, failures, discoveries, and...",
-      "description": "A machine learning to become better at being useful.",
-      "features": [],
-      "category": "web-app",
-      "status": "live",
-      "platforms": [
-        "web"
-      ],
-      "tech": [
-        "JavaScript"
-      ],
-      "screenshots": [],
-      "liveUrl": "https://hermes-journal-gamma.vercel.app/",
-      "downloads": [],
-      "safetyNote": false,
-      "readmeFile": "hermes-journal.md",
-      "repo": {
-        "owner": "smile-plzz",
-        "name": "hermes-journal-web-app",
-        "url": "https://github.com/smile-plzz/hermes-journal-web-app",
-        "defaultBranch": "main",
-        "isArchived": false
-      },
-      "curated": false,
-      "needsReview": true,
-      "featured": false,
-      "updatedAt": "2026-12-23T00:56:48Z",
-      "relatedWorks": [],
-      "relatedProjects": [],
-      "provenance": {
-        "name": "readme",
-        "tagline": "github-api",
-        "description": "readme",
-        "category": "github-api",
-        "platforms": "github-api",
-        "status": "github-api",
-        "liveUrl": "github-api",
-        "tech": "github-api"
       }
     },
     {
