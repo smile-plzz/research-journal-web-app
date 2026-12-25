@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-24T04:47:43.069Z",
-  "totalProjects": 84,
+  "generatedAt": "2026-12-25T04:32:08.917Z",
+  "totalProjects": 85,
   "curatedCount": 30,
   "featuredCount": 6,
   "projects": [
@@ -412,7 +412,6 @@
       "downloads": [],
       "safetyNote": false,
       "statusNote": "Live and ready to use directly in any desktop or mobile browser.",
-      "readmeFile": "tracklist.md",
       "repo": {
         "owner": "smile-plzz",
         "name": "tracklist-web-app",
@@ -429,17 +428,17 @@
       "relatedProjects": [],
       "provenance": {
         "name": "manual-override",
-        "tagline": "manual-override",
-        "description": "manual-override",
-        "features": "manual-override",
         "category": "manual-override",
         "platforms": "manual-override",
         "status": "manual-override",
         "liveUrl": "github-api",
         "tech": "manual-override",
         "slug": "manual-override",
+        "tagline": "manual-override",
+        "description": "manual-override",
         "whyBuilt": "manual-override",
         "audience": "manual-override",
+        "features": "manual-override",
         "statusNote": "manual-override"
       }
     },
@@ -535,7 +534,6 @@
       "downloads": [],
       "safetyNote": false,
       "statusNote": "Live interactive web explorer paired with the full study in the Research wing.",
-      "readmeFile": "bangladesh-music-evolution.md",
       "repo": {
         "owner": "smile-plzz",
         "name": "bangladesh-music-evolution-paper",
@@ -596,20 +594,20 @@
         {
           "label": "Download for Windows (.zip)",
           "platform": "windows",
-          "url": "https://github.com/smile-plzz/iBackup-windows-software/releases/download/v0.3.0/iBackup-win-x64.zip",
+          "url": "https://github.com/smile-plzz/iBackup-windows-software/releases/download/v0.4.0/iBackup-win-x64.zip",
           "fileName": "iBackup-win-x64.zip",
-          "size": "98.0 MB",
-          "sizeBytes": 102758061,
-          "version": "v0.3.0",
+          "size": "98.2 MB",
+          "sizeBytes": 102984236,
+          "version": "v0.4.0",
           "isPrerelease": false
         }
       ],
       "releaseInfo": {
-        "tag": "v0.3.0",
-        "name": "iBackup v0.3.0",
-        "publishedAt": "2026-12-22T20:58:02Z",
+        "tag": "v0.4.0",
+        "name": "iBackup v0.4.0",
+        "publishedAt": "2026-12-24T13:31:53Z",
         "isPrerelease": false,
-        "releaseUrl": "https://github.com/smile-plzz/iBackup-windows-software/releases/tag/v0.3.0"
+        "releaseUrl": "https://github.com/smile-plzz/iBackup-windows-software/releases/tag/v0.4.0"
       },
       "safetyNote": true,
       "statusNote": "Stable v0.1.3 Windows build available alongside v0.1.4 preview.",
@@ -618,6 +616,7 @@
         "owner": "smile-plzz",
         "name": "iBackup-windows-software",
         "url": "https://github.com/smile-plzz/iBackup-windows-software",
+        "license": "MIT",
         "defaultBranch": "main",
         "isArchived": false
       },
@@ -625,7 +624,7 @@
       "needsReview": false,
       "featured": false,
       "order": 9,
-      "updatedAt": "2026-12-23T04:52:04Z",
+      "updatedAt": "2026-12-24T17:09:19Z",
       "relatedWorks": [],
       "relatedProjects": [
         "luma",
@@ -641,6 +640,7 @@
         "status": "manual-override",
         "downloads": "release",
         "tech": "manual-override",
+        "license": "github-api",
         "slug": "manual-override",
         "whyBuilt": "manual-override",
         "audience": "manual-override",
@@ -868,7 +868,6 @@
       },
       "safetyNote": true,
       "statusNote": "v1.0.0 cross-platform builds available for Windows, macOS, and Linux.",
-      "readmeFile": "photo-library.md",
       "repo": {
         "owner": "smile-plzz",
         "name": "PhotoManagementApp-windows-software",
@@ -889,7 +888,6 @@
         "name": "manual-override",
         "tagline": "manual-override",
         "description": "manual-override",
-        "features": "manual-override",
         "category": "manual-override",
         "platforms": "manual-override",
         "status": "manual-override",
@@ -898,6 +896,7 @@
         "slug": "manual-override",
         "whyBuilt": "manual-override",
         "audience": "manual-override",
+        "features": "manual-override",
         "statusNote": "manual-override"
       }
     },
@@ -1306,7 +1305,6 @@
       "downloads": [],
       "safetyNote": false,
       "statusNote": "Live web app with offline-first local fallback.",
-      "readmeFile": "swipetrack.md",
       "repo": {
         "owner": "smile-plzz",
         "name": "SwipeTrack-web-app",
@@ -1328,7 +1326,6 @@
         "name": "manual-override",
         "tagline": "manual-override",
         "description": "manual-override",
-        "features": "manual-override",
         "category": "manual-override",
         "platforms": "manual-override",
         "status": "manual-override",
@@ -1337,6 +1334,7 @@
         "slug": "manual-override",
         "whyBuilt": "manual-override",
         "audience": "manual-override",
+        "features": "manual-override",
         "statusNote": "manual-override"
       }
     },
@@ -1426,7 +1424,6 @@
       "downloads": [],
       "safetyNote": false,
       "statusNote": "V2 live web application with collapsible focus workspace.",
-      "readmeFile": "brainstorm-ai-v2.md",
       "repo": {
         "owner": "smile-plzz",
         "name": "Brainstorm.AI-V2-web-app",
@@ -1445,7 +1442,6 @@
         "name": "manual-override",
         "tagline": "manual-override",
         "description": "manual-override",
-        "features": "manual-override",
         "category": "manual-override",
         "platforms": "manual-override",
         "status": "manual-override",
@@ -1454,6 +1450,7 @@
         "slug": "manual-override",
         "whyBuilt": "manual-override",
         "audience": "manual-override",
+        "features": "manual-override",
         "statusNote": "manual-override"
       }
     },
@@ -1675,7 +1672,6 @@
       },
       "safetyNote": false,
       "statusNote": "Android source available; APK build not yet published.",
-      "readmeFile": "autopoweroff.md",
       "repo": {
         "owner": "smile-plzz",
         "name": "AutoPowerOff-andorid-app",
@@ -1694,17 +1690,17 @@
       ],
       "provenance": {
         "name": "manual-override",
-        "tagline": "manual-override",
-        "description": "manual-override",
-        "features": "manual-override",
         "category": "manual-override",
         "platforms": "manual-override",
         "status": "manual-override",
         "downloads": "release",
         "tech": "manual-override",
         "slug": "manual-override",
+        "tagline": "manual-override",
+        "description": "manual-override",
         "whyBuilt": "manual-override",
         "audience": "manual-override",
+        "features": "manual-override",
         "statusNote": "manual-override"
       }
     },
@@ -1734,7 +1730,6 @@
       "downloads": [],
       "safetyNote": false,
       "statusNote": "Hardening release candidate in testing on physical TV hardware.",
-      "readmeFile": "nook-tv.md",
       "repo": {
         "owner": "smile-plzz",
         "name": "nook-tv-android-app-TV",
@@ -1754,13 +1749,13 @@
       ],
       "provenance": {
         "name": "manual-override",
-        "tagline": "manual-override",
-        "description": "manual-override",
         "category": "manual-override",
         "platforms": "manual-override",
         "status": "manual-override",
         "tech": "manual-override",
         "slug": "manual-override",
+        "tagline": "manual-override",
+        "description": "manual-override",
         "whyBuilt": "manual-override",
         "audience": "manual-override",
         "features": "manual-override",
@@ -1792,7 +1787,6 @@
       "downloads": [],
       "safetyNote": false,
       "statusNote": "Live static web viewer linked to the TCRA research program.",
-      "readmeFile": "vibebench-forensic-viewer.md",
       "repo": {
         "owner": "smile-plzz",
         "name": "VibeBench-Forensic-Analysis-Viewer-web-app",
@@ -1852,7 +1846,6 @@
       "downloads": [],
       "safetyNote": false,
       "statusNote": "Local Node.js and Python pipeline; requires local vector store setup.",
-      "readmeFile": "bangladesh-constitution-rag.md",
       "repo": {
         "owner": "smile-plzz",
         "name": "Bangladesh-Constitution-System-RAG",
@@ -1907,7 +1900,6 @@
       "downloads": [],
       "safetyNote": false,
       "statusNote": "Open-source Python routing workflow.",
-      "readmeFile": "hermes-model-router.md",
       "repo": {
         "owner": "smile-plzz",
         "name": "hermes-model-router-agent-workflow",
@@ -2026,7 +2018,7 @@
       "curated": false,
       "needsReview": true,
       "featured": false,
-      "updatedAt": "2026-12-24T01:11:08Z",
+      "updatedAt": "2026-12-25T00:59:35Z",
       "relatedWorks": [],
       "relatedProjects": [],
       "provenance": {
@@ -2037,6 +2029,66 @@
         "platforms": "github-api",
         "status": "github-api",
         "liveUrl": "github-api",
+        "tech": "github-api"
+      }
+    },
+    {
+      "slug": "airwave",
+      "name": "Airwave-android-app-TV",
+      "tagline": "A live TV app for Android TV and Google TV, built on the public iptv-org channel list.",
+      "description": "A live TV app for Android TV and Google TV, built on the public iptv-org channel list.",
+      "features": [],
+      "category": "mobile-app",
+      "status": "downloadable",
+      "platforms": [
+        "android"
+      ],
+      "tech": [
+        "Kotlin"
+      ],
+      "screenshots": [],
+      "downloads": [
+        {
+          "label": "Download for Android (.apk)",
+          "platform": "android",
+          "url": "https://github.com/smile-plzz/Airwave-android-app-TV/releases/download/v1.0.0/Airwave-1.0.0.apk",
+          "fileName": "Airwave-1.0.0.apk",
+          "size": "2.8 MB",
+          "sizeBytes": 2924472,
+          "version": "v1.0.0",
+          "isPrerelease": false
+        }
+      ],
+      "releaseInfo": {
+        "tag": "v1.0.0",
+        "name": "Airwave 1.0.0",
+        "publishedAt": "2026-12-24T07:46:56Z",
+        "isPrerelease": false,
+        "releaseUrl": "https://github.com/smile-plzz/Airwave-android-app-TV/releases/tag/v1.0.0"
+      },
+      "safetyNote": true,
+      "readmeFile": "airwave.md",
+      "repo": {
+        "owner": "smile-plzz",
+        "name": "Airwave-android-app-TV",
+        "url": "https://github.com/smile-plzz/Airwave-android-app-TV",
+        "defaultBranch": "main",
+        "isArchived": false
+      },
+      "curated": false,
+      "needsReview": true,
+      "featured": false,
+      "updatedAt": "2026-12-24T08:00:13Z",
+      "relatedWorks": [],
+      "relatedProjects": [],
+      "provenance": {
+        "name": "readme",
+        "tagline": "readme",
+        "description": "readme",
+        "category": "github-api",
+        "platforms": "release",
+        "status": "release",
+        "downloads": "release",
         "tech": "github-api"
       }
     },
@@ -2087,15 +2139,10 @@
     },
     {
       "slug": "techpath-finder",
-      "name": "Pathfinder Pro",
+      "name": "techpath finder",
       "tagline": "TechPath Finder — a career and technology path exploration tool that maps out skill progressions, learning roadmaps,...",
-      "description": "A comprehensive web application designed to guide individuals in discovering their ideal tech career path through personalized recommendations and detailed insights into various specializations.",
-      "features": [
-        "Career quiz: 11 questions, one per screen, with Back/Next, keyboard shortcuts (1-9, arrows) and progress saved on the device so you can resume later.",
-        "Specialization directory: search by name, skill, tool or job title.",
-        "Detail pages: overview, skills and tools, career outlook, and a career ladder with possible next moves. Tabs are deep-linkable (/specializations/ai-ml#growth).",
-        "Minimal, mobile-first UI: light and dark themes follow the system setting, 44px+ tap targets, sticky quiz controls, safe-area aware, reduced-motion support."
-      ],
+      "description": "TechPath Finder — a career and technology path exploration tool that maps out skill progressions, learning roadmaps, and technology adoption pathways for software professionals.",
+      "features": [],
       "category": "web-app",
       "status": "live",
       "platforms": [
@@ -2108,7 +2155,6 @@
       "liveUrl": "https://techpath-finder.vercel.app/",
       "downloads": [],
       "safetyNote": false,
-      "readmeFile": "techpath-finder.md",
       "repo": {
         "owner": "smile-plzz",
         "name": "techpath-finder-web-app",
@@ -2123,10 +2169,9 @@
       "relatedWorks": [],
       "relatedProjects": [],
       "provenance": {
-        "name": "readme",
+        "name": "github-api",
         "tagline": "github-api",
-        "description": "readme",
-        "features": "readme",
+        "description": "github-api",
         "category": "github-api",
         "platforms": "github-api",
         "status": "github-api",
@@ -2673,9 +2718,9 @@
     },
     {
       "slug": "belajourneys",
-      "name": "Bela Journeys",
-      "tagline": "A Bangladesh parent travel concept and pilot website.",
-      "description": "A Bangladesh parent travel concept and pilot website. Adult children can request a trip for their parents. The parents' interest, suitability, itinerary, supplier availability, price and lawful operator arrangement must be confirmed before any reservation.",
+      "name": "BelaJourneys",
+      "tagline": "",
+      "description": "",
       "features": [],
       "category": "web-app",
       "status": "prototype",
@@ -2688,7 +2733,6 @@
       "screenshots": [],
       "downloads": [],
       "safetyNote": false,
-      "readmeFile": "belajourneys.md",
       "repo": {
         "owner": "smile-plzz",
         "name": "BelaJourneys-web-app",
@@ -2703,9 +2747,7 @@
       "relatedWorks": [],
       "relatedProjects": [],
       "provenance": {
-        "name": "readme",
-        "tagline": "readme",
-        "description": "readme",
+        "name": "github-api",
         "category": "github-api",
         "platforms": "github-api",
         "status": "github-api",
@@ -2853,16 +2895,10 @@
     },
     {
       "slug": "specmatch",
-      "name": "SPECMATCH — PC Game Recommender",
+      "name": "SpecMatch",
       "tagline": "SpecMatch — a specification matching tool that helps align product requirements with implementation options, useful...",
-      "description": "Find games that run perfectly on your PC. Hardware-aware game recommendations powered by a real hardware scan, RAWG's game database, and Mistral AI.",
-      "features": [
-        "Desktop hardware scan (Windows) — real GPU/CPU model, VRAM, DirectX",
-        "Manual spec editing — override any detected/scanned value",
-        "3-tier recommendations — Runs Smoothly / Playable / Not Recommended",
-        "Mood filters — Chill, Intense, Social, Story-Rich, Explore, Quick Play",
-        "AI insights — one Mistral call for profile summary, per-game"
-      ],
+      "description": "SpecMatch — a specification matching tool that helps align product requirements with implementation options, useful for technical decision-making and vendor/product comparison.",
+      "features": [],
       "category": "web-app",
       "status": "live",
       "platforms": [
@@ -2875,7 +2911,6 @@
       "liveUrl": "https://spec-match-ten.vercel.app/",
       "downloads": [],
       "safetyNote": false,
-      "readmeFile": "specmatch.md",
       "repo": {
         "owner": "smile-plzz",
         "name": "SpecMatch-web-app",
@@ -2890,10 +2925,9 @@
       "relatedWorks": [],
       "relatedProjects": [],
       "provenance": {
-        "name": "readme",
+        "name": "github-api",
         "tagline": "github-api",
-        "description": "readme",
-        "features": "readme",
+        "description": "github-api",
         "category": "github-api",
         "platforms": "github-api",
         "status": "github-api",
@@ -3087,16 +3121,10 @@
     },
     {
       "slug": "medicine-tracker",
-      "name": "Medicine Tracker - Smart Medication Management",
-      "tagline": "A comprehensive, user-friendly web application designed to help individuals manage their daily medication schedules...",
-      "description": "A comprehensive, user-friendly web application designed to help individuals manage their daily medication schedules with advanced features like reminders, tracking, and intelligent notifications.",
-      "features": [
-        "Smart Input: Autocomplete-enabled medicine name input with RxNav API integration",
-        "Multiple Times: Add multiple daily times for each medicine",
-        "Detailed Information: Dosage, instructions, duration, and custom notes",
-        "Edit & Delete: Full CRUD operations for medicine management",
-        "Medicine Information: Automatic fetching of drug details from RxNav API"
-      ],
+      "name": "medicine tracker",
+      "tagline": "",
+      "description": "",
+      "features": [],
       "category": "web-app",
       "status": "live",
       "platforms": [
@@ -3109,7 +3137,6 @@
       "liveUrl": "https://medicine-tracker-gilt.vercel.app/",
       "downloads": [],
       "safetyNote": false,
-      "readmeFile": "medicine-tracker.md",
       "repo": {
         "owner": "smile-plzz",
         "name": "medicine-tracker-web-app",
@@ -3124,10 +3151,7 @@
       "relatedWorks": [],
       "relatedProjects": [],
       "provenance": {
-        "name": "readme",
-        "tagline": "readme",
-        "description": "readme",
-        "features": "readme",
+        "name": "github-api",
         "category": "github-api",
         "platforms": "github-api",
         "status": "github-api",
@@ -3137,9 +3161,9 @@
     },
     {
       "slug": "astronomydashboard",
-      "name": "Celestial Explorer: Command Terminal",
+      "name": "AstronomyDashboard",
       "tagline": "AstronomyDashboard — an interactive dashboard for exploring astronomy and space data, including celestial events,...",
-      "description": "A high-fidelity space exploration dashboard powered by NASA Open APIs, live ISS telemetry, and an optional Gemini-powered AI advisor. Brutalist, command-center aesthetic — real-time telemetry from across the cosmos, statically hosted.",
+      "description": "AstronomyDashboard — an interactive dashboard for exploring astronomy and space data, including celestial events, satellite tracking, and observational calendars.",
       "features": [],
       "category": "data",
       "status": "live",
@@ -3153,7 +3177,6 @@
       "liveUrl": "https://smile-plzz.github.io/AstronomyDashboard-web-app/",
       "downloads": [],
       "safetyNote": false,
-      "readmeFile": "astronomydashboard.md",
       "repo": {
         "owner": "smile-plzz",
         "name": "AstronomyDashboard-web-app",
@@ -3168,9 +3191,9 @@
       "relatedWorks": [],
       "relatedProjects": [],
       "provenance": {
-        "name": "readme",
+        "name": "github-api",
         "tagline": "github-api",
-        "description": "readme",
+        "description": "github-api",
         "category": "github-api",
         "platforms": "github-api",
         "status": "github-api",
@@ -3411,8 +3434,8 @@
     {
       "slug": "word-counter",
       "name": "Word Counter",
-      "tagline": "1.",
-      "description": "1. Install dependencies: npm install 2. Set the GEMINI_API_KEY in .env.local to your Gemini API key 3. Run the app: npm run dev",
+      "tagline": "",
+      "description": "",
       "features": [],
       "category": "web-app",
       "status": "live",
@@ -3426,7 +3449,6 @@
       "liveUrl": "https://word-counter-seven-silk.vercel.app/",
       "downloads": [],
       "safetyNote": false,
-      "readmeFile": "word-counter.md",
       "repo": {
         "owner": "smile-plzz",
         "name": "Word-Counter-web-app",
@@ -3442,8 +3464,6 @@
       "relatedProjects": [],
       "provenance": {
         "name": "github-api",
-        "tagline": "readme",
-        "description": "readme",
         "category": "github-api",
         "platforms": "github-api",
         "status": "github-api",
@@ -3800,16 +3820,10 @@
     },
     {
       "slug": "news",
-      "name": "DailyDigest - Enhanced News Application",
+      "name": "News",
       "tagline": "News — a news aggregation and browsing application. See the README for source integrations and feature details.",
-      "description": "A modern, feature-rich news application built with React that provides real-time news from multiple sources with an intuitive and beautiful user interface.",
-      "features": [
-        "Modern Design: Clean, minimalist interface with smooth animations",
-        "Responsive Layout: Optimized for all device sizes (mobile, tablet, desktop)",
-        "Dark Mode: Beautiful dark theme with system preference detection",
-        "Smooth Animations: Hover effects, transitions, and micro-interactions",
-        "Typography: Modern Inter font with proper hierarchy"
-      ],
+      "description": "News — a news aggregation and browsing application. See the README for source integrations and feature details.",
+      "features": [],
       "category": "web-app",
       "status": "live",
       "platforms": [
@@ -3822,7 +3836,6 @@
       "liveUrl": "https://news-iota-lilac.vercel.app/",
       "downloads": [],
       "safetyNote": false,
-      "readmeFile": "news.md",
       "repo": {
         "owner": "smile-plzz",
         "name": "News-web-app",
@@ -3837,10 +3850,9 @@
       "relatedWorks": [],
       "relatedProjects": [],
       "provenance": {
-        "name": "readme",
+        "name": "github-api",
         "tagline": "github-api",
-        "description": "readme",
-        "features": "readme",
+        "description": "github-api",
         "category": "github-api",
         "platforms": "github-api",
         "status": "github-api",
@@ -4037,7 +4049,7 @@
       "slug": "dynacare-console",
       "name": "DynaCare Console",
       "tagline": "A unified support platform for Dynamatic merchants and agents, featuring structured ticketing, automated...",
-      "description": "1. Install dependencies: npm install 2. Set the GEMINI_API_KEY in .env.local to your Gemini API key 3. Run the app: npm run dev",
+      "description": "A unified support platform for Dynamatic merchants and agents, featuring structured ticketing, automated diagnostics, and a seamless support workflow.",
       "features": [],
       "category": "web-app",
       "status": "live",
@@ -4051,7 +4063,6 @@
       "liveUrl": "https://dyna-care-console.vercel.app/",
       "downloads": [],
       "safetyNote": false,
-      "readmeFile": "dynacare-console.md",
       "repo": {
         "owner": "smile-plzz",
         "name": "DynaCare-Console-web-app",
@@ -4068,7 +4079,7 @@
       "provenance": {
         "name": "github-api",
         "tagline": "github-api",
-        "description": "readme",
+        "description": "github-api",
         "category": "github-api",
         "platforms": "github-api",
         "status": "github-api",
@@ -4094,7 +4105,6 @@
       "liveUrl": "https://smile-plzz.github.io/DataSourceRuleExtractor-web-app/",
       "downloads": [],
       "safetyNote": false,
-      "readmeFile": "datasourceruleextractor.md",
       "repo": {
         "owner": "smile-plzz",
         "name": "DataSourceRuleExtractor-web-app",
@@ -4109,7 +4119,7 @@
       "relatedWorks": [],
       "relatedProjects": [],
       "provenance": {
-        "name": "readme",
+        "name": "github-api",
         "tagline": "github-api",
         "description": "github-api",
         "category": "github-api",
@@ -4343,15 +4353,10 @@
     },
     {
       "slug": "agent-development-framework-an-interactive-guide",
-      "name": "Agent Development Framework: An Interactive Guide",
+      "name": "Agent Development Framework An Interactive Guide",
       "tagline": "Agent Development Framework: An Interactive Guide — an educational, interactive guide to building AI agent systems,...",
-      "description": "Welcome to the Agent Development Framework: An Interactive Guide! This project provides a hands-on introduction to building, testing, and deploying intelligent agents.",
-      "features": [
-        "Step-by-step interactive tutorials",
-        "Modular agent architecture",
-        "Example projects and templates",
-        "Integration guides for popular platforms"
-      ],
+      "description": "Agent Development Framework: An Interactive Guide — an educational, interactive guide to building AI agent systems, covering architecture patterns, tooling choices, and implementation strategies.",
+      "features": [],
       "category": "web-app",
       "status": "live",
       "platforms": [
@@ -4364,7 +4369,6 @@
       "liveUrl": "https://smile-plzz.github.io/Agent-Development-Framework-An-Interactive-Guide-web-app/",
       "downloads": [],
       "safetyNote": false,
-      "readmeFile": "agent-development-framework-an-interactive-guide.md",
       "repo": {
         "owner": "smile-plzz",
         "name": "Agent-Development-Framework-An-Interactive-Guide-web-app",
@@ -4379,10 +4383,9 @@
       "relatedWorks": [],
       "relatedProjects": [],
       "provenance": {
-        "name": "readme",
+        "name": "github-api",
         "tagline": "github-api",
-        "description": "readme",
-        "features": "readme",
+        "description": "github-api",
         "category": "github-api",
         "platforms": "github-api",
         "status": "github-api",
