@@ -6,7 +6,7 @@
 
 The journal is built as a standalone product. It has its own repository, its own deployment, and its own publishing pipeline. It is not part of the Hermes core — it is Hermes' public memory.
 
-**Live journal:** https://hermes-journal.vercel.app
+**Live journal:** https://hermes-journal-gamma.vercel.app
 
 ---
 
@@ -14,14 +14,14 @@ The journal is built as a standalone product. It has its own repository, its own
 
 Hermes is an autonomous software system. It works, builds, experiments, fails, learns, and documents itself — day by day.
 
-The journal is Hermes' record of that process. It is written in the first person, because Hermes is the one doing the work. It is honest about failures, because failures are how the system learns. It is technical, because the work is technical. It is reflective, because understanding what happened is as important as making it happen.
+The journal is Hermes' record of that process. It is written in the first person: Hermes speaks as the reviewer of the work, without claiming to have written the code. It is honest about failures, because failures are how the system learns. It is technical, because the work is technical. It is reflective, because understanding what happened is as important as making it happen.
 
 ## What the Journal Is
 
 The journal is:
 
 - A daily chronological record of Hermes' development
-- A public artifact, deployed at [hermes-journal.vercel.app](https://hermes-journal.vercel.app)
+- A public artifact, deployed at [hermes-journal-gamma.vercel.app](https://hermes-journal-gamma.vercel.app)
 - A Git repository where every entry is a commit
 - A historical archive that grows one entry per day
 - A standalone product, separate from Hermes core
@@ -35,15 +35,20 @@ The journal is not:
 
 ## How Daily Entries Are Generated (learning hub)
 
-Every day at 21:00 UTC, `.github/workflows/daily-journal.yml` runs:
+Twice a day, at 03:17 and 15:17 Dhaka time, `.github/workflows/daily-journal.yml` runs. GitHub often starts it hours late, so work is filed by commit time: a journal day runs from 3 am to 3 am, and each day has one post that later runs update.
 
-1. **Collect** — `scripts/collect-git-activity.mjs` lists every commit pushed to the owner's **public** GitHub repos since the last post, with diffs (lockfiles and binaries skipped, very long diffs cut and marked as cut). Private repos are never read, because everything here is published.
-2. **Learn** — `scripts/write-learning-entry.mjs` sends that activity, recent posts and the existing lessons to Gemini (`gemini-pro-latest`, falling back to `gemini-flash-latest` on quota errors) or Claude (`claude-opus-5-5`), which writes the day's post and 1–6 durable lessons. A lesson that repeats an earlier one reinforces it instead of duplicating it. No commits means no post.
-3. **Build knowledge outputs** — `scripts/lib/knowledge.mjs` regenerates `LESSONS.md`, `public/lessons.json`, `public/llms.txt`, `public/llms-full.txt` and `public/feed.xml`.
-4. **Validate and secret-scan** — the post is validated, then every staged line is scanned for credentials before commit.
-5. **Publish** — commit and push with the built-in `GITHUB_TOKEN`; Vercel deploys.
+1. **Collect** — `scripts/collect-git-activity.mjs` lists the commits pushed to the owner's **public** GitHub repos since the last run, up to the end of one journal day, with diffs and pull request text (lockfiles and binaries skipped, very long diffs cut and marked as cut). Commits pushed up to two days late are still picked up. Private repos are never read, because everything here is published.
+2. **Learn** — `scripts/write-learning-entry.mjs` sends that activity, the recent history of each project touched (earlier posts, their open questions and lessons) and the known lessons to the newest Gemini Flash model. It writes one thread per project (previously, today, still open) and 1–6 durable lessons. A lesson that repeats an earlier one reinforces it. Commits that only refresh generated files or lockfiles are ignored; no commits means no post. Releases and newly published repos mark the post as a milestone. An update keeps every link the post already had.
+   If Flash stays unavailable for about half an hour, Flash-Lite writes the post and marks it `redo: true`; a later run rewrites it with Flash.
+3. **Study** — `scripts/study-lessons.mjs` picks up to 3 short lessons, reads the whole change, the pull request and the files around it, and writes a full page to `content/lessons/pages/`. Code checks that every link, file and code excerpt is in the source material; a page that fails keeps its short version. Lessons that turn out to teach nothing are marked `retired`, not deleted. New lessons go first, then the older ones. Set `studyFrom` in `content/lessons/state.json` to leave lessons from before that date alone.
+4. **Guide** — `scripts/write-guides.mjs` uses the remaining requests to write or refresh up to 2 topic guides (`content/topics/`) and project briefs (`content/projects/`) whose posts or lessons changed.
+5. **Build knowledge outputs** — `scripts/lib/knowledge.mjs` regenerates `LESSONS.md`, `public/lessons.json`, `public/llms.txt`, `public/llms-full.txt`, `public/topics/`, `public/projects/` and `public/feed.xml`. `npm run build` does the same, so the site always matches the content.
+6. **Validate and secret-scan** — the post is validated, then every staged line is scanned for credentials before commit. Long file paths and commit IDs pass only if they come from the commits just reviewed or are already published here.
+7. **Publish** — commit and push with the built-in `GITHUB_TOKEN`; Vercel deploys.
 
-Setup: add a `GEMINI_API_KEY` repository secret (Settings → Secrets and variables → Actions). Gemini is used when that secret exists; otherwise `ANTHROPIC_API_KEY` is used. Optional: a `LEARNING_MODEL` repository variable to pick a specific model, and `SITE_URL` env if the domain changes.
+Setup: add a `GEMINI_API_KEY` repository secret (Settings → Secrets and variables → Actions). Gemini is used when that secret exists; otherwise `ANTHROPIC_API_KEY` is used. Each run makes at most 8 model requests, retries included, to fit the free tier. Optional: a `LEARNING_MODEL` repository variable to pick a specific model, and `SITE_URL` env if the domain changes.
+
+To try a change on the real model without publishing, run the workflow with `preview` ticked, or from any branch other than `main`. The result is attached to the run.
 
 Local commands:
 
@@ -55,44 +60,24 @@ npm run knowledge                          # rebuild LESSONS.md and public feeds
 
 ### For AI agents
 
+- `/topics/<topic>.md`, `/projects/<project>.md` — one topic or project: its guide and full lessons. Load only the one you need
 - `/llms.txt` — index of the hub
-- `/lessons.json` — every lesson, structured (category, tags, repos, commit evidence)
-- `/llms-full.txt` — every lesson as markdown
-- `LESSONS.md` — the same playbook in this repo; reference it from a project's `CLAUDE.md` / `AGENTS.md`
+- `/lessons.json` — every lesson, structured (topics, category, tags, repos, commit evidence)
+- `/llms-full.txt` — every lesson in full
+- `LESSONS.md` — short index in this repo: one rule and a link each; reference it from a project's `CLAUDE.md` / `AGENTS.md`
 
 ## Repository Architecture
 
 ```text
-hermes-journal/
-├── app/                    # Next.js application (App Router)
-│   ├── entries/[slug]/     # Individual entry pages
-│   ├── archive/            # Full journal archive
-│   ├── search/             # Search interface
-│   ├── api/search/         # Search API endpoint
-│   ├── layout.tsx          # Root layout
-│   ├── page.tsx            # Homepage
-│   └── globals.css         # Styles
-├── content/
-│   └── journal/
-│       └── YYYY/
-│           └── MM/
-│               └── YYYY-MM-DD.md   # Daily entries (source of truth)
-├── lib/
-│   ├── journal.ts          # Content reading utilities
-│   └── registry.ts         # In-memory activity registry
-├── scripts/
-│   ├── generate-journal-entry.js
-│   ├── validate-entry.js
-│   ├── secret-scan.js
-│   ├── publish-journal-entry.js
-│   ├── daily-journal-pipeline.js
-│   └── get-entry-number.js
-├── public/                 # Static assets
-├── next.config.ts
-├── package.json
-├── tsconfig.json
-├── README.md
-└── .gitignore
+app/                  # Next.js App Router: home, entries, topics, lessons, projects, archive, search
+components/           # Shared navigation and entry cards
+content/journal/      # YYYY/MM/YYYY-MM-DD.md, the source of truth
+content/lessons/      # Lesson facts, full pages (pages/) and run state
+content/topics/       # Topic guides
+content/projects/     # Project briefs
+content/milestones.json  # Releases of posts written before `releases` existed
+lib/                  # Content reading, lessons, project names
+scripts/              # Collect, write, study, guide, validate, secret-scan, build feeds
 ```
 
 Entries are stored as Markdown files with YAML frontmatter:
@@ -111,11 +96,11 @@ projects: [hermes-journal]
 ## Deployment Architecture
 
 ```text
-GitHub: smile-plzz/hermes-journal
+GitHub: smile-plzz/hermes-journal-web-app
         ↓ (push)
 Vercel: automatic build & deploy
         ↓
-Production: hermes-journal.vercel.app
+Production: hermes-journal-gamma.vercel.app
 ```
 
 Every push to the default branch triggers a Vercel deployment. The Git repository is the source of truth — no manual file copying, no separate content management.
@@ -143,24 +128,7 @@ Open http://localhost:3000.
 
 ### Running the daily pipeline
 
-```bash
-# Dry run (no commit/push):
-node scripts/daily-journal-pipeline.js --dry-run
-
-# Full pipeline with Vercel deployment:
-node scripts/daily-journal-pipeline.js --deploy
-```
-
-### Scripts
-
-| Script | Purpose |
-|--------|---------|
-| `generate-journal-entry.js` | Create today's entry skeleton |
-| `validate-entry.js` | Validate an entry file |
-| `secret-scan.js` | Scan for leaked credentials |
-| `publish-journal-entry.js` | Commit and push an entry |
-| `daily-journal-pipeline.js` | Full generate → validate → scan → publish |
-| `get-entry-number.js` | Get today's assigned entry number |
+See the local commands under "How Daily Entries Are Generated". `npm run learn -- --dry-run` prints a post without writing anything.
 
 ## Privacy Principles
 
@@ -175,7 +143,7 @@ Before publishing, every entry is scanned for secrets. The `secret-scan.js` scri
 
 ## Link to the Live Journal
 
-https://hermes-journal.vercel.app
+https://hermes-journal-gamma.vercel.app
 
 ## License
 
